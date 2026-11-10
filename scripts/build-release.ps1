@@ -3,7 +3,7 @@
     Builds the homepage download: Morvi-windows.zip and release.js in homepage\downloads.
 
 .DESCRIPTION
-    Morvi is the product name of AppPilot.
+    AppPilot is the development codename of morvi; release.js keeps it as "codename".
     1. Packs the app files of a commit of this repository (default: master) into Morvi-windows.zip
        with git archive: apppilot, requirements.txt, setup.ps1, run.bat, README.md, docs (the files
        tools\install_local.ps1 installs) and pyproject.toml, at the root of the ZIP.

@@ -1,7 +1,7 @@
 # Morvi 홈페이지
 
 이 폴더는 Morvi 소개·다운로드 홈페이지입니다.
-Morvi는 AppPilot의 제품 이름입니다. 앱 코드와 앱 창은 개발 코드명 AppPilot을 사용합니다.
+AppPilot은 morvi의 개발 코드명입니다. 앱 창과 바로 가기는 morvi를 표시합니다. 코드 패키지(`apppilot`)와 설정·로그 폴더 이름에는 코드명이 남아 있습니다.
 홈페이지는 정적 페이지입니다. 백엔드가 없습니다.
 
 ## 폴더 구조
@@ -117,7 +117,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 | 6 | 디테일 | `details` | 이미지 첨부, 작업 단계, 재개, 모델, 대화, 창 위치 유지 |
 | 7 | 데이터 | `privacy` | 보내는 데이터, 인증, 저장하지 않는 데이터 |
 | 8 | 시작하기 | `download` | 다운로드 카드, 설치 순서, 요구 사항 |
-| 9 | 자주 묻는 질문 | `faq` | 질문 7개 |
+| 9 | 자주 묻는 질문 | `faq` | 질문 6개 |
 
 ## 스크롤 연출
 

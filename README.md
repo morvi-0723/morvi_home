@@ -1,6 +1,6 @@
-# Morvi 홈페이지
+# morvi 홈페이지
 
-이 폴더는 Morvi 소개·다운로드 홈페이지입니다.
+이 폴더는 morvi 소개·다운로드 홈페이지입니다.
 AppPilot은 morvi의 개발 코드명입니다. 앱 창과 바로 가기는 morvi를 표시합니다. 코드 패키지(`apppilot`)와 설정·로그 폴더 이름에는 코드명이 남아 있습니다.
 홈페이지는 정적 페이지입니다. 백엔드가 없습니다.
 
@@ -13,11 +13,11 @@ homepage/
 ├─ assets/
 │  ├─ css/style.css           디자인 토큰, 레이아웃, 반응형 규칙
 │  ├─ js/main.js              스크롤 연출, 다운로드 정보 표시
-│  ├─ brand/                  Morvi 아이콘 SVG, 파비콘 PNG, OG 이미지
+│  ├─ brand/                  morvi 아이콘 SVG, 파비콘 PNG, OG 이미지
 │  └─ fonts/                  Pretendard, Instrument Sans, JetBrains Mono (OFL)
 ├─ scripts/build-release.ps1  다운로드 ZIP과 release.js를 만드는 스크립트
 ├─ downloads/                 build-release.ps1의 출력. git이 무시합니다.
-│  ├─ Morvi-windows.zip
+│  ├─ morvi-windows.zip
 │  └─ release.js
 └─ design_handoff_morvi_brand.zip   디자인팀 핸드오프 원본. git이 무시합니다. 배포하지 않습니다.
 ```
@@ -52,17 +52,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 
 `build-release.ps1`은 다음 작업을 합니다.
 
-1. 커밋(기본값: `master`)의 앱 파일을 `downloads\Morvi-windows.zip`으로 묶습니다.
+1. 커밋(기본값: `master`)의 앱 파일을 `downloads\morvi-windows.zip`으로 묶습니다.
    - 묶는 파일: `apppilot`, `requirements.txt`, `setup.ps1`, `run.bat`, `README.md`, `docs`, `pyproject.toml`
    - 이 목록은 `tools\install_local.ps1`이 설치하는 파일과 같습니다. `pyproject.toml`만 더 있습니다.
    - 커밋하지 않은 변경은 ZIP에 들어가지 않습니다.
 2. `downloads\release.js`를 만듭니다. 이 파일은 버전, 커밋, 커밋 날짜, ZIP 크기, SHA-256을 `window.MORVI_RELEASE`에 넣습니다.
-3. 마지막 줄에 결과를 출력합니다. 예: `Morvi 0.1.0 (1dc77cf) -> ...\Morvi-windows.zip (794473 bytes, sha256 ...)`
+3. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.1.0 (1dc77cf) -> ...\morvi-windows.zip (794473 bytes, sha256 ...)`
 
 참고:
 
 - 다른 커밋을 묶으려면, `-Commit <커밋>`을 지정하세요.
-- 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/Morvi-windows.zip`입니다.
+- 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`입니다.
 - 스크립트는 ZIP을 임시 파일에 먼저 씁니다. 스크립트가 실패하면, 이전 ZIP이 남습니다.
 - `git archive`는 이 PC의 `core.autocrlf` 설정을 따릅니다. 그래서 다른 PC에서 만든 ZIP은 SHA-256이 다를 수 있습니다.
 - 앱 코드를 바꾸면, 커밋한 뒤 이 스크립트를 다시 실행하세요.
@@ -85,7 +85,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 
 ## 브랜드
 
-이 페이지는 디자인팀의 "Morvi 브랜드 아이덴티티 v4"(`design_handoff_morvi_brand.zip`)를 따릅니다.
+이 페이지는 디자인팀의 morvi 브랜드 아이덴티티 v4(`design_handoff_morvi_brand.zip`)를 따릅니다.
 
 | 항목 | 값 |
 |---|---|

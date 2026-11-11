@@ -14,7 +14,8 @@ Writes into --out (made; it must not exist yet):
   skills/skill_template/SKILL.md the template that "새 스킬" starts from
   skills/index.json              what the page lists: the app's version and commit, and per skill its title, version,
                                  author, language, when it loads, estimated tokens (Skill.tokens(), as the 스킬 page
-                                 shows them), references and the .zip's path, size and SHA-256
+                                 shows them; listTokens: the part that lists its reference files), references and the
+                                 .zip's path, size and SHA-256
   docs/skills-guide.html         docs/스킬안내.html of the ZIP. Links to a skill's SKILL.md open the homepage's viewer of
                                  that skill (index.html#skill-<name>; the template: #skills-template); links to other
                                  repository files (README.md, architecture.md, ...) keep their text only.
@@ -151,6 +152,7 @@ def export(skills, out: Path) -> list[dict]:
             "keywords": list(skill.keywords),
             "priority": skill.priority,
             "tokens": skill.tokens(),
+            "listTokens": skill.references_tokens(),
             "lineTokens": skill.line_tokens(),
             "clipped": skill.clipped,
             "references": list(skill.references),

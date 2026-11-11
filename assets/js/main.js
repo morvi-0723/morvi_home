@@ -119,7 +119,8 @@
       name: s.name, title: text(s.title) || s.name, version: text(s.version), author: text(s.author),
       language: text(s.language), license: text(s.license), processes: strings(s.processes), sites: strings(s.sites),
       titles: strings(s.titles), keywords: strings(s.keywords), priority: typeof s.priority === 'number' ? s.priority : 50,
-      tokens: count(s.tokens), lineTokens: count(s.lineTokens), clipped: !!s.clipped, references: strings(s.references),
+      tokens: count(s.tokens), listTokens: count(s.listTokens), lineTokens: count(s.lineTokens), clipped: !!s.clipped,
+      references: strings(s.references),
       file: s.file, bytes: count(s.bytes), skillMd: s.skillMd,
     };
   }
@@ -264,7 +265,9 @@
         const open = (s, from) => {
           const meta = [s.name, s.version && '버전 ' + s.version, s.author && '작성자 ' + s.author,
             languageName(s.language), s.license && '라이선스 ' + s.license].filter(Boolean).join(' · ');
-          const when = s.clipped ? '길어서 앞부분만 들어감' : s.tokens > warnAt ? '길어요' : '이 앱을 조작할 때 매 호출에 들어감';
+          // the list of the reference files in the skill's section counts in its tokens, not against the size advice
+          const when = s.clipped ? '길어서 앞부분만 들어감' : s.tokens - s.listTokens > warnAt ? '길어요'
+            : '이 앱을 조작할 때 매 호출에 들어감';
           const facts = [['불러오는 때', appliesText(s)], ['크기', `${tokenText(s.tokens)} · ${when}`],
             ['한 줄 소개', `다른 앱을 조작할 때는 한 줄 소개만 들어감 · ${tokenText(s.lineTokens)}`]];
           if (s.references.length) {

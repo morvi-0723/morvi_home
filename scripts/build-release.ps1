@@ -6,11 +6,13 @@
     AppPilot is the development codename of morvi; release.js keeps it as "codename".
     1. Packs the app files of a commit of this repository (default: master) into morvi-windows.zip
        with git archive: apppilot, requirements.txt, setup.ps1, run.bat, README.md, docs (the files
-       tools\install_local.ps1 installs) and pyproject.toml, at the root of the ZIP.
+       tools\install_local.ps1 installs), CHANGELOG.md (from 0.2.0 on) and pyproject.toml, at the root
+       of the ZIP.
        Uncommitted changes are not packed.
        Users extract the ZIP and start the app with run.bat; the first run creates .venv with setup.ps1.
     2. Writes release.js, which sets window.MORVI_RELEASE (version, commit, size and SHA-256 of the ZIP)
-       for homepage\index.html. Its "file" is relative to index.html.
+       for homepage\index.html. Its "file" is relative to index.html. The version is the commit's
+       apppilot/VERSION (tools\release.py bumps it); commits before 0.2.0 have it in pyproject.toml.
     The ZIP is written to a temporary file first, so a failed run keeps the previous download.
 
 .PARAMETER Commit
@@ -37,17 +39,33 @@ $short = $full.Substring(0, 7)
 $date = git -C $repo log -1 --format=%cs $full --
 if ($LASTEXITCODE -ne 0 -or $date -notmatch '^\d{4}-\d{2}-\d{2}$') { throw "Could not read the date of commit $short." }
 
-$toml = (git -C $repo show "${full}:pyproject.toml") -join "`n"
-if ($LASTEXITCODE -ne 0) { throw "Commit $short has no pyproject.toml." }
-if ($toml -notmatch '(?m)^version\s*=\s*"([^"]+)"') { throw "No version in the pyproject.toml of commit $short." }
-$version = $Matches[1]
+function Read-Blob([string]$Path) {
+    # The file's text at the commit; $null if the commit has no such file (git ls-tree then prints nothing).
+    if (-not (git -C $repo ls-tree --name-only $full -- $Path)) { return $null }
+    $text = (git -C $repo show "${full}:$Path") -join "`n"
+    if ($LASTEXITCODE -ne 0) { throw "Could not read $Path of commit $short." }
+    return $text
+}
+
+# The version: apppilot/VERSION (from 0.2.0 on), else the version in pyproject.toml (older commits).
+$version = Read-Blob 'apppilot/VERSION'
+if ($null -ne $version) {
+    $version = $version.Trim()
+} else {
+    $toml = Read-Blob 'pyproject.toml'
+    if ($null -eq $toml) { throw "Commit $short has neither apppilot/VERSION nor pyproject.toml." }
+    $version = if ($toml -match '(?m)^version\s*=\s*"([^"]+)"') { $Matches[1] } else { '' }
+}
+if ($version -notmatch '^\d+\.\d+\.\d+') { throw "No version in commit $short (apppilot/VERSION or pyproject.toml)." }
 
 $OutDir = [System.IO.Path]::GetFullPath($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir))
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $zip = Join-Path $OutDir 'morvi-windows.zip'
 $tmp = Join-Path $OutDir "morvi-windows.zip.$PID.tmp"
+$paths = @('apppilot', 'requirements.txt', 'setup.ps1', 'run.bat', 'README.md', 'docs', 'pyproject.toml')
+if (git -C $repo ls-tree --name-only $full -- CHANGELOG.md) { $paths += 'CHANGELOG.md' }  # from 0.2.0 on
 try {
-    git -C $repo archive --format=zip -o $tmp $full apppilot requirements.txt setup.ps1 run.bat README.md docs pyproject.toml
+    git -C $repo archive --format=zip -o $tmp $full @paths
     if ($LASTEXITCODE -ne 0) { throw 'git archive failed.' }
     Move-Item -LiteralPath $tmp -Destination $zip -Force
 } finally {

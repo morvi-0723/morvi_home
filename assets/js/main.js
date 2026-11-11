@@ -61,6 +61,7 @@
     set('size', formatBytes(R.bytes));
     $$('[data-dl-link]').forEach((a) => {
       a.href = R.file + '?v=' + encodeURIComponent(R.commit);
+      a.download = String(R.file).split('/').pop();
     });
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
@@ -80,6 +81,247 @@
         setTimeout(() => { copyBtn.textContent = '복사'; }, 1600);
       });
     }
+  }
+
+  /* ---------- app skills (downloads/skills/index.json, made with release.js by build-release.ps1) ---------- */
+  const LANGS = { ko: '한국어', en: '영어', ja: '일본어', zh: '중국어', de: '독일어', fr: '프랑스어', es: '스페인어',
+    it: '이탈리아어', pt: '포르투갈어', ru: '러시아어', vi: '베트남어', th: '태국어', id: '인도네시아어' };
+  const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const SKILL_PATH = /^downloads\/skills\/[a-z0-9_-]+(?:\/SKILL\.md|\.zip)$/;
+  const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x) : []);
+  const count = (n) => (typeof n === 'number' && isFinite(n) && n >= 0 ? Math.round(n) : 0);
+  const some = (items, max = 2) => items.slice(0, max).join(', ') + (items.length > max ? ` 외\u00a0${items.length - max}개` : '');
+  const languageName = (code) => LANGS[String(code || '').split(/[-_]/)[0].toLowerCase()] || String(code || '');
+
+  // "약 520 토큰" like the app's 스킬 page: tens from 100 up, halves to even (Python's round).
+  function tokenText(n) {
+    let v = count(n);
+    if (v >= 100) {
+      const f = Math.floor(v / 10);
+      const d = v - f * 10;
+      v = (d > 5 || (d === 5 && f % 2 === 1) ? f + 1 : f) * 10;
+    }
+    return '약 ' + fmt(v) + ' 토큰';
+  }
+
+  function node(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function cleanSkill(s) {
+    if (!s || typeof s !== 'object' || !SKILL_NAME.test(s.name || '')) return null;
+    if (!SKILL_PATH.test(s.file || '') || !SKILL_PATH.test(s.skillMd || '')) return null;
+    const text = (v) => (typeof v === 'string' ? v : '');
+    return {
+      name: s.name, title: text(s.title) || s.name, version: text(s.version), author: text(s.author),
+      language: text(s.language), license: text(s.license), processes: strings(s.processes), sites: strings(s.sites),
+      titles: strings(s.titles), keywords: strings(s.keywords), priority: typeof s.priority === 'number' ? s.priority : 50,
+      tokens: count(s.tokens), lineTokens: count(s.lineTokens), clipped: !!s.clipped, references: strings(s.references),
+      file: s.file, bytes: count(s.bytes), skillMd: s.skillMd,
+    };
+  }
+
+  // The app's "불러오는 때": "프로그램 EXCEL.EXE · 사이트 … · 창 제목 ‘…’ · 요청의 낱말 ‘…’ · 우선순위 60".
+  function appliesText(s) {
+    const parts = [];
+    if (s.processes.length) parts.push('프로그램 ' + s.processes.join(', '));
+    if (s.sites.length) parts.push('사이트 ' + s.sites.join(', '));
+    if (s.titles.length) parts.push('창 제목 ' + s.titles.map((t) => `‘${t}’`).join(', '));
+    if (s.keywords.length) parts.push('요청의 낱말 ' + s.keywords.map((k) => `‘${k}’`).join(', '));
+    parts.push('우선순위 ' + s.priority);
+    return parts.join(' · ');
+  }
+
+  const DL_ICON = 'M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14';
+  function icon(d) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'i');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function zipLink(s, ver, cls, label) {
+    const a = node('a', cls);
+    a.href = s.file + ver;
+    a.download = s.name + '.zip';
+    a.append(icon(DL_ICON), node('span', 'sr-only', s.title + ' 스킬 '), document.createTextNode(label),
+      node('span', 'skc__size', formatBytes(s.bytes)));
+    return a;
+  }
+
+  function skillCard(s, ver, open) {
+    const li = node('li', 'skc');
+    li.id = 'skill-' + s.name;  // index.html#skill-<name> opens its SKILL.md (the guide's links)
+    const head = node('div', 'skc__head');
+    head.append(node('h4', 'skc__t', s.title));
+    if (s.version) head.append(node('span', 'skc__v', 'v' + s.version));
+    const meta = node('dl', 'skc__meta');
+    const row = (k, v) => {
+      const d = node('div');
+      d.append(node('dt', null, k), node('dd', null, v));
+      meta.appendChild(d);
+    };
+    if (s.processes.length) row('프로그램', some(s.processes));
+    if (s.sites.length) row('사이트', some(s.sites));
+    if (!s.processes.length && !s.sites.length) row('창 제목', some(s.titles.concat(s.keywords)) || '—');
+    row('언어', languageName(s.language) || '—');
+    row('크기', tokenText(s.tokens));
+    const act = node('div', 'skc__act');
+    const view = node('button', 'skc__view');
+    view.type = 'button';
+    view.append(node('span', 'sr-only', s.title + ' '), document.createTextNode('SKILL.md 보기'));
+    view.addEventListener('click', () => open(s, view));
+    act.append(view, zipLink(s, ver, 'skc__zip', 'ZIP'));
+    li.append(head, node('p', 'skc__name', s.name), meta, act);
+    return li;
+  }
+
+  function initSkills() {
+    const grid = $('[data-sk-grid]');
+    if (!grid) return;
+    const dlg = $('#skill-view');
+    const V = {};
+    if (dlg) $$('[data-v]', dlg).forEach((el) => { V[el.dataset.v] = el; });
+    const R = window.MORVI_RELEASE;
+    const texts = new Map();
+    let opener = null;
+    let showing = '';
+
+    const fail = () => {
+      const wrap = $('[data-sk-wrap]');
+      if (wrap) wrap.hidden = true;
+      $$('[data-sk-empty]').forEach((el) => el.classList.add('on'));
+    };
+
+    function view(info, ver, from) {
+      if (!dlg || typeof dlg.showModal !== 'function') {
+        window.location.href = info.path + ver;
+        return;
+      }
+      setText(V.kicker, info.kicker);
+      setText(V.title, info.title);
+      setText(V.meta, info.meta);
+      V.facts.replaceChildren(...info.facts.map(([k, v]) => {
+        const d = node('div');
+        d.append(node('dt', null, k), node('dd', null, v));
+        return d;
+      }));
+      V.text.setAttribute('aria-label', info.title + ' SKILL.md');
+      V.text.textContent = '불러오는 중…';
+      V.foot.replaceChildren(...info.foot);
+      V.foot.hidden = !info.foot.length;
+      showing = info.path;
+      opener = from;
+      dlg.showModal();
+      V.text.scrollTop = 0;
+      if (!texts.has(info.path)) {
+        texts.set(info.path, fetch(info.path + ver, { cache: 'no-cache' }).then((r) => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }));
+      }
+      texts.get(info.path).then(
+        (t) => { if (showing === info.path) V.text.textContent = t.replace(/\r\n?/g, '\n'); },
+        () => {
+          texts.delete(info.path);
+          if (showing === info.path) V.text.textContent = 'SKILL.md를 불러오지 못했습니다. 잠시 뒤에 다시 열어 보세요.';
+        },
+      );
+    }
+
+    if (dlg) {
+      V.close.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });  // the backdrop
+      dlg.addEventListener('close', () => {
+        showing = '';
+        if (opener && document.contains(opener)) opener.focus();
+        opener = null;
+      });
+    }
+
+    fetch('downloads/skills/index.json' + (R && R.commit ? '?v=' + encodeURIComponent(R.commit) : ''), { cache: 'no-cache' })
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then((index) => {
+        const all = (Array.isArray(index.skills) ? index.skills : []).map(cleanSkill).filter(Boolean);
+        if (!all.length) throw new Error('no skills');
+        if (R && R.commit && index.commit !== R.commit) {
+          console.warn(`morvi: skills/index.json is of ${index.commit}, release.js of ${R.commit}; run build-release.ps1 again.`);
+        }
+        const ver = index.commit ? '?v=' + encodeURIComponent(index.commit) : '';
+        const readsRefs = index.readsReferences ? '필요할 때만 읽음' : '모델에는 보내지 않음';
+        const warnAt = count(index.warnTokens) || 800;
+        const open = (s, from) => {
+          const meta = [s.name, s.version && '버전 ' + s.version, s.author && '작성자 ' + s.author,
+            languageName(s.language), s.license && '라이선스 ' + s.license].filter(Boolean).join(' · ');
+          const when = s.clipped ? '길어서 앞부분만 들어감' : s.tokens > warnAt ? '길어요' : '이 앱을 조작할 때 매 호출에 들어감';
+          const facts = [['불러오는 때', appliesText(s)], ['크기', `${tokenText(s.tokens)} · ${when}`],
+            ['한 줄 소개', `다른 앱을 조작할 때는 한 줄 소개만 들어감 · ${tokenText(s.lineTokens)}`]];
+          if (s.references.length) {
+            facts.push(['references/', `파일 ${s.references.length}개 · ${readsRefs}: `
+              + s.references.map((p) => p.replace(/^references\//, '')).join(', ')]);
+          }
+          view({ kicker: 'SKILL.md', title: s.title, meta, facts, path: s.skillMd,
+            foot: [zipLink(s, ver, 'btn btn--ink btn--sm', s.name + '.zip 다운로드')] }, ver, from);
+        };
+        all.sort((a, b) => (b.processes.length > 0) - (a.processes.length > 0) || b.priority - a.priority
+          || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+        grid.replaceChildren(...all.map((s) => skillCard(s, ver, open)));
+        // The "내 앱의 스킬" slot fills the last row: the columns it spans for 4, 3 and 2 columns (style.css).
+        const wrap = $('[data-sk-wrap]');
+        const yours = $('[data-sk-yours]');
+        if (wrap && yours) {
+          [4, 3, 2].forEach((c) => wrap.style.setProperty('--rest' + c, String(c - (all.length % c))));
+          yours.hidden = false;
+        }
+        setText($('[data-sk-count]'), ` ${all.length}개`);
+        const hint = $('[data-sk-hint]');
+        if (hint) {
+          hint.textContent = `옆으로 넘겨 ${all.length}개를 모두 보세요.`;
+          hint.hidden = false;
+        }
+        setText($('[data-sk-ver]'), `morvi v${index.version} · ${index.commit} · ${index.commitDate}`);
+        if (!index.guide) $$('[data-sk-guide]').forEach((a) => { a.hidden = true; });
+        const tpl = $('[data-sk-template]');
+        let openTemplate = null;
+        if (tpl && typeof index.template === 'string' && SKILL_PATH.test(index.template)) {
+          openTemplate = () => view({
+            kicker: '템플릿', title: '스킬 템플릿', meta: 'skill_template/SKILL.md · "새 스킬"이 쓰는 템플릿',
+            facts: [['새 스킬', 'morvi는 name과 morvi-title을 입력한 이름으로 바꿉니다.'],
+              ['불러오는 때', '템플릿의 조건(myapp.exe, app.example.com)은 예시입니다. 그대로 두면, 스킬은 어느 앱에도 들어가지 않습니다.']],
+            path: index.template, foot: [] }, ver, tpl);
+          tpl.hidden = false;
+          tpl.addEventListener('click', openTemplate);
+        }
+        // Deep links (the skills guide links here): #skill-<name> opens that skill, #skills-template the template.
+        const fromHash = () => {
+          if (dlg && dlg.open) return;
+          if (location.hash === '#skills-template' && openTemplate) {
+            tpl.scrollIntoView({ block: 'center', behavior: 'instant' });
+            openTemplate();
+            return;
+          }
+          const m = /^#skill-([a-z0-9-]+)$/.exec(location.hash);
+          const s = m && all.find((x) => x.name === m[1]);
+          const card = s && document.getElementById('skill-' + s.name);
+          if (!card) return;
+          card.scrollIntoView({ block: 'center', behavior: 'instant' });
+          open(s, card.querySelector('.skc__view'));
+        };
+        fromHash();
+        window.addEventListener('hashchange', fromHash);
+      })
+      .catch(fail);
   }
 
   /* ---------- the spreadsheet in the demo ---------- */
@@ -612,6 +854,7 @@
 
   function init() {
     fillRelease();
+    initSkills();
     buildGrid();
     hasStory = initStory();
 

@@ -12,13 +12,21 @@ homepage/
 ├─ favicon.ico                16, 32, 48 px 아이콘
 ├─ assets/
 │  ├─ css/style.css           디자인 토큰, 레이아웃, 반응형 규칙
-│  ├─ js/main.js              스크롤 연출, 다운로드 정보 표시
+│  ├─ js/main.js              스크롤 연출, 다운로드 정보 표시, 기본 스킬 카드와 SKILL.md 보기
 │  ├─ brand/                  morvi 아이콘 SVG, 파비콘 PNG, OG 이미지
 │  └─ fonts/                  Pretendard, Instrument Sans, JetBrains Mono (OFL)
-├─ scripts/build-release.ps1  다운로드 ZIP과 release.js를 만드는 스크립트
+├─ scripts/
+│  ├─ build-release.ps1       다운로드 파일을 모두 만드는 스크립트(명령 하나)
+│  └─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
 ├─ downloads/                 build-release.ps1의 출력. git이 무시합니다.
 │  ├─ morvi-windows.zip
-│  └─ release.js
+│  ├─ release.js
+│  ├─ skills/
+│  │  ├─ index.json           기본 스킬 목록. 페이지가 읽습니다.
+│  │  ├─ <이름>.zip           기본 스킬마다 하나. morvi의 "가져오기"가 읽는 ZIP입니다.
+│  │  ├─ <이름>/SKILL.md      그 ZIP의 SKILL.md. 페이지의 "SKILL.md 보기"가 읽습니다.
+│  │  └─ skill_template/SKILL.md   "새 스킬"이 쓰는 템플릿
+│  └─ docs/skills-guide.html  docs/스킬안내.html의 사본
 └─ design_handoff_morvi_brand.zip   디자인팀 핸드오프 원본. git이 무시합니다. 배포하지 않습니다.
 ```
 
@@ -37,8 +45,9 @@ python -m http.server 8080 --bind 127.0.0.1
 
 참고:
 
-- `index.html`을 파일로 직접 열지 마세요. 브라우저가 글꼴 파일을 막을 수 있습니다.
+- `index.html`을 파일로 직접 열지 마세요. 브라우저가 글꼴 파일과 `downloads\skills\index.json`을 막을 수 있습니다.
 - `downloads\release.js`가 없으면, 다운로드 카드의 버전, 빌드, SHA-256이 "—"로 표시됩니다. 다운로드 버튼도 동작하지 않습니다.
+- `downloads\skills\index.json`이 없으면, 기본 스킬 카드 대신 "기본 스킬 목록을 표시하지 못했습니다."가 보입니다.
 
 ## 다운로드 파일 만들기
 
@@ -50,24 +59,49 @@ python -m http.server 8080 --bind 127.0.0.1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-release.ps1
 ```
 
-`build-release.ps1`은 다음 작업을 합니다.
+`build-release.ps1`은 한 커밋에서 다음 파일을 모두 만듭니다.
 
 1. 커밋(기본값: `master`)의 앱 파일을 `downloads\morvi-windows.zip`으로 묶습니다.
    - 묶는 파일: `apppilot`, `requirements.txt`, `setup.ps1`, `run.bat`, `README.md`, `docs`, `pyproject.toml`, `CHANGELOG.md`(0.2.0부터)
    - 이 목록은 `tools\install_local.ps1`이 설치하는 파일과 같습니다. `pyproject.toml`만 더 있습니다.
    - 커밋하지 않은 변경은 ZIP에 들어가지 않습니다.
-2. `downloads\release.js`를 만듭니다. 이 파일은 버전, 커밋, 커밋 날짜, ZIP 크기, SHA-256을 `window.MORVI_RELEASE`에 넣습니다.
+2. `build_skills.py`를 실행합니다. 이 스크립트는 1의 ZIP 안에 있는 `apppilot` 패키지로 기본 스킬을 내보냅니다. 그래서 기본 스킬과 앱은 항상 같은 커밋입니다.
+   - `downloads\skills\<이름>.zip`: 기본 스킬마다 하나입니다. morvi의 "내보내기…"와 같은 코드(`apppilot.skills.export_skill`)로 만듭니다. 그래서 morvi의 "가져오기"가 그대로 읽습니다. ZIP 안에는 `<이름>/SKILL.md`와 그 스킬의 다른 파일(`references/`)이 있습니다.
+   - 스크립트는 ZIP마다 가져오기 창의 검사(`apppilot.skills.inspect_import`)를 실행합니다. 검사를 통과하지 못하거나 이름이 달라지면, 스크립트는 실패합니다.
+   - `downloads\skills\<이름>\SKILL.md`: 그 ZIP의 `SKILL.md`입니다. 페이지의 "SKILL.md 보기"가 읽습니다.
+   - `downloads\skills\skill_template\SKILL.md`: "새 스킬"이 쓰는 템플릿입니다. 페이지의 "템플릿 보기"가 읽습니다.
+   - `downloads\skills\index.json`: 페이지가 읽는 목록입니다. 앱의 버전, 커밋, 커밋 날짜가 있습니다. 스킬마다 제목, 설명, 버전, 작성자, 언어, 라이선스, 불러오는 때(프로그램, 사이트, 창 제목, 요청의 낱말), 우선순위, 어림 토큰, `references/` 파일, ZIP의 경로, 크기, SHA-256이 있습니다. 어림 토큰은 morvi의 "스킬" 페이지와 같은 값(`Skill.tokens()`)입니다.
+   - `downloads\docs\skills-guide.html`: 커밋의 `docs\스킬안내.html` 사본입니다. "스킬 안내 사본"을 보세요.
+3. `downloads\release.js`를 만듭니다. 이 파일은 버전, 커밋, 커밋 날짜, ZIP 크기, SHA-256을 `window.MORVI_RELEASE`에 넣습니다.
    - 버전은 커밋의 `apppilot\VERSION`입니다. 0.2.0보다 오래된 커밋에서는 `pyproject.toml`의 버전입니다.
-3. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.2.0 (caa3d1f) -> ...\morvi-windows.zip (3625314 bytes, sha256 ...)`
+4. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.4.0 (9a8b079) -> ...\morvi-windows.zip (4051273 bytes, sha256 ...); 13 skill(s) -> ...\skills`
 
 참고:
 
-- 버전을 올리면, 커밋한 뒤 이 스크립트를 다시 실행하세요. 그러면 다운로드 카드가 새 버전을 표시합니다. 버전을 올리는 순서는 저장소의 `README.md`에서 "버전 관리"를 보세요.
+- 버전을 올리면, 커밋한 뒤 이 스크립트를 다시 실행하세요. 그러면 다운로드 카드와 기본 스킬 카드가 새 버전을 표시합니다. 버전을 올리는 순서는 저장소의 `README.md`에서 "버전 관리"를 보세요.
 - 다른 커밋을 묶으려면, `-Commit <커밋>`을 지정하세요.
-- 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`입니다.
-- 스크립트는 ZIP을 임시 파일에 먼저 씁니다. 스크립트가 실패하면, 이전 ZIP이 남습니다.
+- 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`입니다. `index.json`의 경로도 항상 `downloads/`로 시작합니다.
+- 다운로드 단추의 주소와 저장할 파일 이름은 `release.js`의 `file`에서 옵니다. 내려받는 파일을 바꾸려면, 이 스크립트의 `file`과 파일 이름을 바꾸세요.
+- `build_skills.py`에는 Python 3.11 이상이 필요합니다. 표준 라이브러리만 씁니다. 스크립트는 저장소의 `.venv`, `py -3`, `python`의 순서로 Python을 찾습니다. 다른 Python을 쓰려면, `-Python <python.exe>`를 지정하세요.
+- 기본 스킬만 내보냅니다. 스크립트는 이 PC의 내 스킬(`%APPDATA%\AppPilot\skills`)을 읽지 않습니다. 기본 스킬이 아닌 스킬이 섞이면, 스크립트는 실패합니다.
+- 스크립트는 모든 파일을 임시 파일과 임시 폴더(`downloads` 안)에 먼저 만듭니다. 그다음 이전 다운로드 파일을 바꿉니다. 스크립트가 실패하면, 이전 다운로드 파일이 모두 남습니다.
+- 같은 커밋을 다시 빌드하면, 기본 스킬 ZIP은 바이트까지 같습니다. ZIP 안의 파일 시각은 앱 ZIP의 시각입니다.
+- 앱 스킬이 없는 커밋(0.4.0보다 오래된 커밋)을 빌드하면, `index.json`의 스킬 목록은 비어 있습니다. 스킬 안내 사본도 없습니다.
 - `git archive`는 이 PC의 `core.autocrlf` 설정을 따릅니다. 그래서 다른 PC에서 만든 ZIP은 SHA-256이 다를 수 있습니다.
-- 앱 코드를 바꾸면, 커밋한 뒤 이 스크립트를 다시 실행하세요.
+- 앱 코드나 기본 스킬을 바꾸면, 커밋한 뒤 이 스크립트를 다시 실행하세요.
+- `tests\test_homepage_skills.py`는 `build_skills.py`를 시험합니다. 기본 스킬 ZIP은 가져오기 검사를 통과해야 합니다. 내 스킬은 섞이면 안 됩니다. 스킬 안내 사본의 링크는 홈페이지의 파일을 가리켜야 합니다.
+
+### 스킬 안내 사본
+
+- 홈페이지는 앱 스킬의 전체 설명을 `downloads\docs\skills-guide.html`로 링크합니다.
+- 이 파일은 빌드할 때 커밋의 `docs\스킬안내.html`을 복사한 것입니다. 원본은 `docs\스킬안내.html` 하나입니다. 사본을 고치지 마세요. 내용을 바꾸려면, `docs\스킬안내.md`와 `docs\스킬안내.html`을 고치고 커밋한 뒤 다시 빌드하세요.
+- 복사할 때 링크만 바꿉니다.
+  - 기본 스킬과 템플릿의 `SKILL.md` 링크(`../apppilot/skills/<이름>/SKILL.md`)는 홈페이지의 보기 창으로 갑니다: `../../index.html#skill-<이름>`, 템플릿은 `../../index.html#skills-template`. 이유: 정적 호스팅은 `.md` 파일을 화면에 보여 주지 않고 내려받게 할 수 있습니다. 예: `python -m http.server`는 `.md`를 `application/octet-stream`으로 보냅니다.
+  - 홈페이지에 없는 저장소 파일의 링크(예: `README.md`, `architecture.md`, `스킬안내.md`)는 글자만 남습니다.
+  - `#…` 링크와 웹 주소는 그대로입니다.
+- 링크를 바꾼 뒤에도 홈페이지에 없는 파일을 가리키는 링크가 있으면, 스크립트는 실패합니다.
+- 사본의 파일 이름은 영어(`skills-guide.html`)입니다. 이유: 정적 호스팅과 업로드 도구가 한글 파일 이름을 다르게 다룰 수 있습니다.
+- `index.html`은 안내의 절 제목으로 바로 갑니다: `#3-기본-스킬`, `#7-토큰과-비용`, `#11-스킬-만들기`, `#13-스킬-나누기`. 안내의 절 제목을 바꾸면, `index.html`의 링크도 고치세요.
 
 ## 배포
 
@@ -114,12 +148,32 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 | 1 | 히어로와 작동 방식 | `top`, `how` | 아이콘의 두 창이 앱 창의 영역과 대화 패널로 커집니다. 그다음 "놓고, 말하면, 움직인다."를 Excel 예시로 보여 줍니다. |
 | 2 | 지원 앱 | `apps` | 웹 브라우저, Office, 카카오톡, 그 밖의 Windows 앱 |
 | 3 | 여러 앱 | `multi` | 탭 등록과 앱 전환. 스크롤에 맞춰 Excel에서 Word로 전환합니다. |
-| 4 | 안전 | `safety` | 확인 카드와 안전 규칙 |
-| 5 | 함께 쓰기 | `together` | 사용자와 AI가 화면을 함께 쓰는 방식. 스크롤에 맞춰 타임라인이 진행합니다. |
-| 6 | 디테일 | `details` | 이미지 첨부, 작업 단계, 재개, 모델, 대화, 창 위치 유지 |
-| 7 | 데이터 | `privacy` | 보내는 데이터, 인증, 저장하지 않는 데이터 |
-| 8 | 시작하기 | `download` | 다운로드 카드, 설치 순서, 요구 사항 |
-| 9 | 자주 묻는 질문 | `faq` | 질문 6개 |
+| 4 | 앱 스킬 | `skills` | 스킬의 뜻과 안전, SKILL.md 예시, 기본 스킬 카드, SKILL.md 보기, 만들기(`skills-make`), 나누기, 비용, 스킬 안내 링크. "앱 스킬 섹션"을 보세요. |
+| 5 | 안전 | `safety` | 확인 카드와 안전 규칙 |
+| 6 | 함께 쓰기 | `together` | 사용자와 AI가 화면을 함께 쓰는 방식. 스크롤에 맞춰 타임라인이 진행합니다. |
+| 7 | 디테일 | `details` | 이미지 첨부, 작업 단계, 재개, 모델, 대화, 창 위치 유지 |
+| 8 | 데이터 | `privacy` | 보내는 데이터, 인증, 저장하지 않는 데이터 |
+| 9 | 시작하기 | `download` | 다운로드 카드, 새 소식, 설치 순서, 요구 사항 |
+| 10 | 자주 묻는 질문 | `faq` | 질문 6개 |
+
+## 앱 스킬 섹션
+
+- 기본 스킬 카드는 `main.js`가 `downloads\skills\index.json`으로 만듭니다. `index.html`에는 카드가 없습니다. 그래서 기본 스킬이 바뀌어도 `index.html`을 고치지 않습니다. 다시 빌드만 하세요.
+- `main.js`는 `index.json`을 `release.js`의 커밋으로 요청합니다(`?v=<커밋>`). 두 파일의 커밋이 다르면, 브라우저 콘솔에 경고를 씁니다. 이때는 `build-release.ps1`을 다시 실행하세요.
+- 카드: 제목(`morvi-title`), 버전, 이름, 프로그램, 사이트, 언어, 크기(어림 토큰), "SKILL.md 보기", ZIP 다운로드
+  - 프로그램과 사이트는 2개까지 보입니다. 나머지는 "외 N개"입니다. 전체는 "SKILL.md 보기"의 "불러오는 때"에 있습니다.
+  - 크기는 morvi의 "스킬" 페이지와 같이 표시합니다. 100 토큰부터는 10 단위로 반올림합니다. 예: "약 520 토큰"
+  - 순서: 프로그램이 있는 스킬, 그다음 사이트만 있는 스킬입니다. 각각 우선순위(`morvi-priority`)가 큰 순서, 그다음 이름의 순서입니다.
+  - 마지막 줄의 빈칸은 "내 앱의 스킬" 칸이 채웁니다. 이 칸은 "만들기와 나누기"로 갑니다.
+  - 휴대폰 폭(699px 이하)에서는 카드가 옆으로 넘어갑니다.
+- "SKILL.md 보기"는 대화 상자(`<dialog>`)에 그 스킬의 `SKILL.md`를 글자 그대로 보여 줍니다. 불러오는 때, 크기, 한 줄 소개의 크기, `references/` 파일도 보여 줍니다.
+  - Esc 키나 "닫기"로 닫습니다. 닫으면 키보드 포커스는 누른 단추로 돌아갑니다.
+  - 대화 상자가 열려 있으면, 페이지는 스크롤되지 않습니다(`html:has(.skview[open])`). 스크롤 막대의 자리는 `scrollbar-gutter: stable`이 지킵니다.
+- "템플릿 보기"는 같은 대화 상자에 템플릿(`skill_template/SKILL.md`)을 보여 줍니다.
+- 주소 끝이 `#skill-<이름>`이면(예: `index.html#skill-excel`), 페이지는 그 스킬의 카드로 가서 보기 창을 엽니다. `#skills-template`은 템플릿을 엽니다. 스킬 안내 사본의 링크가 이 주소를 씁니다. 스킬 하나를 다른 사람에게 보여 줄 때도 이 주소를 쓰세요.
+- `index.json`을 읽지 못하면(예: 다운로드 파일을 만들지 않았습니다, JavaScript가 꺼져 있습니다), 카드 대신 안내 문장과 스킬 안내 링크가 보입니다.
+- SKILL.md 예시(사내 전자결재)는 `docs\스킬안내.md`의 "예: 한국어 스킬"을 줄인 것입니다. 이 예시도 검사를 통과합니다.
+- 시작하기 섹션의 "새 소식"은 손으로 씁니다. 버전을 올리면, `CHANGELOG.md`의 새 항목으로 고치세요.
 
 ## 스크롤 연출
 
@@ -134,6 +188,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 ## 문구 기준
 
 - 페이지의 기능 설명은 저장소의 `README.md`를 따릅니다. 기준 커밋은 `55eb6fe`(2026-11-11)입니다.
+- 앱 스킬 섹션은 `docs\스킬안내.md`와 morvi의 "스킬" 페이지의 레이블을 따릅니다. 비용의 숫자(약 500–1,000 토큰, 작업 비용의 약 1–3%)와 새 소식의 숫자(비용 2–49% 감소)는 `CHANGELOG.md`의 v0.4.0 항목에서 왔습니다. 기준 커밋은 `9a8b079`(2026-11-12)입니다.
 - 앱의 동작이나 문구가 바뀌면, `index.html`의 해당 문장도 고치세요.
 - 연출의 단계 문구는 앱의 형식을 따릅니다. 예: `클릭: '3월' 시트`, `입력: =SUM(D2:D13)`, `키: Enter`, `앱 전환: Word · 보고서.docx`, `완료 · 4단계 · 22초`
 - 예시 Excel의 3월 매출 합계(₩184,320,000)는 `main.js`의 `MAR` 값의 합입니다. 값을 바꾸면, `index.html`의 답변 문장도 고치세요.

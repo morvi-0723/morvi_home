@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Builds the homepage download: morvi-windows.zip and release.js in homepage\downloads.
+    Builds the homepage downloads in homepage\downloads from one commit: morvi-windows.zip, release.js, the built-in
+    skills (skills\<name>.zip, skills\index.json) and the skills guide (docs\skills-guide.html).
 
 .DESCRIPTION
     AppPilot is the development codename of morvi; release.js keeps it as "codename".
@@ -10,23 +11,34 @@
        of the ZIP.
        Uncommitted changes are not packed.
        Users extract the ZIP and start the app with run.bat; the first run creates .venv with setup.ps1.
-    2. Writes release.js, which sets window.MORVI_RELEASE (version, commit, size and SHA-256 of the ZIP)
+    2. Runs build_skills.py (Python 3.11 or later) on that ZIP: every built-in skill of the commit as
+       skills\<name>.zip, written by apppilot.skills.export_skill (the .zip that the app's skills page exports and
+       imports) and checked with its import preview, skills\<name>\SKILL.md, the template, skills\index.json (the
+       list the page reads, with the version and commit) and docs\skills-guide.html (the skills guide of the
+       commit's docs folder, its links made to work on the site). Only built-in skills are published, never the
+       PC's own ones.
+    3. Writes release.js, which sets window.MORVI_RELEASE (version, commit, size and SHA-256 of the ZIP)
        for homepage\index.html. Its "file" is relative to index.html. The version is the commit's
        apppilot/VERSION (tools\release.py bumps it); commits before 0.2.0 have it in pyproject.toml.
-    The ZIP is written to a temporary file first, so a failed run keeps the previous download.
+    The ZIP and the skills are built into temporary files and folders first, so a failed run keeps the previous
+    downloads.
 
 .PARAMETER Commit
     The commit to pack. Default: master.
 
 .PARAMETER OutDir
-    The folder for morvi-windows.zip and release.js; made if missing. Default: homepage\downloads.
+    The folder for the downloads; made if missing. Default: homepage\downloads.
+
+.PARAMETER Python
+    The Python for build_skills.py. Default: the repository's .venv, else the py launcher (py -3), else python.
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File homepage\scripts\build-release.ps1
 #>
 param(
     [string]$Commit = 'master',
-    [string]$OutDir = (Join-Path $PSScriptRoot '..\downloads')
+    [string]$OutDir = (Join-Path $PSScriptRoot '..\downloads'),
+    [string]$Python = ''
 )
 $ErrorActionPreference = 'Stop'
 
@@ -47,6 +59,16 @@ function Read-Blob([string]$Path) {
     return $text
 }
 
+function Find-Python {
+    # build_skills.py needs Python 3.11 or later (standard library only): -Python, the repository's .venv, py, python.
+    if ($Python) { return , @($Python) }
+    $venv = Join-Path $repo '.venv\Scripts\python.exe'
+    if (Test-Path -LiteralPath $venv) { return , @($venv) }
+    if (Get-Command py -ErrorAction SilentlyContinue) { return , @('py', '-3') }
+    if (Get-Command python -ErrorAction SilentlyContinue) { return , @('python') }
+    throw 'No Python for the skill downloads: install Python 3.11 or later, or pass -Python <python.exe>.'
+}
+
 # The version: apppilot/VERSION (from 0.2.0 on), else the version in pyproject.toml (older commits).
 $version = Read-Blob 'apppilot/VERSION'
 if ($null -ne $version) {
@@ -62,14 +84,32 @@ $OutDir = [System.IO.Path]::GetFullPath($ExecutionContext.SessionState.Path.GetU
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $zip = Join-Path $OutDir 'morvi-windows.zip'
 $tmp = Join-Path $OutDir "morvi-windows.zip.$PID.tmp"
+$stage = Join-Path $OutDir "skills-build.$PID.tmp"
+$builtAt = [DateTimeOffset]::Now.ToString("yyyy-MM-dd'T'HH:mm:sszzz", [Globalization.CultureInfo]::InvariantCulture)
 $paths = @('apppilot', 'requirements.txt', 'setup.ps1', 'run.bat', 'README.md', 'docs', 'pyproject.toml')
 if (git -C $repo ls-tree --name-only $full -- CHANGELOG.md) { $paths += 'CHANGELOG.md' }  # from 0.2.0 on
 try {
     git -C $repo archive --format=zip -o $tmp $full @paths
     if ($LASTEXITCODE -ne 0) { throw 'git archive failed.' }
+
+    # The skills and their guide from the ZIP itself: the same commit as the app.
+    $py = Find-Python
+    $pyArgs = @($py | Select-Object -Skip 1)
+    & $py[0] @pyArgs (Join-Path $PSScriptRoot 'build_skills.py') --app-zip $tmp --out $stage --version $version `
+        --commit $short --commit-full $full --commit-date $date --built-at $builtAt
+    if ($LASTEXITCODE -ne 0) { throw "build_skills.py failed (exit code $LASTEXITCODE)." }
+
+    # Everything is built: replace the previous downloads.
     Move-Item -LiteralPath $tmp -Destination $zip -Force
+    foreach ($sub in 'skills', 'docs') {
+        $dst = Join-Path $OutDir $sub
+        if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
+        $built = Join-Path $stage $sub
+        if (Test-Path -LiteralPath $built) { Move-Item -LiteralPath $built -Destination $dst }
+    }
 } finally {
     if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 }
 $bytes = (Get-Item -LiteralPath $zip).Length
 $sha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -81,7 +121,7 @@ $release = [ordered]@{
     commit     = $short
     commitFull = $full
     commitDate = $date
-    builtAt    = [DateTimeOffset]::Now.ToString("yyyy-MM-dd'T'HH:mm:sszzz", [Globalization.CultureInfo]::InvariantCulture)
+    builtAt    = $builtAt
     file       = 'downloads/morvi-windows.zip'
     bytes      = $bytes
     sha256     = $sha256
@@ -90,4 +130,5 @@ $fields = foreach ($key in $release.Keys) { '  "{0}": {1}' -f $key, (ConvertTo-J
 $js = "// Generated by homepage/scripts/build-release.ps1. Do not edit.`nwindow.MORVI_RELEASE = {`n" + ($fields -join ",`n") + "`n};`n"
 [System.IO.File]::WriteAllText((Join-Path $OutDir 'release.js'), $js, (New-Object System.Text.UTF8Encoding $false))
 
-Write-Host "morvi $version ($short) -> $zip ($bytes bytes, sha256 $sha256)"
+$skillCount = @(([System.IO.File]::ReadAllText((Join-Path $OutDir 'skills\index.json')) | ConvertFrom-Json).skills).Count
+Write-Host "morvi $version ($short) -> $zip ($bytes bytes, sha256 $sha256); $skillCount skill(s) -> $(Join-Path $OutDir 'skills')"

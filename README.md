@@ -53,14 +53,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 `build-release.ps1`은 다음 작업을 합니다.
 
 1. 커밋(기본값: `master`)의 앱 파일을 `downloads\morvi-windows.zip`으로 묶습니다.
-   - 묶는 파일: `apppilot`, `requirements.txt`, `setup.ps1`, `run.bat`, `README.md`, `docs`, `pyproject.toml`
+   - 묶는 파일: `apppilot`, `requirements.txt`, `setup.ps1`, `run.bat`, `README.md`, `docs`, `pyproject.toml`, `CHANGELOG.md`(0.2.0부터)
    - 이 목록은 `tools\install_local.ps1`이 설치하는 파일과 같습니다. `pyproject.toml`만 더 있습니다.
    - 커밋하지 않은 변경은 ZIP에 들어가지 않습니다.
 2. `downloads\release.js`를 만듭니다. 이 파일은 버전, 커밋, 커밋 날짜, ZIP 크기, SHA-256을 `window.MORVI_RELEASE`에 넣습니다.
-3. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.1.0 (1dc77cf) -> ...\morvi-windows.zip (794473 bytes, sha256 ...)`
+   - 버전은 커밋의 `apppilot\VERSION`입니다. 0.2.0보다 오래된 커밋에서는 `pyproject.toml`의 버전입니다.
+3. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.2.0 (caa3d1f) -> ...\morvi-windows.zip (3625314 bytes, sha256 ...)`
 
 참고:
 
+- 버전을 올리면, 커밋한 뒤 이 스크립트를 다시 실행하세요. 그러면 다운로드 카드가 새 버전을 표시합니다. 버전을 올리는 순서는 저장소의 `README.md`에서 "버전 관리"를 보세요.
 - 다른 커밋을 묶으려면, `-Commit <커밋>`을 지정하세요.
 - 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`입니다.
 - 스크립트는 ZIP을 임시 파일에 먼저 씁니다. 스크립트가 실패하면, 이전 ZIP이 남습니다.

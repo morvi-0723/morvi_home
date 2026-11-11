@@ -152,7 +152,7 @@ def export(skills, out: Path) -> list[dict]:
             "keywords": list(skill.keywords),
             "priority": skill.priority,
             "tokens": skill.tokens(),
-            "listTokens": skill.references_tokens(),
+            "listTokens": skill.references_tokens() if hasattr(skill, "references_tokens") else 0,  # before 0.4.2: no list
             "lineTokens": skill.line_tokens(),
             "clipped": skill.clipped,
             "references": list(skill.references),

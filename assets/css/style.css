@@ -832,6 +832,16 @@ code { font-family: var(--f-mono); font-size: .88em; }
 .dl__sha code { flex: 1; min-width: 0; font-size: 10.5px; line-height: 1.55; color: var(--p-2); word-break: break-all; }
 .copy { flex: none; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); font-size: 11.5px; color: var(--paper); transition: background-color .2s; }
 .copy:hover { background: rgba(255, 255, 255, .08); }
+/* What the card offers comes from release.js: the installer (html[data-dl="setup"]), else (an older release, no
+   release.js, no JS) the ZIP. */
+html:not([data-dl="setup"]) [data-for="setup"], html[data-dl="setup"] [data-for="zip"] { display: none !important; }
+.dl__note { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--p-3); word-break: keep-all; }
+.dl__zip { margin: 34px auto 0; max-width: 360px; text-align: left; }
+.dl__zip-h { font-size: 10.5px; color: var(--p-3); }
+.dl__zip-d { margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--p-2); word-break: keep-all; }
+.dl__zip-d code { color: var(--paper); }
+.dl__card .dl__zip .btn { margin-top: 14px; }
+.dl__zip .dl__meta { margin-top: 18px; }
 .dl__h { font-size: 22px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 18px; }
 .dsteps { display: grid; }
 .dsteps li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); }
@@ -846,6 +856,7 @@ code { font-family: var(--f-mono); font-size: .88em; }
 .req li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
 .req li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--night); }
 .req__more { margin-top: 14px; font-size: 13.5px; color: var(--stone-t); }
+.req--keep { margin-top: 14px; }
 .news { position: relative; grid-area: news; padding: 26px 28px 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
 .news__t { display: flex; align-items: center; gap: 10px; font: 600 20px/1.3 var(--f-latin); letter-spacing: -.02em; }
 .news__k { padding: 4px 10px; border-radius: 999px; background: var(--night); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; }

@@ -534,13 +534,22 @@
         <p class="dl__name"><span class="wordmark">morvi</span><span class="dl__for">Windows 11용</span></p>
         <a class="btn btn--paper btn--lg" href="downloads/morvi-windows.zip" download="morvi-windows.zip" data-dl-link>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-          ZIP 다운로드<span class="btn__meta" data-rel="size"></span>
+          <span data-for="setup">설치 파일 다운로드</span><span data-for="zip">ZIP 다운로드</span><span class="btn__meta" data-rel="size"></span>
         </a>
+        <p class="dl__note" data-for="setup">Python이 필요 없습니다. 관리자 권한도 필요 없습니다.</p>
         <dl class="dl__meta">
           <div><dt>버전</dt><dd data-rel="version">v0.1.0</dd></div>
           <div><dt>빌드</dt><dd><span data-rel="commit">—</span> · <span data-rel="date">—</span></dd></div>
-          <div class="dl__sha"><dt>SHA-256</dt><dd><code data-rel="sha">—</code><button class="copy" type="button" data-copy-sha>복사</button></dd></div>
+          <div class="dl__sha"><dt>SHA-256</dt><dd><code data-rel="sha">—</code><button class="copy" type="button" data-copy="sha"><span class="sr-only" data-for="setup">설치 파일의 SHA-256</span><span class="sr-only" data-for="zip">ZIP의 SHA-256</span><span data-copy-label>복사</span></button></dd></div>
         </dl>
+        <div class="dl__zip" data-for="setup">
+          <p class="dl__zip-h mono">개발자용 ZIP</p>
+          <p class="dl__zip-d">압축을 풀고 <code>run.bat</code>으로 실행합니다. Python 3.11이 필요합니다.</p>
+          <a class="btn btn--line btn--sm" href="downloads/morvi-windows.zip" download="morvi-windows.zip" data-dl-zip>ZIP 다운로드<span class="btn__meta" data-rel="zip-size"></span></a>
+          <dl class="dl__meta">
+            <div class="dl__sha"><dt>SHA-256</dt><dd><code data-rel="zip-sha">—</code><button class="copy" type="button" data-copy="zip-sha"><span class="sr-only">ZIP의 SHA-256</span><span data-copy-label>복사</span></button></dd></div>
+          </dl>
+        </div>
       </div>
 
       <aside class="news rv" aria-labelledby="news-title">
@@ -554,7 +563,14 @@
 
       <div class="dl__how">
         <h3 class="dl__h rv">설치 순서</h3>
-        <ol class="dsteps">
+        <ol class="dsteps" data-for="setup">
+          <li class="rv" style="--i:0"><span class="dsteps__n mono">1</span><div><b>설치 파일을 받아 실행합니다.</b><p>"Windows의 PC 보호" 창이 열리면, "추가 정보"를 클릭하고 "실행"을 클릭합니다. 설치 파일에 아직 코드 서명이 없어서 이 창이 열립니다.</p></div></li>
+          <li class="rv" style="--i:1"><span class="dsteps__n mono">2</span><div><b>"설치"를 클릭합니다.</b><p>설치 파일은 morvi를 지금 Windows 계정에만 설치합니다. 관리자 권한이 필요 없습니다. 마지막 화면에서 "마침"을 클릭하면, morvi가 시작됩니다.</p></div></li>
+          <li class="rv" style="--i:2"><span class="dsteps__n mono">3</span><div><b>Azure에 로그인합니다.</b><p>터미널에서 <code>az login</code>을 실행합니다. Azure CLI가 없으면, 첫 요청 때 브라우저 로그인을 안내합니다.</p></div></li>
+          <li class="rv" style="--i:3"><span class="dsteps__n mono">4</span><div><b>내 모델을 연결합니다.</b><p>설정 → 모델에서 Azure OpenAI 엔드포인트와 배포를 프로필로 추가합니다. 그다음 연결 테스트를 누릅니다.</p></div></li>
+          <li class="rv" style="--i:4"><span class="dsteps__n mono">5</span><div><b>앱을 놓고, 말하세요.</b><p>앱 창을 왼쪽 영역에 놓고, 대화창에 할 일을 씁니다.</p></div></li>
+        </ol>
+        <ol class="dsteps" data-for="zip">
           <li class="rv" style="--i:0"><span class="dsteps__n mono">1</span><div><b>ZIP을 받아 압축을 풉니다.</b><p>원하는 폴더에 압축을 풉니다.</p></div></li>
           <li class="rv" style="--i:1"><span class="dsteps__n mono">2</span><div><b>Azure에 로그인합니다.</b><p>터미널에서 <code>az login</code>을 실행합니다. Azure CLI가 없으면, 첫 요청 때 브라우저 로그인을 안내합니다.</p></div></li>
           <li class="rv" style="--i:2"><span class="dsteps__n mono">3</span><div><b><code>run.bat</code>을 더블클릭합니다.</b><p>첫 실행에서 Python 환경을 자동으로 만듭니다. 몇 분 걸릴 수 있습니다.</p></div></li>
@@ -565,12 +581,21 @@
           <p class="req__h mono">필요한 것</p>
           <ul>
             <li>Windows 11</li>
-            <li>Python 3.11</li>
+            <li data-for="zip">Python 3.11</li>
             <li>Azure OpenAI 리소스와 computer-use 지원 배포 (예: gpt-6-astra)</li>
             <li>Azure CLI 로그인 또는 API 키 환경 변수</li>
             <li>Entra ID로 로그인하면, 그 계정에 리소스의 Cognitive Services OpenAI User 역할</li>
           </ul>
-          <p class="req__more">자세한 설명은 ZIP 안의 <code>README.md</code>에 있습니다.</p>
+          <p class="req__more" data-for="zip">자세한 설명은 ZIP 안의 <code>README.md</code>에 있습니다.</p>
+          <p class="req__more" data-for="setup">자세한 설명은 <code>README.md</code>에 있습니다. 이 파일은 설치 폴더 <code>%LOCALAPPDATA%\Programs\morvi</code>에 있습니다.</p>
+        </div>
+        <div class="req req--keep rv" data-for="setup">
+          <p class="req__h mono">업데이트와 제거</p>
+          <ul>
+            <li>업데이트하려면, 새 설치 파일을 실행합니다. 설치 파일이 실행 중인 morvi를 닫습니다. 업데이트가 끝나면, morvi를 다시 시작합니다.</li>
+            <li>제거하려면, 설정 → 앱 → 설치된 앱에서 morvi를 제거합니다.</li>
+            <li>제거할 때 설정과 로그를 남길지 묻습니다. 기본값은 "남기기"입니다.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -591,7 +616,12 @@
       </details>
       <details class="qa rv">
         <summary>어떤 PC에서 쓸 수 있나요?</summary>
-        <p>Windows 11과 Python 3.11이 필요합니다. macOS는 지원하지 않습니다.</p>
+        <p data-for="setup">Windows 11이 필요합니다. 설치 파일에는 Python이 들어 있습니다. ZIP으로 설치하면, Python 3.11이 필요합니다. macOS는 지원하지 않습니다.</p>
+        <p data-for="zip">Windows 11과 Python 3.11이 필요합니다. macOS는 지원하지 않습니다.</p>
+      </details>
+      <details class="qa rv" data-for="setup">
+        <summary>설치할 때 "Windows의 PC 보호" 창이 열리면 어떻게 하나요?</summary>
+        <p>"추가 정보"를 클릭하고, "실행"을 클릭하세요. 설치 파일에 아직 코드 서명이 없어서 Windows가 이 창을 엽니다. 받은 파일이 맞는지 확인하려면, PowerShell에서 <code>Get-FileHash</code>로 파일의 <span class="nowrap">SHA-256</span>을 구하고 다운로드 카드의 값과 비교하세요.</p>
       </details>
       <details class="qa rv">
         <summary>모든 앱에서 되나요?</summary>

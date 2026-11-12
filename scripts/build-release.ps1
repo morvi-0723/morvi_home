@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
-    Builds the homepage downloads in homepage\downloads from one commit: morvi-windows.zip, release.js, the built-in
-    skills (skills\<name>.zip, skills\index.json) and the skills guide (docs\skills-guide.html).
+    Builds the homepage downloads in homepage\downloads from one commit: morvi-setup-<version>.exe, morvi-windows.zip,
+    release.js, the built-in skills (skills\<name>.zip, skills\index.json) and the skills guide
+    (docs\skills-guide.html).
 
 .DESCRIPTION
     AppPilot is the development codename of morvi; release.js keeps it as "codename".
@@ -17,11 +18,15 @@
        list the page reads, with the version and commit) and docs\skills-guide.html (the skills guide of the
        commit's docs folder, its links made to work on the site). Only built-in skills are published, never the
        PC's own ones.
-    3. Writes release.js, which sets window.MORVI_RELEASE (version, commit, size and SHA-256 of the ZIP)
-       for homepage\index.html. Its "file" is relative to index.html. The version is the commit's
-       apppilot/VERSION (tools\release.py bumps it); commits before 0.2.0 have it in pyproject.toml.
-    The ZIP and the skills are built into temporary files and folders first, so a failed run keeps the previous
-    downloads.
+    3. Builds the installer of the commit, morvi-setup-<version>.exe, with tools\build_installer.ps1 -FromCommit: the
+       commit's app, its installer folder and its design folder, with a bundled Python (the user's PC needs no Python).
+       A commit without an installer (installer\morvi.iss), or -NoInstaller, publishes the ZIP only.
+    4. Writes release.js, which sets window.MORVI_RELEASE (version, commit, size and SHA-256 of the ZIP, and "setup":
+       the file, size and SHA-256 of the installer) for homepage\index.html. The files are relative to index.html.
+       The version is the commit's apppilot/VERSION (tools\release.py bumps it); commits before 0.2.0 have it in
+       pyproject.toml.
+    The ZIP, the skills and the installer are built into temporary files and folders first, so a failed run keeps
+    the previous downloads.
 
 .PARAMETER Commit
     The commit to pack. Default: master.
@@ -32,13 +37,22 @@
 .PARAMETER Python
     The Python for build_skills.py. Default: the repository's .venv, else the py launcher (py -3), else python.
 
+.PARAMETER NoInstaller
+    Publish the ZIP only: no installer build, no "setup" in release.js (the page then offers the ZIP).
+
+.PARAMETER InstallerScript
+    The installer build script, called with -Commit <sha> -FromCommit -OutDir <folder>; it must make
+    morvi-setup-<version>.exe there. Default: tools\build_installer.ps1 of this checkout.
+
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File homepage\scripts\build-release.ps1
 #>
 param(
     [string]$Commit = 'master',
     [string]$OutDir = (Join-Path $PSScriptRoot '..\downloads'),
-    [string]$Python = ''
+    [string]$Python = '',
+    [switch]$NoInstaller,
+    [string]$InstallerScript = ''
 )
 $ErrorActionPreference = 'Stop'
 
@@ -69,6 +83,16 @@ function Find-Python {
     throw 'No Python for the skill downloads: install Python 3.11 or later, or pass -Python <python.exe>.'
 }
 
+function Get-Sha256([string]$Path) {
+    # .NET, not Get-FileHash: Windows PowerShell started with PowerShell 7's module path (from a pwsh session or a
+    # program it started) has no Get-FileHash.
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $hash = [System.Security.Cryptography.SHA256]::Create().ComputeHash($stream)
+        return ([System.BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+    } finally { $stream.Dispose() }
+}
+
 # The version: apppilot/VERSION (from 0.2.0 on), else the version in pyproject.toml (older commits).
 $version = Read-Blob 'apppilot/VERSION'
 if ($null -ne $version) {
@@ -85,9 +109,15 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $zip = Join-Path $OutDir 'morvi-windows.zip'
 $tmp = Join-Path $OutDir "morvi-windows.zip.$PID.tmp"
 $stage = Join-Path $OutDir "skills-build.$PID.tmp"
+$setupStage = Join-Path $OutDir "setup-build.$PID.tmp"
+$setupName = "morvi-setup-$version.exe"
 $builtAt = [DateTimeOffset]::Now.ToString("yyyy-MM-dd'T'HH:mm:sszzz", [Globalization.CultureInfo]::InvariantCulture)
 $paths = @('apppilot', 'requirements.txt', 'setup.ps1', 'run.bat', 'README.md', 'docs', 'pyproject.toml')
 if (git -C $repo ls-tree --name-only $full -- CHANGELOG.md) { $paths += 'CHANGELOG.md' }  # from 0.2.0 on
+# The installer: from the first commit with installer\morvi.iss on, unless -NoInstaller.
+$withSetup = (-not $NoInstaller) -and [bool](git -C $repo ls-tree --name-only $full -- installer/morvi.iss)
+if (-not $NoInstaller -and -not $withSetup) { Write-Warning "Commit $short has no installer (installer\morvi.iss): the ZIP only." }
+if (-not $InstallerScript) { $InstallerScript = Join-Path $repo 'tools\build_installer.ps1' }
 try {
     git -C $repo archive --format=zip -o $tmp $full @paths
     if ($LASTEXITCODE -ne 0) { throw 'git archive failed.' }
@@ -99,6 +129,13 @@ try {
         --commit $short --commit-full $full --commit-date $date --built-at $builtAt
     if ($LASTEXITCODE -ne 0) { throw "build_skills.py failed (exit code $LASTEXITCODE)." }
 
+    # The installer of the same commit (its app, installer and design folders), into the temporary folder.
+    if ($withSetup) {
+        & $InstallerScript -Commit $full -FromCommit -OutDir $setupStage
+        if ($LASTEXITCODE -ne 0) { throw "The installer build failed (exit code $LASTEXITCODE)." }
+        if (-not (Test-Path -LiteralPath (Join-Path $setupStage $setupName))) { throw "The installer build made no $setupName." }
+    }
+
     # Everything is built: replace the previous downloads.
     Move-Item -LiteralPath $tmp -Destination $zip -Force
     foreach ($sub in 'skills', 'docs') {
@@ -107,12 +144,15 @@ try {
         $built = Join-Path $stage $sub
         if (Test-Path -LiteralPath $built) { Move-Item -LiteralPath $built -Destination $dst }
     }
+    Get-ChildItem -LiteralPath $OutDir -Filter 'morvi-setup-*.exe' -File | Remove-Item -Force
+    if ($withSetup) { Move-Item -LiteralPath (Join-Path $setupStage $setupName) -Destination (Join-Path $OutDir $setupName) }
 } finally {
     if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+    if (Test-Path -LiteralPath $setupStage) { Remove-Item -LiteralPath $setupStage -Recurse -Force }
 }
 $bytes = (Get-Item -LiteralPath $zip).Length
-$sha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+$sha256 = Get-Sha256 $zip
 
 $release = [ordered]@{
     name       = 'morvi'
@@ -126,9 +166,19 @@ $release = [ordered]@{
     bytes      = $bytes
     sha256     = $sha256
 }
+$setupNote = 'no installer'
+if ($withSetup) {
+    $exe = Join-Path $OutDir $setupName
+    $release['setup'] = [ordered]@{
+        file   = "downloads/$setupName"
+        bytes  = (Get-Item -LiteralPath $exe).Length
+        sha256 = Get-Sha256 $exe
+    }
+    $setupNote = "$exe ($($release.setup.bytes) bytes, sha256 $($release.setup.sha256))"
+}
 $fields = foreach ($key in $release.Keys) { '  "{0}": {1}' -f $key, (ConvertTo-Json -InputObject $release[$key] -Compress) }
 $js = "// Generated by homepage/scripts/build-release.ps1. Do not edit.`nwindow.MORVI_RELEASE = {`n" + ($fields -join ",`n") + "`n};`n"
 [System.IO.File]::WriteAllText((Join-Path $OutDir 'release.js'), $js, (New-Object System.Text.UTF8Encoding $false))
 
 $skillCount = @(([System.IO.File]::ReadAllText((Join-Path $OutDir 'skills\index.json')) | ConvertFrom-Json).skills).Count
-Write-Host "morvi $version ($short) -> $zip ($bytes bytes, sha256 $sha256); $skillCount skill(s) -> $(Join-Path $OutDir 'skills')"
+Write-Host "morvi $version ($short) -> $zip ($bytes bytes, sha256 $sha256); $skillCount skill(s) -> $(Join-Path $OutDir 'skills'); setup -> $setupNote"

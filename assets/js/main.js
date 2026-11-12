@@ -46,41 +46,60 @@
     if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
     return Math.max(1, Math.round(n / 1024)) + ' KB';
   }
+  const SHA256 = /^[0-9a-f]{64}$/;
+  const SETUP_FILE = /^downloads\/morvi-setup-[0-9A-Za-z.+-]+\.exe$/;
+  // The installer of release.js (build-release.ps1 writes "setup" from 0.5.0 on); null for an older release.js.
+  function releaseSetup(R) {
+    const s = R && R.setup;
+    if (!s || !SETUP_FILE.test(s.file || '') || !SHA256.test(s.sha256 || '')) return null;
+    return typeof s.bytes === 'number' && s.bytes > 0 ? s : null;
+  }
   function fillRelease() {
     const R = window.MORVI_RELEASE;
-    const copyBtn = $('[data-copy-sha]');
-    if (!R || !/^[0-9a-f]{64}$/.test(R.sha256 || '')) {
-      if (copyBtn) copyBtn.hidden = true;
+    const copies = $$('[data-copy]');
+    if (!R || !SHA256.test(R.sha256 || '')) {
+      doc.dataset.dl = 'zip';
+      copies.forEach((b) => { b.hidden = true; });
       return;
     }
+    // The big button downloads the installer; the ZIP stays for developers. An older release: the ZIP only.
+    const setup = releaseSetup(R);
+    const main = setup || R;
+    doc.dataset.dl = setup ? 'setup' : 'zip';
     const set = (k, v) => $$(`[data-rel="${k}"]`).forEach((el) => setText(el, v));
     set('version', 'v' + R.version);
     set('commit', R.commit);
     set('date', R.commitDate);
-    set('sha', R.sha256);
-    set('size', formatBytes(R.bytes));
-    $$('[data-dl-link]').forEach((a) => {
-      a.href = R.file + '?v=' + encodeURIComponent(R.commit);
-      a.download = String(R.file).split('/').pop();
-    });
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        let label = '복사됨';
+    set('sha', main.sha256);
+    set('size', formatBytes(main.bytes));
+    set('zip-sha', R.sha256);
+    set('zip-size', formatBytes(R.bytes));
+    const point = (a, file) => {
+      a.href = file + '?v=' + encodeURIComponent(R.commit);
+      a.download = String(file).split('/').pop();
+    };
+    $$('[data-dl-link]').forEach((a) => point(a, main.file));
+    $$('[data-dl-zip]').forEach((a) => point(a, R.file));
+    copies.forEach((btn) => {
+      const value = btn.dataset.copy === 'zip-sha' ? R.sha256 : main.sha256;
+      const label = $('[data-copy-label]', btn);
+      btn.addEventListener('click', async () => {
+        let done = '복사됨';
         try {
-          await navigator.clipboard.writeText(R.sha256);
+          await navigator.clipboard.writeText(value);
         } catch (e) {
-          const code = $('[data-rel="sha"]');
+          const code = $(`[data-rel="${btn.dataset.copy}"]`, btn.parentElement);
           const range = document.createRange();
           range.selectNodeContents(code);
           const sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
-          label = '선택됨';
+          done = '선택됨';
         }
-        copyBtn.textContent = label;
-        setTimeout(() => { copyBtn.textContent = '복사'; }, 1600);
+        setText(label, done);
+        setTimeout(() => { setText(label, '복사'); }, 1600);
       });
-    }
+    });
   }
 
   /* ---------- app skills (downloads/skills/index.json, made with release.js by build-release.ps1) ---------- */

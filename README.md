@@ -19,7 +19,8 @@ homepage/
 │  ├─ build-release.ps1       다운로드 파일을 모두 만드는 스크립트(명령 하나)
 │  └─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
 ├─ downloads/                 build-release.ps1의 출력. git이 무시합니다.
-│  ├─ morvi-windows.zip
+│  ├─ morvi-setup-<버전>.exe  설치 프로그램. 다운로드 카드의 첫 단추입니다.
+│  ├─ morvi-windows.zip       개발자용 ZIP
 │  ├─ release.js
 │  ├─ skills/
 │  │  ├─ index.json           기본 스킬 목록. 페이지가 읽습니다.
@@ -46,7 +47,8 @@ python -m http.server 8080 --bind 127.0.0.1
 참고:
 
 - `index.html`을 파일로 직접 열지 마세요. 브라우저가 글꼴 파일과 `downloads\skills\index.json`을 막을 수 있습니다.
-- `downloads\release.js`가 없으면, 다운로드 카드의 버전, 빌드, SHA-256이 "—"로 표시됩니다. 다운로드 버튼도 동작하지 않습니다.
+- `downloads\release.js`가 없으면, 다운로드 카드는 ZIP의 카드입니다. 버전, 빌드, SHA-256은 "—"로 표시됩니다. 다운로드 버튼은 동작하지 않습니다. 복사 버튼은 보이지 않습니다.
+- `release.js`에 `setup`이 없으면(설치 프로그램이 없는 릴리스), 다운로드 카드는 ZIP의 카드입니다.
 - `downloads\skills\index.json`이 없으면, 기본 스킬 카드 대신 "기본 스킬 목록을 표시하지 못했습니다."가 보입니다.
 
 ## 다운로드 파일 만들기
@@ -60,6 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 ```
 
 `build-release.ps1`은 한 커밋에서 다음 파일을 모두 만듭니다.
+3단계(설치 프로그램)에는 Inno Setup 6.7.4가 필요합니다. 설치 방법은 저장소의 `README.md`에서 "설치 프로그램 빌드"를 보세요.
 
 1. 커밋(기본값: `master`)의 앱 파일을 `downloads\morvi-windows.zip`으로 묶습니다.
    - 묶는 파일: `apppilot`, `requirements.txt`, `setup.ps1`, `run.bat`, `README.md`, `docs`, `pyproject.toml`, `CHANGELOG.md`(0.2.0부터)
@@ -72,24 +75,37 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
    - `downloads\skills\skill_template\SKILL.md`: "새 스킬"이 쓰는 템플릿입니다. 페이지의 "템플릿 보기"가 읽습니다.
    - `downloads\skills\index.json`: 페이지가 읽는 목록입니다. 앱의 버전, 커밋, 커밋 날짜가 있습니다. 스킬마다 제목, 설명, 버전, 작성자, 언어, 라이선스, 불러오는 때(프로그램, 사이트, 창 제목, 요청의 낱말), 우선순위, 어림 토큰, `references/` 파일, ZIP의 경로, 크기, SHA-256이 있습니다. 어림 토큰은 morvi의 "스킬" 페이지와 같은 값(`Skill.tokens()`)입니다.
    - `downloads\docs\skills-guide.html`: 커밋의 `docs\스킬안내.html` 사본입니다. "스킬 안내 사본"을 보세요.
-3. `downloads\release.js`를 만듭니다. 이 파일은 버전, 커밋, 커밋 날짜, ZIP 크기, SHA-256을 `window.MORVI_RELEASE`에 넣습니다.
+3. 커밋의 설치 프로그램 `downloads\morvi-setup-<버전>.exe`를 만듭니다. 스크립트는 `tools\build_installer.ps1 -FromCommit`을 실행합니다. 그래서 설치 프로그램의 앱, `installer` 폴더, 디자인은 모두 그 커밋의 파일입니다.
+   - `installer\morvi.iss`가 없는 커밋(예: v0.4.2와 그 이전의 릴리스)이면, 스크립트는 경고를 출력하고 ZIP만 만듭니다.
+   - 설치 프로그램의 빌드가 실패하면, 스크립트는 실패합니다. 이전 다운로드 파일은 모두 남습니다.
+   - 빌드가 끝나면, 스크립트는 이전 설치 프로그램(`morvi-setup-*.exe`)을 지웁니다.
+   - 설치 프로그램을 만들지 않으려면, `-NoInstaller`를 지정하세요. 이때 `release.js`에는 `setup`이 없습니다. 페이지는 ZIP의 카드를 표시합니다. 스크립트는 이전 설치 프로그램도 지웁니다.
+   - 다른 빌드 스크립트를 쓰려면, `-InstallerScript <ps1>`를 지정하세요. 테스트가 이 옵션을 씁니다. 그 스크립트는 `-Commit <커밋> -FromCommit -OutDir <폴더>`를 받고, 그 폴더에 `morvi-setup-<버전>.exe`를 만들어야 합니다.
+4. `downloads\release.js`를 만듭니다. 이 파일은 버전, 커밋, 커밋 날짜, ZIP의 크기와 SHA-256을 `window.MORVI_RELEASE`에 넣습니다.
+   - 설치 프로그램이 있으면, `setup`(파일, 크기, SHA-256)도 넣습니다.
    - 버전은 커밋의 `apppilot\VERSION`입니다. 0.2.0보다 오래된 커밋에서는 `pyproject.toml`의 버전입니다.
-4. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.4.0 (9a8b079) -> ...\morvi-windows.zip (4051273 bytes, sha256 ...); 13 skill(s) -> ...\skills`
+5. 마지막 줄에 결과를 출력합니다. 예: `morvi 0.5.0 (b66a4d1) -> ...\morvi-windows.zip (… bytes, sha256 …); 13 skill(s) -> ...\skills; setup -> ...\morvi-setup-0.5.0.exe (… bytes, sha256 …)`. 설치 프로그램이 없으면, 끝은 `setup -> no installer`입니다.
 
 참고:
 
 - 버전을 올리면, 커밋한 뒤 이 스크립트를 다시 실행하세요. 그러면 다운로드 카드와 기본 스킬 카드가 새 버전을 표시합니다. 버전을 올리는 순서는 저장소의 `README.md`에서 "버전 관리"를 보세요.
 - 다른 커밋을 묶으려면, `-Commit <커밋>`을 지정하세요.
-- 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`입니다. `index.json`의 경로도 항상 `downloads/`로 시작합니다.
-- 다운로드 단추의 주소와 저장할 파일 이름은 `release.js`의 `file`에서 옵니다. 내려받는 파일을 바꾸려면, 이 스크립트의 `file`과 파일 이름을 바꾸세요.
+- 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`과 `downloads/morvi-setup-<버전>.exe`입니다. `index.json`의 경로도 항상 `downloads/`로 시작합니다.
+- 다운로드 단추의 주소와 저장할 파일 이름은 `release.js`에서 옵니다.
+  - 큰 다운로드 단추는 `setup.file`(설치 프로그램)을 씁니다. `setup`이 없으면, `file`(ZIP)을 씁니다.
+  - "개발자용 ZIP"의 단추는 항상 `file`을 씁니다.
+  - 내려받는 파일을 바꾸려면, 이 스크립트의 `file`과 파일 이름을 바꾸세요.
 - `build_skills.py`에는 Python 3.11 이상이 필요합니다. 표준 라이브러리만 씁니다. 스크립트는 저장소의 `.venv`, `py -3`, `python`의 순서로 Python을 찾습니다. 다른 Python을 쓰려면, `-Python <python.exe>`를 지정하세요.
 - 기본 스킬만 내보냅니다. 스크립트는 이 PC의 내 스킬(`%APPDATA%\AppPilot\skills`)을 읽지 않습니다. 기본 스킬이 아닌 스킬이 섞이면, 스크립트는 실패합니다.
 - 스크립트는 모든 파일을 임시 파일과 임시 폴더(`downloads` 안)에 먼저 만듭니다. 그다음 이전 다운로드 파일을 바꿉니다. 스크립트가 실패하면, 이전 다운로드 파일이 모두 남습니다.
-- 같은 커밋을 다시 빌드하면, 기본 스킬 ZIP은 바이트까지 같습니다. ZIP 안의 파일 시각은 앱 ZIP의 시각입니다.
+- 같은 커밋을 다시 빌드하면, 기본 스킬 ZIP은 바이트까지 같습니다. ZIP 안의 파일 시각은 앱 ZIP의 시각입니다. 설치 프로그램도 바이트까지 같습니다.
 - 앱 스킬이 없는 커밋(0.4.0보다 오래된 커밋)을 빌드하면, `index.json`의 스킬 목록은 비어 있습니다. 스킬 안내 사본도 없습니다.
 - `git archive`는 이 PC의 `core.autocrlf` 설정을 따릅니다. 그래서 다른 PC에서 만든 ZIP은 SHA-256이 다를 수 있습니다.
 - 앱 코드나 기본 스킬을 바꾸면, 커밋한 뒤 이 스크립트를 다시 실행하세요.
 - `tests\test_homepage_skills.py`는 `build_skills.py`를 시험합니다. 기본 스킬 ZIP은 가져오기 검사를 통과해야 합니다. 내 스킬은 섞이면 안 됩니다. 스킬 안내 사본의 링크는 홈페이지의 파일을 가리켜야 합니다.
+- `tests\test_homepage_release.py`는 `build-release.ps1`과 다운로드 카드를 시험합니다. 설치 프로그램의 빌드는 대역 스크립트(`-InstallerScript`)가 맡습니다.
+  - `release.js`의 `setup`, 실패한 빌드 뒤에 남는 이전 다운로드 파일, `-NoInstaller`
+  - 화면 없는 Edge의 카드: 설치 프로그램이 먼저, 키보드 순서, `setup`이 없는 `release.js`와 `release.js`가 없을 때의 ZIP 카드
 
 ### 스킬 안내 사본
 
@@ -153,8 +169,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 | 6 | 함께 쓰기 | `together` | 사용자와 AI가 화면을 함께 쓰는 방식. 스크롤에 맞춰 타임라인이 진행합니다. |
 | 7 | 디테일 | `details` | 이미지 첨부, 작업 단계, 재개, 모델, 대화, 창 위치 유지 |
 | 8 | 데이터 | `privacy` | 보내는 데이터, 인증, 저장하지 않는 데이터 |
-| 9 | 시작하기 | `download` | 다운로드 카드, 새 소식, 설치 순서, 요구 사항 |
-| 10 | 자주 묻는 질문 | `faq` | 질문 6개 |
+| 9 | 시작하기 | `download` | 다운로드 카드(설치 프로그램, 개발자용 ZIP), 새 소식, 설치 순서, 요구 사항, 업데이트와 제거. "다운로드 카드"를 보세요. |
+| 10 | 자주 묻는 질문 | `faq` | 질문 7개. 설치 프로그램이 없는 릴리스에서는 6개입니다("Windows의 PC 보호"의 질문 없음). |
+
+## 다운로드 카드
+
+- 카드의 내용은 `release.js`가 정합니다. `main.js`는 `html`의 `data-dl`을 `setup`이나 `zip`으로 정합니다.
+  - `data-dl`이 `setup`이면(`release.js`에 `setup`이 있음), 큰 단추는 "설치 파일 다운로드"입니다. 크기와 SHA-256은 설치 프로그램의 값입니다. 그 아래에 "개발자용 ZIP"(크기, SHA-256)이 있습니다.
+  - 그 밖의 경우(`setup`이 없는 `release.js`, `release.js`가 없을 때, JavaScript가 꺼져 있을 때), 카드는 ZIP의 카드입니다. 큰 단추는 "ZIP 다운로드"입니다.
+- `data-for="setup"`인 요소는 `data-dl`이 `setup`일 때만 보입니다. `data-for="zip"`인 요소는 `data-dl`이 `setup`일 때 숨습니다. 설치 순서, 요구 사항, 자주 묻는 질문의 문구가 이 규칙을 씁니다.
+- 설치 프로그램의 설치 순서: 설치 파일을 받아 실행("Windows의 PC 보호" 창이 열리면, "추가 정보" → "실행"), "설치", Azure 로그인, 모델 연결, 앱 놓기
+- "업데이트와 제거" 상자: 새 설치 파일의 실행, 설정 → 앱 → 설치된 앱의 제거, 설정과 로그를 남기는 기본값
+- 복사 단추는 화면 낭독기에 어느 SHA-256인지 알립니다(설치 파일, ZIP).
+- 설치 프로그램의 사용 방법은 저장소의 `README.md`에서 "설치 프로그램으로 설치"를 보세요.
 
 ## 앱 스킬 섹션
 
@@ -189,6 +216,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 
 - 페이지의 기능 설명은 저장소의 `README.md`를 따릅니다. 기준 커밋은 `55eb6fe`(2026-11-11)입니다.
 - 앱 스킬 섹션은 `docs\스킬안내.md`와 morvi의 "스킬" 페이지의 레이블을 따릅니다. 비용의 숫자(약 500–1,000 토큰, 작업 비용의 약 1–3%)와 새 소식의 숫자(비용 2–49% 감소)는 `CHANGELOG.md`의 v0.4.0 항목에서 왔습니다. 기준 커밋은 `9a8b079`(2026-11-12)입니다.
+- 다운로드 카드의 설치 프로그램 문구(설치 순서, 업데이트와 제거, 자주 묻는 질문)는 저장소 `README.md`의 "설치 프로그램으로 설치"를 따릅니다. 기준 커밋은 `b66a4d1`(2026-11-12)입니다.
 - 앱의 동작이나 문구가 바뀌면, `index.html`의 해당 문장도 고치세요.
 - 연출의 단계 문구는 앱의 형식을 따릅니다. 예: `클릭: '3월' 시트`, `입력: =SUM(D2:D13)`, `키: Enter`, `앱 전환: Word · 보고서.docx`, `완료 · 4단계 · 22초`
 - 예시 Excel의 3월 매출 합계(₩184,320,000)는 `main.js`의 `MAR` 값의 합입니다. 값을 바꾸면, `index.html`의 답변 문장도 고치세요.

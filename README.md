@@ -105,7 +105,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - `tests\test_homepage_skills.py`는 `build_skills.py`를 시험합니다. 기본 스킬 ZIP은 가져오기 검사를 통과해야 합니다. 내 스킬은 섞이면 안 됩니다. 스킬 안내 사본의 링크는 홈페이지의 파일을 가리켜야 합니다.
 - `tests\test_homepage_release.py`는 `build-release.ps1`과 다운로드 카드를 시험합니다. 설치 프로그램의 빌드는 대역 스크립트(`-InstallerScript`)가 맡습니다.
   - `release.js`의 `setup`, 실패한 빌드 뒤에 남는 이전 다운로드 파일, `-NoInstaller`
-  - 화면 없는 Edge의 카드: 설치 프로그램이 먼저, 키보드 순서, `setup`이 없는 `release.js`와 `release.js`가 없을 때의 ZIP 카드
+  - 화면 없는 Edge의 카드: 설치 프로그램이 먼저, 키보드 순서, `setup`이 없는 `release.js`와 `release.js`가 없을 때의 ZIP 카드, 설치 프로그램이 있을 때만 보이는 "새 소식" 상자
 
 ### 스킬 안내 사본
 
@@ -169,7 +169,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 | 6 | 함께 쓰기 | `together` | 사용자와 AI가 화면을 함께 쓰는 방식. 스크롤에 맞춰 타임라인이 진행합니다. |
 | 7 | 디테일 | `details` | 이미지 첨부, 작업 단계, 재개, 모델, 대화, 창 위치 유지 |
 | 8 | 데이터 | `privacy` | 보내는 데이터, 인증, 저장하지 않는 데이터 |
-| 9 | 시작하기 | `download` | 다운로드 카드(설치 프로그램, 개발자용 ZIP), 새 소식, 설치 순서, 요구 사항, 업데이트와 제거. "다운로드 카드"를 보세요. |
+| 9 | 시작하기 | `download` | 다운로드 카드(설치 프로그램, 개발자용 ZIP), 새 소식(설치 프로그램이 있을 때만), 설치 순서, 요구 사항, 업데이트와 제거. "다운로드 카드"를 보세요. |
 | 10 | 자주 묻는 질문 | `faq` | 질문 7개. 설치 프로그램이 없는 릴리스에서는 6개입니다("Windows의 PC 보호"의 질문 없음). |
 
 ## 다운로드 카드
@@ -177,10 +177,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - 카드의 내용은 `release.js`가 정합니다. `main.js`는 `html`의 `data-dl`을 `setup`이나 `zip`으로 정합니다.
   - `data-dl`이 `setup`이면(`release.js`에 `setup`이 있음), 큰 단추는 "설치 파일 다운로드"입니다. 크기와 SHA-256은 설치 프로그램의 값입니다. 그 아래에 "개발자용 ZIP"(크기, SHA-256)이 있습니다.
   - 그 밖의 경우(`setup`이 없는 `release.js`, `release.js`가 없을 때, JavaScript가 꺼져 있을 때), 카드는 ZIP의 카드입니다. 큰 단추는 "ZIP 다운로드"입니다.
-- `data-for="setup"`인 요소는 `data-dl`이 `setup`일 때만 보입니다. `data-for="zip"`인 요소는 `data-dl`이 `setup`일 때 숨습니다. 설치 순서, 요구 사항, 자주 묻는 질문의 문구가 이 규칙을 씁니다.
+- `data-for="setup"`인 요소는 `data-dl`이 `setup`일 때만 보입니다. `data-for="zip"`인 요소는 `data-dl`이 `setup`일 때 숨습니다. 설치 순서, 요구 사항, 자주 묻는 질문의 문구와 "새 소식" 상자가 이 규칙을 씁니다.
 - 설치 프로그램의 설치 순서: 설치 파일을 받아 실행("Windows의 PC 보호" 창이 열리면, "추가 정보" → "실행"), "설치", Azure 로그인, 모델 연결, 앱 놓기
 - "업데이트와 제거" 상자: 새 설치 파일의 실행, 설정 → 앱 → 설치된 앱의 제거, 설정과 로그를 남기는 기본값
 - 복사 단추는 화면 낭독기에 어느 SHA-256인지 알립니다(설치 파일, ZIP).
+- "새 소식 v0.5.0" 상자(`aside.news`)는 설치 파일을 알립니다. 상자에는 `data-for="setup"`이 있습니다. 그래서 상자는 `release.js`에 `setup`이 있을 때만 보입니다.
+  - `setup`이 없는 `release.js`, `release.js`가 없을 때, JavaScript가 꺼져 있을 때 상자는 숨습니다.
+  - 이유: 페이지는 카드가 주지 않는 설치 파일을 알리지 않습니다.
 - 설치 프로그램의 사용 방법은 저장소의 `README.md`에서 "설치 프로그램으로 설치"를 보세요.
 
 ## 앱 스킬 섹션
@@ -200,7 +203,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - 주소 끝이 `#skill-<이름>`이면(예: `index.html#skill-excel`), 페이지는 그 스킬의 카드로 가서 보기 창을 엽니다. `#skills-template`은 템플릿을 엽니다. 스킬 안내 사본의 링크가 이 주소를 씁니다. 스킬 하나를 다른 사람에게 보여 줄 때도 이 주소를 쓰세요.
 - `index.json`을 읽지 못하면(예: 다운로드 파일을 만들지 않았습니다, JavaScript가 꺼져 있습니다), 카드 대신 안내 문장과 스킬 안내 링크가 보입니다.
 - SKILL.md 예시(사내 전자결재)는 `docs\스킬안내.md`의 "예: 한국어 스킬"을 줄인 것입니다. 이 예시도 검사를 통과합니다.
-- 시작하기 섹션의 "새 소식"은 손으로 씁니다. 버전을 올리면, `CHANGELOG.md`의 새 항목으로 고치세요.
+- 시작하기 섹션의 "새 소식"은 손으로 씁니다. 버전을 올리면, `CHANGELOG.md`의 새 항목으로 고치세요. 표시 규칙은 "다운로드 카드"를 보세요.
 
 ## 스크롤 연출
 
@@ -215,7 +218,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 ## 문구 기준
 
 - 페이지의 기능 설명은 저장소의 `README.md`를 따릅니다. 기준 커밋은 `55eb6fe`(2026-11-11)입니다.
-- 앱 스킬 섹션은 `docs\스킬안내.md`와 morvi의 "스킬" 페이지의 레이블을 따릅니다. 비용의 숫자(약 500–1,000 토큰, 작업 비용의 약 1–3%)와 새 소식의 숫자(비용 2–49% 감소)는 `CHANGELOG.md`의 v0.4.0 항목에서 왔습니다. 기준 커밋은 `9a8b079`(2026-11-12)입니다.
+- 앱 스킬 섹션은 `docs\스킬안내.md`와 morvi의 "스킬" 페이지의 레이블을 따릅니다. 비용의 숫자(약 500–1,000 토큰, 작업 비용의 약 1–3%)는 `CHANGELOG.md`의 v0.4.0 항목에서 왔습니다. 기준 커밋은 `9a8b079`(2026-11-12)입니다.
+- "새 소식 v0.5.0"의 문구는 `CHANGELOG.md`의 v0.5.0 항목("1. 설치 프로그램")을 따릅니다.
 - 다운로드 카드의 설치 프로그램 문구(설치 순서, 업데이트와 제거, 자주 묻는 질문)는 저장소 `README.md`의 "설치 프로그램으로 설치"를 따릅니다. 기준 커밋은 `b66a4d1`(2026-11-12)입니다.
 - 앱의 동작이나 문구가 바뀌면, `index.html`의 해당 문장도 고치세요.
 - 연출의 단계 문구는 앱의 형식을 따릅니다. 예: `클릭: '3월' 시트`, `입력: =SUM(D2:D13)`, `키: Enter`, `앱 전환: Word · 보고서.docx`, `완료 · 4단계 · 22초`

@@ -249,6 +249,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-release.ps
 - 아이콘은 `index.html`의 SVG 스프라이트(`#si-*`: SAP, `#xi-*`: Excel)에 있습니다.
 - 스크롤 연출의 길이는 `style.css`의 `--story-h`입니다(기본 470vh, 터치 화면 400vh).
 - "04 실제 사례"는 AutoCAD 실제 작업 화면입니다. 이미지는 `assets/cases/`에 있습니다(WebP). 사례를 더하면 섹션 번호(kicker)와 HTML 주석 번호를 모두 다시 맞추세요.
+- 사례의 체크 항목과 요약은 morvi의 큰 특징(연동 없이 화면을 그대로 조작, 한 문장에서 계획·확인, 작업 기록)을 씁니다. 도면층 이름이나 치수 같은 세부 결과는 쓰지 않습니다.
+- 영문 페이지는 영어 라벨의 이미지(`*-en.webp`)를 씁니다. 한국어 이미지를 바꾸면, `python scripts\make_case_en.py`로 영어 이미지를 다시 만드세요. 이 스크립트는 한글 라벨의 위치를 좌표로 가지고 있습니다. 다른 화면이면 좌표를 고치세요.
 - 영어 페이지는 `en/index.html`입니다. 구조(클래스, data-* 속성)는 `index.html`과 같고 글만 다릅니다. 한국어 문구를 바꾸면 영어 페이지도 같이 고치세요.
 - JS가 쓰는 글(데모의 Excel·SAP 값, 채팅 상태, 스킬 설명)은 `main.js`의 `L('한국어', 'English')`와 `SKILL_EN`에 있습니다. 페이지 언어는 `<html lang>`으로 정합니다.
 - 언어 선택: 저장된 선택(`localStorage`의 `morvi-lang`)이 먼저입니다. 저장된 선택이 없으면 단말의 첫 번째 언어가 한국어일 때 한국어, 그 밖에는 영어 페이지로 갑니다. 머리글의 `한국어 | EN` 버튼으로 바꾸면 선택이 저장됩니다.

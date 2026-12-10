@@ -104,7 +104,7 @@
   const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x) : []);
 
-  // Line glyphs for the skill tiles ('|' separates the paths). Not brand logos: the design team's rule.
+  // Line glyphs for the skill tiles without an app logo ('|' separates the paths).
   const GLYPH = {
     sheet: 'M4 5h16v14H4Z|M4 10h16M4 14.5h16M9.5 5v14',
     doc: 'M6.5 3.5h7.5l4 4v13h-11.5Z|M14 3.5v4h4|M9 12h6M9 15.5h6',
@@ -140,6 +140,12 @@
     docx: ['Word 보고서 만들기', '작업 화면과 단계를 문서로.', 'doc', '#2F5FA7'],
     pptx: ['발표 자료 만들기', '내용을 PowerPoint 슬라이드로.', 'slides', '#C2553A'],
   };
+  // The app's own logo (assets/apps/<file>.svg) for the tile; sources and licenses: assets/apps/SOURCES.md.
+  const LOGO = {
+    excel: 'excel', xlsx: 'excel', word: 'word', docx: 'word', powerpoint: 'powerpoint', pptx: 'powerpoint',
+    office: 'microsoft365', outlook: 'outlook', 'outlook-web': 'outlook', gmail: 'gmail', teams: 'teams',
+    kakaotalk: 'kakaotalk', naver: 'naver', coupang: 'coupang', powerbi: 'powerbi', web: 'edge', pdf: 'pdf',
+  };
 
   function node(tag, cls, text) {
     const el = document.createElement(tag);
@@ -166,9 +172,19 @@
     const ui = SKILL_UI[s.name] || [s.title || s.name, '', 'skill', '#13211C'];
     const li = node('li', 'skc');
     li.id = 'skill-' + s.name;  // the skills guide links here
-    const tile = node('span', 'ico-tile skc__ico' + (ui[4] ? ' ico-tile--light' : ''));
-    tile.style.setProperty('--c', ui[3]);
-    tile.appendChild(glyph(ui[2]));
+    const logo = LOGO[s.name];
+    const tile = node('span', 'ico-tile skc__ico' + (logo ? ' ico-tile--logo ico-tile--' + logo : ui[4] ? ' ico-tile--light' : ''));
+    if (logo) {
+      const img = node('img');
+      img.src = 'assets/apps/' + logo + '.svg';
+      img.alt = '';
+      img.width = img.height = 30;
+      img.decoding = 'async';
+      tile.appendChild(img);
+    } else {
+      tile.style.setProperty('--c', ui[3]);
+      tile.appendChild(glyph(ui[2]));
+    }
     li.append(tile, node('h4', 'skc__t', ui[0]));
     if (ui[1]) li.append(node('p', 'skc__d', ui[1]));
     return li;

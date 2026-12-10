@@ -497,6 +497,10 @@ code { font-family: var(--f-mono); font-size: .88em; }
 .ico-tile--light { color: var(--ink); }
 .teach-paths .ico-tile, .skfeat .ico-tile, .skc--yours .ico-tile { color: var(--lamp); }
 .sec--dark .ico-tile { --c: rgba(255, 255, 255, .06); color: var(--lamp); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+/* the app's own logo on a white tile (skills) */
+.ico-tile--logo { --c: #fff; box-shadow: inset 0 0 0 1px #E7E3D9, 0 8px 18px rgba(13, 24, 20, .07); }
+.ico-tile--logo img { width: 30px; height: 30px; object-fit: contain; }
+.ico-tile--coupang img { width: 42px; }
 
 /* 02 learn */
 .sec--learn { padding-top: 160px; }

@@ -228,56 +228,98 @@
   }
 
   /* ---------- the demo: an order list in Excel goes into an SAP purchase order ---------- */
-  // [material, description, quantity, unit price (KRW), delivery]
+  // material, description, spec, quantity, unit price (KRW), delivery, status, material group
   const ORDER = [
-    ['RM-10021', '알루미늄 프레임', 120, 38500, '12/18'],
-    ['RM-10047', '고정 브래킷', 400, 4200, '12/18'],
-    ['EL-20310', '전원 모듈', 60, 92000, '12/20'],
-    ['PK-30005', '포장 박스(대)', 300, 1150, '12/16'],
+    { m: 'RM-10021', d: '알루미늄 프레임', sp: 'AL6063 L1200', q: 120, p: 38500, due: '12/18', st: '확정', g: 'ALU' },
+    { m: 'RM-10047', d: '고정 브래킷', sp: 'SUS304 t2.0', q: 400, p: 4200, due: '12/18', st: '확정', g: 'MET' },
+    { m: 'EL-20310', d: '전원 모듈', sp: '24V 5A SMPS', q: 60, p: 92000, due: '12/20', st: '확정', g: 'ELE' },
+    { m: 'PK-30005', d: '포장 박스(대)', sp: '600×400×400', q: 300, p: 1150, due: '12/16', st: '긴급', g: 'PKG' },
   ];
-  const TOTAL = ORDER.reduce((a, o) => a + o[2] * o[3], 0); // 12,165,000 — the answer in the chat
+  const TOTAL = ORDER.reduce((a, o) => a + o.q * o.p, 0); // 12,165,000 — the answer in the chat
   const MSG = '발주목록 엑셀 보고 SAP 구매 오더에 넣어줘';
   const VENDOR = '100245 (주)한빛부품';
-  const GRID_ROWS = 12;
-  const SAP_ROWS = 6;
+  const GRID_ROWS = 16;
+  const SAP_ROWS = 8;
+  const FIRST = 5; // the order list sits in B5:I8
+  // Excel's status bar for the selection B5:I8: numbers are quantity, unit price and amount.
+  const NUMS = ORDER.flatMap((o) => [o.q, o.p, o.q * o.p]);
+  const AGG = `평균: ${fmt(Math.floor(NUMS.reduce((a, n) => a + n, 0) / NUMS.length))}    개수: ${ORDER.length * 8}    합계: ${fmt(NUMS.reduce((a, n) => a + n, 0))}`;
 
   function buildGrid() {
     const grid = $('[data-grid]');
     if (!grid) return;
-    const cell = (cls, html) => `<span class="${cls}">${html}</span>`;
-    let h = cell('hd', '');
-    ['A', 'B', 'C', 'D', 'E'].forEach((c) => { h += cell(`hd c${c}`, c); });
-    h += cell('hd', '1') + cell('th cA', '자재번호') + cell('th cB', '품명') + cell('th cC num', '수량') + cell('th cD num', '단가(원)') + cell('th cE', '납기');
-    for (let r = 2; r <= GRID_ROWS; r++) {
-      const o = ORDER[r - 2];
-      const in4 = !!o;
-      const rng = (c) => (in4 ? ' rng' + (r === 2 ? ' rng-t' : '') + (r === ORDER.length + 1 ? ' rng-b' : '') + (c === 'A' ? ' rng-l' : '') + (c === 'E' ? ' rng-r' : '') : '');
-      const tail = r > 7 ? ' rmid' : '';
-      h += cell('hd' + tail, String(r))
-        + cell('cA code' + rng('A') + (r === 2 ? ' a2' : '') + tail, o ? o[0] : '')
-        + cell('cB' + rng('B') + tail, o ? o[1] : '')
-        + cell('cC num' + rng('C') + tail, o ? fmt(o[2]) : '')
-        + cell('cD num' + rng('D') + tail, o ? fmt(o[3]) : '')
-        + cell('cE' + rng('E') + (r === ORDER.length + 1 ? ' e5' : '') + tail, o ? o[4] : '');
+    const COLS = 'ABCDEFGHIJK'.split('');
+    const last = FIRST + ORDER.length - 1;
+    const maxAmt = Math.max(...ORDER.map((o) => o.q * o.p));
+    let h = '<span class="hd r0"></span>';
+    COLS.forEach((c) => { h += `<span class="hd r0 c${c}${'BCDEFGHI'.includes(c) ? ' hsel' : ''}">${c}</span>`; });
+    for (let r = 1; r <= GRID_ROWS; r++) {
+      const o = ORDER[r - FIRST];
+      const band = o && (r - FIRST) % 2 === 1 ? ' band' : '';
+      h += `<span class="hd r${r}${o ? ' hrsel' : ''}">${r}</span>`;
+      COLS.forEach((c) => {
+        let cls = `c${c} r${r}`;
+        let v = '';
+        if (r === 1 && c === 'B') { cls += ' ov ttl'; v = '2026년 12월 원자재 발주 목록'; }
+        if (r === 2 && c === 'B') { cls += ' ov sub'; v = '공급업체: (주)한빛부품 (100245) · 작성: 구매팀 김민지 · 2026-12-11'; }
+        if (r === FIRST - 1 && c !== 'A') {
+          cls += ' th';
+          v = { B: '자재번호', C: '품명', D: '규격', E: '수량', F: '단위', G: '단가', H: '금액', I: '납기', J: '상태', K: '비고' }[c];
+        }
+        if (o && c !== 'A') {
+          cls += band;
+          const amt = o.q * o.p;
+          v = {
+            B: o.m, C: o.d, D: o.sp, E: fmt(o.q), F: 'EA', G: fmt(o.p), H: fmt(amt),
+            I: '2026-' + o.due.replace('/', '-'), J: `<b>${o.st}</b>`, K: o.st === '긴급' ? '오전 입고' : '',
+          }[c];
+          if ('EGH'.includes(c)) cls += ' num';
+          if (c === 'B') cls += ' code';
+          if (c === 'H') cls += ' bar';
+          if (c === 'J') cls += ' st' + (o.st === '긴급' ? ' st--hot' : '');
+          if ('BCDEFGHI'.includes(c)) {
+            cls += ' rng';
+            if (r === FIRST) cls += ' rng-t';
+            if (r === last) cls += ' rng-b';
+            if (c === 'B') cls += ' rng-l';
+            if (c === 'I') cls += ' rng-r';
+            if (c === 'B' && r === FIRST) cls += ' act r-first';
+            if (c === 'I' && r === last) cls += ' r-last';
+          }
+          if (c === 'H') { h += `<span class="${cls}" style="--bar:${Math.round((amt / maxAmt) * 92)}%">${v}</span>`; return; }
+        }
+        if (r === last + 1 && c !== 'A') {
+          cls += ' tot';
+          if (c === 'C') v = '합계';
+          if (c === 'E') { cls += ' num'; v = fmt(ORDER.reduce((a, x) => a + x.q, 0)); }
+          if (c === 'H') { cls += ' num'; v = fmt(TOTAL); }
+        }
+        if (r === last + 3 && c === 'B') { cls += ' ov note'; v = '※ 포장 박스(대)는 긴급 — 12/16 오전 입고 요청. 단가는 2026 하반기 계약 단가 기준.'; }
+        h += `<span class="${cls}">${v}</span>`;
+      });
     }
     grid.innerHTML = h;
+    $$('.hsel', grid).forEach((el) => el.classList.add('sel'));
+    $$('.hrsel', grid).forEach((el) => el.classList.add('rsel'));
 
     const items = $('[data-items]');
     if (!items) return;
-    let s = '<div class="sap__row th"><span class="sel"></span><span class="ck">S</span><span>품목</span><span>A</span><span>I</span><span>자재</span><span>내역</span><span class="num">PO 수량</span><span>단위</span><span>납품일</span><span class="num">순가격</span><span>통화</span></div>';
+    const head = ['', 'S', '품목', 'A', 'I', '자재', '내역', 'PO 수량', 'OUn', 'C', '납품일', '순가격', '통화', '가격단위', '자재그룹', '플랜트'];
+    let s = '<div class="sap__row th">' + head.map((x, j) => `<span class="${j === 7 || j === 11 || j === 13 ? 'num' : ''}">${x}</span>`).join('') + '</div>';
     for (let i = 0; i < SAP_ROWS; i++) {
       const o = ORDER[i];
       const v = (x) => (o ? `<span class="v">${x}</span>` : '');
-      s += `<div class="sap__row" data-row="${i}"><span class="sel"></span><span class="ck"></span><span>${v((i + 1) * 10)}</span><span></span><span></span>`
-        + `<span>${v(o ? o[0] : '')}</span><span>${v(o ? o[1] : '')}</span>`
-        + `<span class="num">${v(o ? fmt(o[2]) : '')}</span><span>${v(o ? 'EA' : '')}</span><span>${v(o ? '2026.' + o[4].replace('/', '.') : '')}</span>`
-        + `<span class="num">${v(o ? fmt(o[3]) : '')}</span><span class="cur">KRW</span></div>`;
+      s += `<div class="sap__row" data-row="${i}"><span class="sel"></span><span class="st"></span><span class="num">${v((i + 1) * 10)}</span><span></span><span></span>`
+        + `<span>${v(o ? o.m : '')}</span><span>${v(o ? o.d : '')}</span>`
+        + `<span class="num">${v(o ? fmt(o.q) : '')}</span><span>${v(o ? 'EA' : '')}</span><span class="dim">D</span>`
+        + `<span>${v(o ? '2026.' + o.due.replace('/', '.') : '')}</span>`
+        + `<span class="num">${v(o ? fmt(o.p) : '')}</span><span class="dim">KRW</span><span class="num">${v(o ? '1' : '')}</span>`
+        + `<span>${v(o ? o.g : '')}</span><span>${v(o ? '1000' : '')}</span></div>`;
     }
     items.innerHTML = s;
-    // Column classes (k0…k11) let narrow screens drop SAP columns.
+    // Column classes (k0…k15) let narrow screens drop SAP columns.
     $$('.sap__row', items).forEach((r) => [...r.children].forEach((c, j) => c.classList.add('k' + j)));
-  }
-  /* ---------- story: hero → app window → 놓고, 말하면, 움직인다. ---------- */
+  }  /* ---------- story: hero → app window → 놓고, 말하면, 움직인다. ---------- */
   const S = {};
   let M = null;
 
@@ -304,10 +346,14 @@
     S.dock = $('.dock');
     S.chat = $('.chat');
     S.region = $('.region');
-    S.xl = $('.xl');
+    S.sapw = $('.appwin--sap');
+    S.xlw = $('.appwin--xl');
     S.tabSap = $('.apptab--sap');
-    S.a2 = $('.xl__grid .a2');
-    S.e5 = $('.xl__grid .e5');
+    S.tabXl = $('.apptab--xl');
+    S.regionApp = $('[data-region-app]');
+    S.rFirst = $('.xl__grid .r-first');
+    S.agg = $('[data-xl-agg]');
+    S.itemSel = $('[data-item-sel]');
     S.name = $('[data-name]');
     S.formula = $('[data-formula]');
     S.vendor = $('[data-vendor]');
@@ -402,7 +448,7 @@
       const o = offsetIn(el, S.stage);
       return { x: o.x + el.offsetWidth / 2, y: o.y + el.offsetHeight / 2 };
     };
-    const xo = offsetIn(S.xl, S.stage);
+    const xo = offsetIn(S.xlw, S.stage);
     const sy = window.scrollY;
     const storyTop = S.story.getBoundingClientRect().top + sy;
     const sheetTop = S.sheet.getBoundingClientRect().top + sy;
@@ -415,25 +461,24 @@
       fR: toPin(S.chat),
       rL: 14 * s,
       rR: 16 * s,
-      xl: { x: xo.x, y: xo.y, w: S.xl.offsetWidth, h: S.xl.offsetHeight },
+      // Both app windows dock into the same spot under the tab strip.
+      xl: { x: xo.x, y: xo.y, w: S.xlw.offsetWidth, h: S.xlw.offsetHeight },
       regionC: center(S.region),
       storyTop,
       coverStart: sheetTop - vh,
       coverEnd: sheetTop,
     };
     M.span = Math.max(1, M.coverStart - M.storyTop);
-    // The points the AI's pointer visits; the SAP pane is measured while it is shown.
-    const app = S.xl.dataset.app;
-    S.xl.dataset.app = 'xl';
-    const a2 = center(S.a2);
-    const e5 = center(S.e5);
-    M.rng = { x: (a2.x + e5.x) / 2, y: (a2.y + e5.y) / 2 };
+    // The points the AI's pointer visits (hidden windows keep their layout, so they measure fine).
+    // Narrow screens drop some columns: aim at the last bottom cell of the range that is still shown.
+    const shown = $$('.xl__grid .rng-b').filter((el) => el.offsetParent);
+    const r1 = center(S.rFirst);
+    const r2 = center(shown[shown.length - 1] || S.rFirst);
+    M.rng = { x: (r1.x + r2.x) / 2, y: (r1.y + r2.y) / 2 };
     M.tabSap = center(S.tabSap);
-    S.xl.dataset.app = 'sap';
     M.vendor = center(S.vendor);
     M.row0 = center(S.rows[0]);
     M.rowH = S.rows[0].offsetHeight;
-    S.xl.dataset.app = app;
     // Chat log auto-scroll: where each message ends inside the scroller (layout px, before scaling).
     M.logH = S.log.clientHeight;
     M.logItems = ['user', 's1', 's2', 's3', 's4', 'answer', 'result'].map((k) => {
@@ -536,33 +581,52 @@
       setText(S.num, '0' + idx);
     }
 
-    // Chapter 1 — 놓고: an Excel window is dragged in and snaps into the region.
+    // Chapter 1 — 놓고: the SAP window is dragged in and docks; then the Excel window joins it as a second tab.
     const c1 = seg(p, 0.25, 0.42);
-    const docked = c1 >= 0.66;
-    tog(S.stage, 'is-hover', c1 >= 0.42 && !docked);
-    tog(S.stage, 'is-docked', docked);
+    const c3 = seg(p, 0.6, 0.96);
     const X = M.xl;
-    const from = M.compact ? { x: M.W * 0.26, y: M.H * 0.58, k: 0.6 } : { x: M.W * 0.58, y: M.H * 0.44, k: 0.6 };
-    const hover = { x: X.x + X.w * 0.05, y: X.y + X.h * 0.05, k: 0.88 };
-    const appear = seg(c1, 0, 0.06);
-    let px;
-    let py;
-    let pk;
-    if (!docked) {
-      const d = ease(seg(c1, 0.1, 0.62));
-      px = lerp(from.x, hover.x, d);
-      py = lerp(from.y, hover.y, d) - Math.sin(Math.PI * d) * (M.compact ? 30 : 60) + (1 - appear) * 24;
-      pk = lerp(from.k, hover.k, d);
-    } else {
-      const n = easeOut(seg(c1, 0.66, 0.8));
-      px = lerp(hover.x, X.x, n);
-      py = lerp(hover.y, X.y, n);
-      pk = lerp(hover.k, 1, n);
-    }
-    setStyle(S.xl, 'opacity', appear.toFixed(3));
-    const settled = docked && seg(c1, 0.66, 0.8) >= 1;
-    setStyle(S.xl, 'transform', settled ? 'none' : `translate(${(px - X.x).toFixed(2)}px, ${(py - X.y).toFixed(2)}px) scale(${pk.toFixed(4)})`);
-    // Chapter 2 — 말하면: the request is typed and sent.
+    const drag = (t, from) => {
+      const hover = { x: X.x + X.w * 0.05, y: X.y + X.h * 0.05, k: 0.88 };
+      const appear = seg(t, 0, 0.08);
+      const dk = t >= 0.66;
+      let x;
+      let y;
+      let k;
+      if (!dk) {
+        const d = ease(seg(t, 0.1, 0.62));
+        x = lerp(from.x, hover.x, d);
+        y = lerp(from.y, hover.y, d) - Math.sin(Math.PI * d) * (M.compact ? 30 : 60) + (1 - appear) * 24;
+        k = lerp(from.k, hover.k, d);
+      } else {
+        const n = easeOut(seg(t, 0.66, 0.8));
+        x = lerp(hover.x, X.x, n);
+        y = lerp(hover.y, X.y, n);
+        k = lerp(hover.k, 1, n);
+      }
+      return { t, x, y, k, appear, docked: dk, hover: t >= 0.42 && !dk, settled: seg(t, 0.66, 0.8) >= 1 };
+    };
+    const A = drag(seg(c1, 0, 0.47), M.compact ? { x: M.W * 0.3, y: M.H * 0.6, k: 0.6 } : { x: M.W * 0.5, y: M.H * 0.5, k: 0.6 });
+    const B = drag(seg(c1, 0.5, 0.97), M.compact ? { x: M.W * 0.18, y: M.H * 0.52, k: 0.6 } : { x: M.W * 0.6, y: M.H * 0.34, k: 0.6 });
+    const docked = A.docked;
+    const active = c3 >= 0.28 ? 'sap' : B.docked ? 'xl' : A.docked ? 'sap' : '';
+    tog(S.stage, 'is-hover', A.hover);
+    tog(S.dock, 'is-hover2', B.hover);
+    tog(S.stage, 'is-docked', docked);
+    tog(S.dock, 'd1', docked);
+    tog(S.tabSap, 'on', A.docked);
+    tog(S.tabXl, 'on', B.docked);
+    tog(S.sapw, 'is-docked', A.settled);
+    tog(S.xlw, 'is-docked', B.settled);
+    setText(S.regionApp, B.docked ? ' · 앱 2개' : docked ? ' · 앱 1개' : '');
+    if (S.dock.dataset.app !== active) S.dock.dataset.app = active;
+    const place = (el, w, on) => {
+      setStyle(el, 'visibility', on ? 'visible' : 'hidden');
+      setStyle(el, 'opacity', w.appear.toFixed(3));
+      setStyle(el, 'transform', w.settled ? 'none' : `translate(${(w.x - X.x).toFixed(2)}px, ${(w.y - X.y).toFixed(2)}px) scale(${w.k.toFixed(4)})`);
+    };
+    // A docked app that is not the active tab hides, like a background tab.
+    place(S.sapw, A, A.appear > 0 && (!A.settled || !B.settled || active === 'sap'));
+    place(S.xlw, B, B.appear > 0 && (!B.settled || active === 'xl'));    // Chapter 2 — 말하면: the request is typed and sent.
     const c2 = seg(p, 0.44, 0.58);
     const sent = c2 >= 0.74;
     const nChars = sent ? 0 : Math.round(seg(c2, 0.06, 0.62) * MSG.length);
@@ -573,7 +637,6 @@
     tog(S.k.user, 'on', sent);
 
     // Chapter 3 — 움직인다: the AI clicks, types and answers.
-    const c3 = seg(p, 0.6, 0.96);
     const busy = c3 >= 0.02 && c3 < 0.74;
     tog(S.stage, 'is-busy', busy);
     let status = '';
@@ -583,17 +646,16 @@
     tog(S.k.status, 'on', !!status);
 
     // Read the order list in Excel, switch to the SAP tab, fill in the vendor and the items. No save: the AI asks first.
-    const onSap = c3 >= 0.28;
-    const app = onSap ? 'sap' : 'xl';
-    if (S.xl.dataset.app !== app) S.xl.dataset.app = app;
-    setText(S.target, !docked ? '없음' : onSap ? '구매 오더 생성 - SAP' : '발주목록.xlsx - Excel');
-    setText(S.targetP, !docked ? '' : onSap ? 'SAPLOGON.EXE' : 'EXCEL.EXE');
+    const onSap = active === 'sap';
+    setText(S.target, !active ? '없음' : onSap ? '구매 오더 생성 - SAP' : '발주목록.xlsx - Excel');
+    setText(S.targetP, !active ? '' : onSap ? 'SAPLOGON.EXE' : 'EXCEL.EXE');
     const read = c3 >= 0.1;
-    tog(S.xl, 'show-rng', read && !onSap);
-    setText(S.name, read ? 'A2:E5' : 'A1');
-    setText(S.formula, read ? ORDER[0][0] : '');
+    tog(S.xlw, 'show-rng', read);
+    setText(S.name, read ? 'B5' : 'A1');
+    setText(S.formula, read ? ORDER[0].m : '');
+    setText(S.agg, read ? AGG : '');
     tog(S.k.s1, 'on', c3 >= 0.16);
-    tog(S.k.s2, 'on', onSap);
+    tog(S.k.s2, 'on', c3 >= 0.28);
     const vChars = Math.round(seg(c3, 0.37, 0.45) * 6);
     const vDone = c3 >= 0.46;
     setText(S.vendor, vDone ? VENDOR : VENDOR.slice(0, vChars));
@@ -608,6 +670,8 @@
       tog(row, 'new', on);
     });
     S.rows.forEach((row, i) => tog(row, 'focus', c3 >= 0.53 && c3 < 0.72 && i === Math.min(filled, ORDER.length - 1)));
+    const cur0 = filled ? ORDER[filled - 1] : null;
+    setText(S.itemSel, cur0 ? `${filled} [ ${filled * 10} ] ${cur0.m} , ${cur0.d}` : '');
     tog(S.k.s4, 'on', c3 >= 0.69);
     const checked = c3 >= 0.72;
     setText(S.sapStatus, checked ? `품목 ${ORDER.length}건 입력 · 합계 ${fmt(TOTAL)} KRW · 저장 전` : '');
@@ -622,14 +686,15 @@
 
     // The cursor: the user's drag in chapter 1, the AI's clicks in chapter 3.
     let cur = null;
-    if (!RM && c1 > 0.04 && c1 < 0.9 && c3 === 0) {
-      const gx = px + 120 * pk;
-      const gy = py + 16 * pk;
-      if (!docked) {
-        cur = { x: gx, y: gy, o: seg(c1, 0.04, 0.12) };
+    const G = c1 < 0.5 ? A : B;
+    if (!RM && G.t > 0.04 && G.t < 0.9 && c3 === 0) {
+      const gx = G.x + 120 * G.k;
+      const gy = G.y + 13 * G.k;
+      if (!G.docked) {
+        cur = { x: gx, y: gy, o: seg(G.t, 0.04, 0.12) };
       } else {
-        const m = easeOut(seg(c1, 0.66, 0.9));
-        cur = { x: gx + m * 40, y: gy + m * 70, o: 1 - seg(c1, 0.72, 0.9) };
+        const m = easeOut(seg(G.t, 0.66, 0.9));
+        cur = { x: gx + m * 40, y: gy + m * 70, o: 1 - seg(G.t, 0.72, 0.9) };
       }
     } else if (!RM && c3 > 0 && c3 < 0.8) {
       const start = { x: M.regionC.x, y: M.regionC.y + 40 };
@@ -647,7 +712,8 @@
         const d = Math.min(filled, ORDER.length) * (M.rowH || 0);
         cx += 40 * easeOut(seg(c3, 0.53, 0.6));
         cy += d;
-      }      cur = { x: cx, y: cy, o: Math.min(seg(c3, 0, 0.04), 1 - seg(c3, 0.66, 0.78)) };
+      }
+      cur = { x: cx, y: cy, o: Math.min(seg(c3, 0, 0.04), 1 - seg(c3, 0.66, 0.78)) };
     }
     if (cur) {
       setStyle(S.cursor, 'opacity', cur.o.toFixed(3));

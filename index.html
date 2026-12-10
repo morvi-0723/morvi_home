@@ -81,83 +81,285 @@
       <p class="chap__kicker mono"><span class="dot"></span><span data-chap-num>01</span> / 03 — 작동 방식 · 예시 화면</p>
       <p class="chap__line"><span class="w" data-w="1">놓고,</span> <span class="w" data-w="2">말하면,</span> <span class="w" data-w="3">움직인다.</span></p>
       <div class="chap__descs">
-        <p class="chap__desc" data-d="1">제어할 앱 창을 왼쪽 영역에 끌어다 놓으세요. SAP와 Excel처럼 여러 앱을 탭으로 함께 둡니다.</p>
+        <p class="chap__desc" data-d="1">제어할 앱 창을 하나씩 왼쪽 영역에 끌어다 놓으세요. 놓은 앱은 탭이 됩니다. SAP 다음에 Excel을 놓으면 탭 2개가 됩니다.</p>
         <p class="chap__desc" data-d="2">오른쪽 대화창에 하고 싶은 일을 한국어로 쓰세요. 평소에 말하듯 쓰면 됩니다.</p>
         <p class="chap__desc" data-d="3">AI가 앱을 오가며 화면을 읽고, 실제 마우스와 키보드로 입력합니다. 무엇을 했는지 단계마다 보여 줍니다.</p>
       </div>
     </div>
     <ol class="sr-only">
-      <li>놓고: 제어할 앱 창을 왼쪽 영역에 끌어다 놓습니다. 여러 앱을 탭으로 함께 둡니다. 예: SAP 구매 오더 생성 화면과 발주목록.xlsx를 연 Excel</li>
+      <li>놓고: 제어할 앱 창을 하나씩 왼쪽 영역에 끌어다 놓습니다. 놓은 앱은 탭이 됩니다. 예: SAP 구매 오더 생성 창을 먼저 놓고, 발주목록.xlsx를 연 Excel 창을 다음에 놓습니다.</li>
       <li>말하면: 오른쪽 대화창에 할 일을 한국어로 씁니다. 예: "발주목록 엑셀 보고 SAP 구매 오더에 넣어줘"</li>
       <li>움직인다: AI가 Excel에서 발주 품목 4건을 읽고, SAP 탭으로 바꿔 공급업체와 품목 4건을 입력합니다. 저장하기 전에 사용자에게 묻습니다.</li>
     </ol>
 
     <div class="stage" aria-hidden="true">
-      <div class="win">
+      <svg class="sprite" width="0" height="0" focusable="false">
+        <!-- SAP GUI (Belize) -->
+        <symbol id="si-menu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M4 8.5h8M4 11h5" stroke="#346187"/></symbol>
+        <symbol id="si-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2B7D2B"/><path d="m4.6 8.2 2.3 2.4 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="si-save" viewBox="0 0 16 16"><path d="M2 2h10l2 2v10H2z" fill="#5E696E"/><path d="M4.5 2h6v4h-6z" fill="#fff"/><path d="M8.5 2.8h1.2v2.4H8.5z" fill="#5E696E"/><path d="M4 9h8v4.2H4z" fill="#D5DADD"/></symbol>
+        <symbol id="si-back" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3.5" fill="#2B7D2B"/><path d="M8.6 4.6 5.2 8l3.4 3.4M11.8 4.6 8.4 8l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="si-exit" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="7" fill="#E78C07"/><path d="M4.6 8.6 8 5.2l3.4 3.4M4.6 11.8 8 8.4l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="si-cancel" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#BB0000"/><path d="m5.2 5.2 5.6 5.6m0-5.6-5.6 5.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="si-print" viewBox="0 0 16 16"><path d="M4 1.5h8v4H4z" fill="#fff" stroke="#5E696E"/><rect x="1.5" y="5.5" width="13" height="6.5" rx="1.2" fill="#5E696E"/><path d="M4 9.5h8v5H4z" fill="#fff" stroke="#5E696E"/></symbol>
+        <symbol id="si-find" viewBox="0 0 16 16"><path d="M2.5 3h3.5v5.5H2.5zM10 3h3.5v5.5H10zM6 5.5h4v2.5H6z" fill="#5E696E"/><circle cx="4.3" cy="11" r="3.3" fill="#5E696E"/><circle cx="11.7" cy="11" r="3.3" fill="#5E696E"/><circle cx="4.3" cy="11" r="1.4" fill="#fff"/><circle cx="11.7" cy="11" r="1.4" fill="#fff"/></symbol>
+        <symbol id="si-findnext" viewBox="0 0 16 16"><use href="#si-find"/><path d="M11 1.5h4M13 -.5v4" stroke="#5E696E" stroke-width="1.4"/></symbol>
+        <symbol id="si-pfirst" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M5.5 6h5M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-pprev" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-pnext" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5.5v6m-2.5-3L8 11l2.5-2.5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-plast" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5v6m-2.5-3L8 10.5l2.5-2.5m-5 4h5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-session" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="m12.5.8.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9.6 2.9l2-.2z" fill="#E78C07"/></symbol>
+        <symbol id="si-link" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="M6 12.5V9.5h4.5M8.8 7.8l1.8 1.7-1.8 1.7" fill="none" stroke="#E78C07" stroke-width="1.5"/></symbol>
+        <symbol id="si-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#E78C07"/><path d="M6 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3v.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.9" r=".95" fill="#fff"/></symbol>
+        <symbol id="si-gear" viewBox="0 0 16 16"><path d="M8 1.2 9.3 3l2.2-.5.4 2.2 2 1-1 2 1 2-2 1-.4 2.2-2.2-.5L8 14.8 6.7 13l-2.2.5-.4-2.2-2-1 1-2-1-2 2-1 .4-2.2L6.7 3z" fill="#5E696E"/><circle cx="8" cy="8" r="2.4" fill="#fff"/><path d="M8 3.3v1.4M8 11.3v1.4" stroke="#E78C07" stroke-width="1.2"/></symbol>
+        <symbol id="si-tmenu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><rect x="5.5" y="5.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><path d="M7.5 8.5h5M7.5 11h3.5" stroke="#5E696E"/></symbol>
+        <symbol id="si-doc" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M9.5 1.5v3h3" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-otherdoc" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2.5 2.5v8.5h-8.5z" fill="#fff" stroke="#5E696E"/><path d="M6 6h8.5v8.5H6z" fill="#FCD687" stroke="#B57B11"/><path d="M8 10.3h4.5M10.8 8.6l1.7 1.7-1.7 1.7" fill="none" stroke="#5E696E" stroke-width="1.2"/></symbol>
+        <symbol id="si-checkdoc" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="4" fill="#5E696E"/><rect x="9.5" y="10.5" width="5" height="4" fill="#2B7D2B"/><rect x="1.5" y="10.5" width="5" height="4" fill="#E78C07"/><path d="M4 5.5v5M4 8h8v2.5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-preview" viewBox="0 0 16 16"><path d="M2.5 1.5h7l2.5 2.5v10.5H2.5z" fill="#fff" stroke="#5E696E"/><path d="M4.5 5h4M4.5 7h5" stroke="#5E696E"/><circle cx="9.5" cy="10" r="2.3" fill="#fff" stroke="#346187" stroke-width="1.3"/><path d="m11.2 11.7 2.8 2.8" stroke="#346187" stroke-width="1.6"/></symbol>
+        <symbol id="si-info" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#346187"/><path d="M8 6.8v5" stroke="#346187" stroke-width="2"/><circle cx="8" cy="4.4" r="1.1" fill="#346187"/></symbol>
+        <symbol id="si-pers" viewBox="0 0 16 16"><circle cx="5" cy="4.5" r="2.3" fill="#5E696E"/><path d="M1 12c.4-2.6 1.9-4.2 4-4.2s3.6 1.6 4 4.2z" fill="#5E696E"/><rect x="9" y="6.5" width="6" height="8" fill="#fff" stroke="#5E696E"/><path d="M10.5 9h3M10.5 11h3M10.5 13h3" stroke="#5E696E"/></symbol>
+        <symbol id="si-cart" viewBox="0 0 22 18"><path d="M1 2h3l2.4 9.5h11L20 4.5H5" fill="none" stroke="#32363A" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 7.8h12.4M9.5 4.5v7M13 4.5v7M16.5 4.5v7" stroke="#32363A" stroke-width=".9"/><circle cx="8" cy="15" r="1.6" fill="#32363A"/><circle cx="16" cy="15" r="1.6" fill="#32363A"/></symbol>
+        <symbol id="si-collapse" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="#fff" stroke="#346187"/><path d="M4 5.5h8M4 8h5M4 10.5h8" stroke="#346187"/><path d="m10.5 7.6 1.6 1.6 1.6-1.6" fill="none" stroke="#346187"/></symbol>
+        <symbol id="si-zoom" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="#fff" stroke="#346187" stroke-width="1.5"/><path d="m10 10 4.5 4.5" stroke="#346187" stroke-width="2"/></symbol>
+        <symbol id="si-selall" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/><path d="M5.5 2.5h9v11h-9z" fill="#346187" opacity=".55"/></symbol>
+        <symbol id="si-desel" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/></symbol>
+        <symbol id="si-trash" viewBox="0 0 16 16"><path d="M3.5 4.5h9l-.8 10H4.3z" fill="#fff" stroke="#346187" stroke-width="1.2"/><path d="M2 4h12M6 2h4M6.5 7v5M9.5 7v5" stroke="#346187" stroke-width="1.2"/></symbol>
+        <symbol id="si-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
+        <symbol id="si-unlock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.5-.8" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
+        <symbol id="si-copy" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="9" height="10" fill="#fff" stroke="#346187"/><rect x="5.5" y="4.5" width="9" height="10" fill="#fff" stroke="#346187"/></symbol>
+        <symbol id="si-sortup" viewBox="0 0 16 16"><path d="M2 14.5h12M4 11.5h8M6 8.5h4" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 3.7 8 1.5l2.2 2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-sortdn" viewBox="0 0 16 16"><path d="M6 8.5h4M4 11.5h8M2 14.5h12" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 4.3 8 6.5l2.2-2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-filter" viewBox="0 0 16 16"><path d="M1.5 2.5h13l-5 6v5.5l-3-1.5v-4z" fill="#fff" stroke="#346187" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="si-clip" viewBox="0 0 16 16"><path d="M10.5 4.5 5.4 9.6a1.6 1.6 0 0 0 2.3 2.3l5.4-5.4a3 3 0 0 0-4.3-4.3L3.3 7.7a4.4 4.4 0 0 0 6.2 6.2l4-4" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M1.5 9h13M6 5.5v8M10.5 5.5v8" stroke="#346187" stroke-width=".8"/></symbol>
+        <!-- Microsoft Excel -->
+        <symbol id="xi-xl" viewBox="0 0 16 16"><rect x="4" y="1.5" width="11" height="13" rx="1.2" fill="#21A366"/><path d="M4 5.8h11M4 10.2h11M9.5 1.5v13" stroke="#185C37" stroke-width=".7"/><rect x="1" y="4" width="8" height="8" rx="1" fill="#107C41"/><path d="m3 6 3.5 4.5M6.5 6 3 10.5" stroke="#fff" stroke-width="1.3"/></symbol>
+        <symbol id="xi-save" viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#444" stroke-width="1.1"/><path d="M5 2.5v3.5h5.5V2.5M4.5 13.5v-4h7v4" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-undo" viewBox="0 0 16 16"><path d="M3 6.5h7a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="#444" stroke-width="1.2"/><path d="M6 3.5 3 6.5l3 3" fill="none" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-redo" viewBox="0 0 16 16"><path d="M13 6.5H6a3.5 3.5 0 0 0 0 7h4" fill="none" stroke="#9A9A9A" stroke-width="1.2"/><path d="m10 3.5 3 3-3 3" fill="none" stroke="#9A9A9A" stroke-width="1.2"/></symbol>
+        <symbol id="xi-search" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="#555" stroke-width="1.2"/><path d="m10 10 4 4" stroke="#555" stroke-width="1.2"/></symbol>
+        <symbol id="xi-comment" viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3.5 2.5V11H2z" fill="none" stroke="#333" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-share" viewBox="0 0 16 16"><path d="M9 3.5 13 7l-4 3.5V8.5C6 8.5 4 9.5 3 12c0-4 2-6 6-6.5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-paste" viewBox="0 0 28 28"><rect x="3" y="4" width="15" height="20" rx="1.5" fill="#C4975A"/><rect x="6.5" y="2" width="8" height="4.5" rx="1" fill="#6E6E6E"/><path d="M11 10h13v16H11z" fill="#fff" stroke="#6E6E6E"/><path d="M13.5 14h8M13.5 17h8M13.5 20h6" stroke="#9A9A9A"/></symbol>
+        <symbol id="xi-cut" viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#444"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#444"/><path d="M6 10.3 11.6 1.5M10 10.3 4.4 1.5" stroke="#444"/></symbol>
+        <symbol id="xi-copy" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/><path d="M5.5 4.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/></symbol>
+        <symbol id="xi-brush" viewBox="0 0 16 16"><rect x="2" y="1.5" width="11" height="4.5" rx="1" fill="#F2C33B" stroke="#A97F0F" stroke-width=".7"/><path d="M13 3.8h1.5v4H7.5v2.5" fill="none" stroke="#444"/><rect x="6.3" y="10" width="2.4" height="5" rx=".6" fill="#444"/></symbol>
+        <symbol id="xi-border" viewBox="0 0 16 16"><path d="M2 2h12v12H2zM8 2v12M2 8h12" fill="none" stroke="#999" stroke-dasharray="1.2 1"/><path d="M2 14h12" stroke="#222" stroke-width="1.6"/></symbol>
+        <symbol id="xi-fill" viewBox="0 0 16 16"><path d="m7 1.8 5 5-4.5 4.5-5-5z" fill="#fff" stroke="#444"/><path d="M12.5 8.5c.8 1.2 1.2 2 1.2 2.5a1.2 1.2 0 0 1-2.4 0c0-.5.4-1.3 1.2-2.5z" fill="#444"/><rect x="1" y="12.8" width="14" height="2.6" fill="#FFD43B"/></symbol>
+        <symbol id="xi-atop" viewBox="0 0 16 16"><path d="M2 2.5h12M5 5.5h6M5 8.5h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-amid" viewBox="0 0 16 16"><path d="M2 8h12M5 5.2h6M5 10.8h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-abot" viewBox="0 0 16 16"><path d="M2 13.5h12M5 7.5h6M5 10.5h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-orient" viewBox="0 0 16 16"><path d="m3 13 9-9M9 4h3v3" fill="none" stroke="#444" stroke-width="1.1"/><text x="2" y="8" font-size="6.5" font-family="Segoe UI" fill="#444">ab</text></symbol>
+        <symbol id="xi-wrap" viewBox="0 0 16 16"><path d="M2 3.5h12M2 7.5h10a2 2 0 0 1 0 4H8m1.5-1.6L8 11.5l1.5 1.6M2 11.5h3.5" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-aleft" viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-acenter" viewBox="0 0 16 16"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-aright" viewBox="0 0 16 16"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M6 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-indent" viewBox="0 0 16 16"><path d="M7 3.5h7M7 6.5h7M7 9.5h7M7 12.5h7M2 6l2.5 2L2 10" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-merge" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" fill="#fff" stroke="#444"/><path d="M3.5 8h9M5 6.3 3.3 8 5 9.7M11 6.3 12.7 8 11 9.7" fill="none" stroke="#2B7CD3" stroke-width="1.1"/></symbol>
+        <symbol id="xi-decup" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">←.0</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">.00</text></symbol>
+        <symbol id="xi-decdn" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">.00</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">→.0</text></symbol>
+        <symbol id="xi-cond" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h13M1.5 10.5h13M6 1.5v13" stroke="#666" stroke-width=".7"/><rect x="7" y="2.5" width="6.5" height="2.6" fill="#E74856"/><rect x="7" y="7" width="4" height="2.6" fill="#2B7CD3"/><rect x="7" y="11.5" width="5.5" height="2.2" fill="#21A366"/></symbol>
+        <symbol id="xi-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#666"/><path d="M1.5 2.5h13v3h-13z" fill="#2B7CD3"/><path d="M1.5 8.5h13M1.5 11h13M6 5.5v8M10.5 5.5v8" stroke="#8AB4E8" stroke-width=".8"/></symbol>
+        <symbol id="xi-cellstyle" viewBox="0 0 16 16"><rect x="1.5" y="2" width="6" height="5" fill="#FFC7CE" stroke="#666" stroke-width=".6"/><rect x="8.5" y="2" width="6" height="5" fill="#C6EFCE" stroke="#666" stroke-width=".6"/><rect x="1.5" y="9" width="6" height="5" fill="#FFEB9C" stroke="#666" stroke-width=".6"/><rect x="8.5" y="9" width="6" height="5" fill="#BDD7EE" stroke="#666" stroke-width=".6"/></symbol>
+        <symbol id="xi-insert" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#21A366"/><path d="M12 9.8v3.4M10.3 11.5h3.4" stroke="#fff" stroke-width="1.1"/></symbol>
+        <symbol id="xi-delete" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#D13438"/><path d="m10.8 10.3 2.4 2.4m0-2.4-2.4 2.4" stroke="#fff" stroke-width="1.1"/></symbol>
+        <symbol id="xi-format" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><rect x="9" y="8.5" width="6" height="6" fill="#fff" stroke="#2B7CD3"/><path d="M12 8.5v6M9 11.5h6" stroke="#2B7CD3" stroke-width=".8"/></symbol>
+        <symbol id="xi-filld" viewBox="0 0 16 16"><rect x="2" y="1.5" width="12" height="13" fill="#fff" stroke="#666"/><path d="M8 4v7m-3-3 3 3 3-3" fill="none" stroke="#2B7CD3" stroke-width="1.3"/></symbol>
+        <symbol id="xi-erase" viewBox="0 0 16 16"><path d="m6 13.5-4-4 6.5-6.5 5.5 5.5-4.5 5z" fill="#fff" stroke="#444"/><path d="m4.5 7 5.5 5.5" stroke="#444"/><path d="M2 9.5 6 13.5" stroke="#E74856" stroke-width="2"/></symbol>
+        <symbol id="xi-sort" viewBox="0 0 28 28"><text x="2" y="11" font-size="9" font-weight="700" font-family="Segoe UI" fill="#2B7CD3">A</text><text x="2" y="23" font-size="9" font-weight="700" font-family="Segoe UI" fill="#444">Z</text><path d="M11.5 5v17m-2.5-2.5 2.5 2.5 2.5-2.5" fill="none" stroke="#444" stroke-width="1.3"/><path d="M15 6h11l-4.3 5.5v7l-2.4-1.3v-5.7z" fill="#fff" stroke="#444" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-findsel" viewBox="0 0 28 28"><circle cx="11.5" cy="11.5" r="7" fill="#fff" stroke="#444" stroke-width="1.6"/><path d="m16.5 16.5 8 8" stroke="#444" stroke-width="2.4"/></symbol>
+      </svg>      <svg class="sprite" width="0" height="0" focusable="false">
+        <!-- SAP GUI (Belize) -->
+        <symbol id="si-menu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M4 8.5h8M4 11h5" stroke="#346187"/></symbol>
+        <symbol id="si-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2B7D2B"/><path d="m4.6 8.2 2.3 2.4 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="si-save" viewBox="0 0 16 16"><path d="M2 2h10l2 2v10H2z" fill="#5E696E"/><path d="M4.5 2h6v4h-6z" fill="#fff"/><path d="M8.5 2.8h1.2v2.4H8.5z" fill="#5E696E"/><path d="M4 9h8v4.2H4z" fill="#D5DADD"/></symbol>
+        <symbol id="si-back" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3.5" fill="#2B7D2B"/><path d="M8.6 4.6 5.2 8l3.4 3.4M11.8 4.6 8.4 8l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="si-exit" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="7" fill="#E78C07"/><path d="M4.6 8.6 8 5.2l3.4 3.4M4.6 11.8 8 8.4l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="si-cancel" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#BB0000"/><path d="m5.2 5.2 5.6 5.6m0-5.6-5.6 5.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="si-print" viewBox="0 0 16 16"><path d="M4 1.5h8v4H4z" fill="#fff" stroke="#5E696E"/><rect x="1.5" y="5.5" width="13" height="6.5" rx="1.2" fill="#5E696E"/><path d="M4 9.5h8v5H4z" fill="#fff" stroke="#5E696E"/></symbol>
+        <symbol id="si-find" viewBox="0 0 16 16"><path d="M2.5 3h3.5v5.5H2.5zM10 3h3.5v5.5H10zM6 5.5h4v2.5H6z" fill="#5E696E"/><circle cx="4.3" cy="11" r="3.3" fill="#5E696E"/><circle cx="11.7" cy="11" r="3.3" fill="#5E696E"/><circle cx="4.3" cy="11" r="1.4" fill="#fff"/><circle cx="11.7" cy="11" r="1.4" fill="#fff"/></symbol>
+        <symbol id="si-findnext" viewBox="0 0 16 16"><use href="#si-find"/><path d="M11 1.5h4M13 -.5v4" stroke="#5E696E" stroke-width="1.4"/></symbol>
+        <symbol id="si-pfirst" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M5.5 6h5M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-pprev" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-pnext" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5.5v6m-2.5-3L8 11l2.5-2.5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-plast" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5v6m-2.5-3L8 10.5l2.5-2.5m-5 4h5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-session" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="m12.5.8.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9.6 2.9l2-.2z" fill="#E78C07"/></symbol>
+        <symbol id="si-link" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="M6 12.5V9.5h4.5M8.8 7.8l1.8 1.7-1.8 1.7" fill="none" stroke="#E78C07" stroke-width="1.5"/></symbol>
+        <symbol id="si-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#E78C07"/><path d="M6 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3v.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.9" r=".95" fill="#fff"/></symbol>
+        <symbol id="si-gear" viewBox="0 0 16 16"><path d="M8 1.2 9.3 3l2.2-.5.4 2.2 2 1-1 2 1 2-2 1-.4 2.2-2.2-.5L8 14.8 6.7 13l-2.2.5-.4-2.2-2-1 1-2-1-2 2-1 .4-2.2L6.7 3z" fill="#5E696E"/><circle cx="8" cy="8" r="2.4" fill="#fff"/><path d="M8 3.3v1.4M8 11.3v1.4" stroke="#E78C07" stroke-width="1.2"/></symbol>
+        <symbol id="si-tmenu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><rect x="5.5" y="5.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><path d="M7.5 8.5h5M7.5 11h3.5" stroke="#5E696E"/></symbol>
+        <symbol id="si-doc" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M9.5 1.5v3h3" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-otherdoc" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2.5 2.5v8.5h-8.5z" fill="#fff" stroke="#5E696E"/><path d="M6 6h8.5v8.5H6z" fill="#FCD687" stroke="#B57B11"/><path d="M8 10.3h4.5M10.8 8.6l1.7 1.7-1.7 1.7" fill="none" stroke="#5E696E" stroke-width="1.2"/></symbol>
+        <symbol id="si-checkdoc" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="4" fill="#5E696E"/><rect x="9.5" y="10.5" width="5" height="4" fill="#2B7D2B"/><rect x="1.5" y="10.5" width="5" height="4" fill="#E78C07"/><path d="M4 5.5v5M4 8h8v2.5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-preview" viewBox="0 0 16 16"><path d="M2.5 1.5h7l2.5 2.5v10.5H2.5z" fill="#fff" stroke="#5E696E"/><path d="M4.5 5h4M4.5 7h5" stroke="#5E696E"/><circle cx="9.5" cy="10" r="2.3" fill="#fff" stroke="#346187" stroke-width="1.3"/><path d="m11.2 11.7 2.8 2.8" stroke="#346187" stroke-width="1.6"/></symbol>
+        <symbol id="si-info" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#346187"/><path d="M8 6.8v5" stroke="#346187" stroke-width="2"/><circle cx="8" cy="4.4" r="1.1" fill="#346187"/></symbol>
+        <symbol id="si-pers" viewBox="0 0 16 16"><circle cx="5" cy="4.5" r="2.3" fill="#5E696E"/><path d="M1 12c.4-2.6 1.9-4.2 4-4.2s3.6 1.6 4 4.2z" fill="#5E696E"/><rect x="9" y="6.5" width="6" height="8" fill="#fff" stroke="#5E696E"/><path d="M10.5 9h3M10.5 11h3M10.5 13h3" stroke="#5E696E"/></symbol>
+        <symbol id="si-cart" viewBox="0 0 22 18"><path d="M1 2h3l2.4 9.5h11L20 4.5H5" fill="none" stroke="#32363A" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 7.8h12.4M9.5 4.5v7M13 4.5v7M16.5 4.5v7" stroke="#32363A" stroke-width=".9"/><circle cx="8" cy="15" r="1.6" fill="#32363A"/><circle cx="16" cy="15" r="1.6" fill="#32363A"/></symbol>
+        <symbol id="si-collapse" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="#fff" stroke="#346187"/><path d="M4 5.5h8M4 8h5M4 10.5h8" stroke="#346187"/><path d="m10.5 7.6 1.6 1.6 1.6-1.6" fill="none" stroke="#346187"/></symbol>
+        <symbol id="si-zoom" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="#fff" stroke="#346187" stroke-width="1.5"/><path d="m10 10 4.5 4.5" stroke="#346187" stroke-width="2"/></symbol>
+        <symbol id="si-selall" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/><path d="M5.5 2.5h9v11h-9z" fill="#346187" opacity=".55"/></symbol>
+        <symbol id="si-desel" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/></symbol>
+        <symbol id="si-trash" viewBox="0 0 16 16"><path d="M3.5 4.5h9l-.8 10H4.3z" fill="#fff" stroke="#346187" stroke-width="1.2"/><path d="M2 4h12M6 2h4M6.5 7v5M9.5 7v5" stroke="#346187" stroke-width="1.2"/></symbol>
+        <symbol id="si-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
+        <symbol id="si-unlock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.5-.8" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
+        <symbol id="si-copy" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="9" height="10" fill="#fff" stroke="#346187"/><rect x="5.5" y="4.5" width="9" height="10" fill="#fff" stroke="#346187"/></symbol>
+        <symbol id="si-sortup" viewBox="0 0 16 16"><path d="M2 14.5h12M4 11.5h8M6 8.5h4" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 3.7 8 1.5l2.2 2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-sortdn" viewBox="0 0 16 16"><path d="M6 8.5h4M4 11.5h8M2 14.5h12" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 4.3 8 6.5l2.2-2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-filter" viewBox="0 0 16 16"><path d="M1.5 2.5h13l-5 6v5.5l-3-1.5v-4z" fill="#fff" stroke="#346187" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="si-clip" viewBox="0 0 16 16"><path d="M10.5 4.5 5.4 9.6a1.6 1.6 0 0 0 2.3 2.3l5.4-5.4a3 3 0 0 0-4.3-4.3L3.3 7.7a4.4 4.4 0 0 0 6.2 6.2l4-4" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M1.5 9h13M6 5.5v8M10.5 5.5v8" stroke="#346187" stroke-width=".8"/></symbol>
+        <!-- Microsoft Excel -->
+        <symbol id="xi-xl" viewBox="0 0 16 16"><rect x="4" y="1.5" width="11" height="13" rx="1.2" fill="#21A366"/><path d="M4 5.8h11M4 10.2h11M9.5 1.5v13" stroke="#185C37" stroke-width=".7"/><rect x="1" y="4" width="8" height="8" rx="1" fill="#107C41"/><path d="m3 6 3.5 4.5M6.5 6 3 10.5" stroke="#fff" stroke-width="1.3"/></symbol>
+        <symbol id="xi-save" viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#444" stroke-width="1.1"/><path d="M5 2.5v3.5h5.5V2.5M4.5 13.5v-4h7v4" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-undo" viewBox="0 0 16 16"><path d="M3 6.5h7a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="#444" stroke-width="1.2"/><path d="M6 3.5 3 6.5l3 3" fill="none" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-redo" viewBox="0 0 16 16"><path d="M13 6.5H6a3.5 3.5 0 0 0 0 7h4" fill="none" stroke="#9A9A9A" stroke-width="1.2"/><path d="m10 3.5 3 3-3 3" fill="none" stroke="#9A9A9A" stroke-width="1.2"/></symbol>
+        <symbol id="xi-search" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="#555" stroke-width="1.2"/><path d="m10 10 4 4" stroke="#555" stroke-width="1.2"/></symbol>
+        <symbol id="xi-comment" viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3.5 2.5V11H2z" fill="none" stroke="#333" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-share" viewBox="0 0 16 16"><path d="M9 3.5 13 7l-4 3.5V8.5C6 8.5 4 9.5 3 12c0-4 2-6 6-6.5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-paste" viewBox="0 0 28 28"><rect x="3" y="4" width="15" height="20" rx="1.5" fill="#C4975A"/><rect x="6.5" y="2" width="8" height="4.5" rx="1" fill="#6E6E6E"/><path d="M11 10h13v16H11z" fill="#fff" stroke="#6E6E6E"/><path d="M13.5 14h8M13.5 17h8M13.5 20h6" stroke="#9A9A9A"/></symbol>
+        <symbol id="xi-cut" viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#444"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#444"/><path d="M6 10.3 11.6 1.5M10 10.3 4.4 1.5" stroke="#444"/></symbol>
+        <symbol id="xi-copy" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/><path d="M5.5 4.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/></symbol>
+        <symbol id="xi-brush" viewBox="0 0 16 16"><rect x="2" y="1.5" width="11" height="4.5" rx="1" fill="#F2C33B" stroke="#A97F0F" stroke-width=".7"/><path d="M13 3.8h1.5v4H7.5v2.5" fill="none" stroke="#444"/><rect x="6.3" y="10" width="2.4" height="5" rx=".6" fill="#444"/></symbol>
+        <symbol id="xi-border" viewBox="0 0 16 16"><path d="M2 2h12v12H2zM8 2v12M2 8h12" fill="none" stroke="#999" stroke-dasharray="1.2 1"/><path d="M2 14h12" stroke="#222" stroke-width="1.6"/></symbol>
+        <symbol id="xi-fill" viewBox="0 0 16 16"><path d="m7 1.8 5 5-4.5 4.5-5-5z" fill="#fff" stroke="#444"/><path d="M12.5 8.5c.8 1.2 1.2 2 1.2 2.5a1.2 1.2 0 0 1-2.4 0c0-.5.4-1.3 1.2-2.5z" fill="#444"/><rect x="1" y="12.8" width="14" height="2.6" fill="#FFD43B"/></symbol>
+        <symbol id="xi-atop" viewBox="0 0 16 16"><path d="M2 2.5h12M5 5.5h6M5 8.5h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-amid" viewBox="0 0 16 16"><path d="M2 8h12M5 5.2h6M5 10.8h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-abot" viewBox="0 0 16 16"><path d="M2 13.5h12M5 7.5h6M5 10.5h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-orient" viewBox="0 0 16 16"><path d="m3 13 9-9M9 4h3v3" fill="none" stroke="#444" stroke-width="1.1"/><text x="2" y="8" font-size="6.5" font-family="Segoe UI" fill="#444">ab</text></symbol>
+        <symbol id="xi-wrap" viewBox="0 0 16 16"><path d="M2 3.5h12M2 7.5h10a2 2 0 0 1 0 4H8m1.5-1.6L8 11.5l1.5 1.6M2 11.5h3.5" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-aleft" viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-acenter" viewBox="0 0 16 16"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-aright" viewBox="0 0 16 16"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M6 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-indent" viewBox="0 0 16 16"><path d="M7 3.5h7M7 6.5h7M7 9.5h7M7 12.5h7M2 6l2.5 2L2 10" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-merge" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" fill="#fff" stroke="#444"/><path d="M3.5 8h9M5 6.3 3.3 8 5 9.7M11 6.3 12.7 8 11 9.7" fill="none" stroke="#2B7CD3" stroke-width="1.1"/></symbol>
+        <symbol id="xi-decup" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">←.0</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">.00</text></symbol>
+        <symbol id="xi-decdn" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">.00</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">→.0</text></symbol>
+        <symbol id="xi-cond" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h13M1.5 10.5h13M6 1.5v13" stroke="#666" stroke-width=".7"/><rect x="7" y="2.5" width="6.5" height="2.6" fill="#E74856"/><rect x="7" y="7" width="4" height="2.6" fill="#2B7CD3"/><rect x="7" y="11.5" width="5.5" height="2.2" fill="#21A366"/></symbol>
+        <symbol id="xi-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#666"/><path d="M1.5 2.5h13v3h-13z" fill="#2B7CD3"/><path d="M1.5 8.5h13M1.5 11h13M6 5.5v8M10.5 5.5v8" stroke="#8AB4E8" stroke-width=".8"/></symbol>
+        <symbol id="xi-cellstyle" viewBox="0 0 16 16"><rect x="1.5" y="2" width="6" height="5" fill="#FFC7CE" stroke="#666" stroke-width=".6"/><rect x="8.5" y="2" width="6" height="5" fill="#C6EFCE" stroke="#666" stroke-width=".6"/><rect x="1.5" y="9" width="6" height="5" fill="#FFEB9C" stroke="#666" stroke-width=".6"/><rect x="8.5" y="9" width="6" height="5" fill="#BDD7EE" stroke="#666" stroke-width=".6"/></symbol>
+        <symbol id="xi-insert" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#21A366"/><path d="M12 9.8v3.4M10.3 11.5h3.4" stroke="#fff" stroke-width="1.1"/></symbol>
+        <symbol id="xi-delete" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#D13438"/><path d="m10.8 10.3 2.4 2.4m0-2.4-2.4 2.4" stroke="#fff" stroke-width="1.1"/></symbol>
+        <symbol id="xi-format" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><rect x="9" y="8.5" width="6" height="6" fill="#fff" stroke="#2B7CD3"/><path d="M12 8.5v6M9 11.5h6" stroke="#2B7CD3" stroke-width=".8"/></symbol>
+        <symbol id="xi-filld" viewBox="0 0 16 16"><rect x="2" y="1.5" width="12" height="13" fill="#fff" stroke="#666"/><path d="M8 4v7m-3-3 3 3 3-3" fill="none" stroke="#2B7CD3" stroke-width="1.3"/></symbol>
+        <symbol id="xi-erase" viewBox="0 0 16 16"><path d="m6 13.5-4-4 6.5-6.5 5.5 5.5-4.5 5z" fill="#fff" stroke="#444"/><path d="m4.5 7 5.5 5.5" stroke="#444"/><path d="M2 9.5 6 13.5" stroke="#E74856" stroke-width="2"/></symbol>
+        <symbol id="xi-sort" viewBox="0 0 28 28"><text x="2" y="11" font-size="9" font-weight="700" font-family="Segoe UI" fill="#2B7CD3">A</text><text x="2" y="23" font-size="9" font-weight="700" font-family="Segoe UI" fill="#444">Z</text><path d="M11.5 5v17m-2.5-2.5 2.5 2.5 2.5-2.5" fill="none" stroke="#444" stroke-width="1.3"/><path d="M15 6h11l-4.3 5.5v7l-2.4-1.3v-5.7z" fill="#fff" stroke="#444" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-findsel" viewBox="0 0 28 28"><circle cx="11.5" cy="11.5" r="7" fill="#fff" stroke="#444" stroke-width="1.6"/><path d="m16.5 16.5 8 8" stroke="#444" stroke-width="2.4"/></symbol>
+      </svg>      <div class="win">
         <div class="win__bar">
           <img class="win__icon" src="assets/brand/morvi-icon-night-small.svg" alt="" width="16" height="16">
           <span class="win__title">morvi</span>
           <span class="caps"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span>
         </div>
         <div class="win__body">
-          <div class="dock">
+          <div class="dock" data-app="">
             <div class="region">
-              <span class="region__label mono">영역 1<span class="region__app"> · SAP · Excel</span></span>
+              <span class="region__label mono">영역 1<span class="region__app" data-region-app></span></span>
               <div class="region__empty">
                 <svg class="region__empty-i" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="4"/><path d="M7 18h34M24 23v9m0 0-4-4m4 4 4-4"/></svg>
                 <p class="region__empty-t">앱 창을 여기로 끌어다 놓으세요</p>
-                <p class="region__empty-s">여러 앱을 탭으로 함께 둘 수 있습니다</p>
+                <p class="region__empty-s">놓은 앱은 탭이 됩니다. 여러 앱을 함께 둘 수 있습니다</p>
               </div>
               <div class="region__hover"></div>
             </div>
-            <div class="xl" data-app="xl">
-              <div class="apptabs">
-                <span class="apptab apptab--sap" data-apptab="sap"><i class="apptab__ico">SAP</i>구매 오더 생성<b class="ai">AI</b></span>
-                <span class="apptab apptab--xl" data-apptab="xl"><i class="apptab__ico">X</i>발주목록.xlsx<b class="ai">AI</b></span>
-                <span class="apptab__add">+</span>
-              </div>
-              <div class="pane pane--xl">
-                <div class="xl__ribbon"><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
-                <div class="xl__fx">
-                  <span class="xl__name" data-name>A1</span>
-                  <span class="xl__fxl">fx</span>
-                  <span class="xl__formula"><span data-formula></span></span>
-                </div>
-                <div class="xl__grid" data-grid></div>
-                <div class="xl__tabs"><span class="xl__tab on">12월 발주</span><span class="xl__tab">공급업체</span><span class="xl__plus">+</span></div>
-              </div>
-              <div class="pane pane--sap">
-                <div class="sg__menu"><i class="sg__mi"></i><span>구매 오더(O)</span><span>편집(E)</span><span>이동(G)</span><span>환경(N)</span><span>시스템(Y)</span><span>도움말(H)</span></div>
+            <div class="apptabs">
+              <span class="apptab apptab--sap"><i class="apptab__ico">SAP</i>구매 오더 생성<b class="ai">AI</b></span>
+              <span class="apptab apptab--xl"><i class="apptab__ico">X</i>발주목록.xlsx<b class="ai">AI</b></span>
+              <span class="apptab__add">+</span>
+            </div>
+
+            <!-- SAP GUI for Windows 8.x, Belize theme: ME21N 구매 오더 생성 -->
+            <div class="appwin appwin--sap">
+              <div class="sg">
+                <div class="sg__menu"><svg class="si sg__mi"><use href="#si-menu"/></svg><span>구매 오더(<u>O</u>)</span><span>편집(<u>E</u>)</span><span>이동(<u>G</u>)</span><span>환경(<u>N</u>)</span><span>시스템(<u>Y</u>)</span><span>도움말(<u>H</u>)</span><span class="caps caps--sm"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span></div>
                 <div class="sg__tools">
-                  <i class="sg__ok"></i><span class="sg__cmd"></span><i class="sg__dbl">«</i><i class="sg__disk sap__save"></i>
-                  <i class="sg__c sg__c--g">«</i><i class="sg__c sg__c--y">⌃</i><i class="sg__c sg__c--r">×</i>
-                  <i class="sg__sep"></i><i class="sg__ic"></i><i class="sg__ic"></i><i class="sg__sep"></i><i class="sg__pg"></i><i class="sg__pg"></i><i class="sg__pg"></i><i class="sg__pg"></i>
-                  <i class="sg__c sg__c--q">?</i>
+                  <svg class="si"><use href="#si-ok"/></svg><span class="sg__cmd"></span><i class="sg__dbl">«</i><svg class="si sap__save"><use href="#si-save"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-back"/></svg><svg class="si"><use href="#si-exit"/></svg><svg class="si"><use href="#si-cancel"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-print"/></svg><svg class="si"><use href="#si-find"/></svg><svg class="si si--off"><use href="#si-findnext"/></svg>
+                  <i class="sg__sep"></i><svg class="si si--off"><use href="#si-pfirst"/></svg><svg class="si si--off"><use href="#si-pprev"/></svg><svg class="si si--off"><use href="#si-pnext"/></svg><svg class="si si--off"><use href="#si-plast"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-session"/></svg><svg class="si"><use href="#si-link"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-help"/></svg><svg class="si"><use href="#si-gear"/></svg>
                 </div>
-                <div class="sg__title">구매 오더 생성</div>
-                <div class="sg__apptb"><span>문서 개요 설정</span><i class="sg__doc"></i><span>보류</span><span>메시지</span><i class="sg__info">i</i><span>개인 설정</span></div>
+                <div class="sg__titlebar"><span class="sg__tbtn"><svg class="si"><use href="#si-tmenu"/></svg><i>▾</i></span><span class="sg__title">구매 오더 생성</span></div>
+                <div class="sg__apptb">
+                  <span>문서 개요 설정</span><svg class="si"><use href="#si-doc"/></svg><svg class="si"><use href="#si-otherdoc"/></svg><span>보류</span><svg class="si"><use href="#si-checkdoc"/></svg>
+                  <svg class="si"><use href="#si-preview"/></svg><span>인쇄 미리보기</span><span>메시지</span><svg class="si"><use href="#si-info"/></svg><svg class="si"><use href="#si-pers"/></svg><span>개인 설정</span>
+                </div>
                 <div class="sg__body">
                   <div class="sg__hdr">
-                    <i class="sg__cart"></i>
+                    <svg class="si sg__cart"><use href="#si-cart"/></svg>
                     <span class="sg__f sg__f--dd">NB 표준 PO</span><span class="sg__f sg__f--po"></span>
                     <span class="sg__l">공급업체</span><span class="sg__f sg__f--vendor sap__f--in" data-vendor></span>
                     <span class="sg__l sg__l--date">증빙일</span><span class="sg__f sg__f--date">2026.12.11</span>
                   </div>
-                  <div class="sg__tabs"><span>납품/송장</span><span>조건</span><span>텍스트</span><span>주소</span><span>통신</span><span>파트너</span><span>추가 데이터</span><span class="on">조직 데이터</span><span>상태</span></div>
+                  <div class="sg__sec"><svg class="si sg__exp"><use href="#si-collapse"/></svg><div class="sg__tabs"><span>납품/송장</span><span>조건</span><span>텍스트</span><span>주소</span><span>통신</span><span>파트너</span><span>추가 데이터</span><span class="on">조직 데이터</span><span>상태</span></div></div>
                   <div class="sg__org">
-                    <span class="sg__l">구매 조직</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">한빛제조</span>
+                    <span class="sg__l">구매 조직</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">한빛제조 구매조직</span>
                     <span class="sg__l">구매 그룹</span><span class="sg__f sg__f--s">010</span><span class="sg__t">자재구매팀</span>
                     <span class="sg__l">회사 코드</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">한빛제조(주)</span>
                   </div>
-                  <div class="sap__items" data-items></div>
+                  <div class="sg__sec sg__sec--items"><svg class="si sg__exp"><use href="#si-collapse"/></svg><div class="sap__items" data-items></div></div>
+                  <div class="sg__ttb">
+                    <svg class="si"><use href="#si-zoom"/></svg><i class="sg__sep"></i><svg class="si"><use href="#si-selall"/></svg><svg class="si"><use href="#si-desel"/></svg><i class="sg__sep"></i>
+                    <svg class="si"><use href="#si-trash"/></svg><svg class="si"><use href="#si-lock"/></svg><svg class="si"><use href="#si-unlock"/></svg><i class="sg__sep"></i>
+                    <svg class="si"><use href="#si-copy"/></svg><svg class="si"><use href="#si-sortup"/></svg><svg class="si"><use href="#si-sortdn"/></svg><svg class="si"><use href="#si-filter"/></svg><i class="sg__sep"></i><svg class="si"><use href="#si-clip"/></svg>
+                    <span class="sg__btn">기본값</span><span class="sg__btn">추가 계획</span>
+                  </div>
+                  <div class="sg__item"><svg class="si sg__exp"><use href="#si-collapse"/></svg><span class="sg__l">품목</span><span class="sg__f sg__f--item" data-item-sel></span><i class="sg__ud">▲</i><i class="sg__ud">▼</i></div>
+                  <div class="sg__tabs sg__tabs--item"><span>자재 데이터</span><span>수량/중량</span><span class="on">납품 일정</span><span>납품</span><span>송장</span><span>조건</span><span>텍스트</span><span>납품 주소</span><span>확인</span></div>
                 </div>
-                <div class="sg__status"><span class="sap__status" data-sap-status></span><b class="sg__logo">SAP</b><span class="sg__ins mono">INS</span></div>
+                <div class="sg__status"><span class="sap__status" data-sap-status></span><span class="sg__sys"><b class="sg__logo">SAP</b><i>»</i><span>ME21N ▾</span><span>s4hprd</span><span>INS</span></span></div>
+              </div>
+            </div>
+
+            <!-- Microsoft Excel (Microsoft 365) -->
+            <div class="appwin appwin--xl">
+              <div class="xw">
+                <div class="xw__title">
+                  <svg class="xw__logo"><use href="#xi-xl"/></svg>
+                  <span class="xw__auto">자동 저장<i class="xw__tg"></i></span>
+                  <svg class="xi"><use href="#xi-save"/></svg><svg class="xi"><use href="#xi-undo"/></svg><svg class="xi"><use href="#xi-redo"/></svg><i class="xw__more">⌄</i>
+                  <span class="xw__name">발주목록.xlsx · 저장됨 ⌄</span>
+                  <span class="xw__search"><svg class="xi"><use href="#xi-search"/></svg>검색 (Alt+Q)</span>
+                  <i class="xw__av">KM</i>
+                  <span class="caps caps--sm"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span>
+                </div>
+                <div class="xw__tabs"><span>파일</span><span class="on">홈</span><span>삽입</span><span>그리기</span><span>페이지 레이아웃</span><span>수식</span><span>데이터</span><span>검토</span><span>보기</span><span>자동화</span><span>도움말</span><span class="xw__btns"><b class="xw__cmt"><svg class="xi"><use href="#xi-comment"/></svg>메모</b><b class="xw__share"><svg class="xi"><use href="#xi-share"/></svg>공유</b></span></div>
+                <div class="xw__ribbon">
+                  <div class="rg"><div class="rg__b"><span class="rbig"><svg><use href="#xi-paste"/></svg><em>붙여넣기</em></span><span class="rcol"><svg class="xi"><use href="#xi-cut"/></svg><svg class="xi"><use href="#xi-copy"/></svg><svg class="xi"><use href="#xi-brush"/></svg></span></div><p class="rg__l">클립보드</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows">
+                    <span class="rr"><span class="rdd rdd--font">맑은 고딕</span><span class="rdd rdd--size">11</span><b class="rt">가<sup>▲</sup></b><b class="rt">가<sup>▼</sup></b></span>
+                    <span class="rr"><b class="rt rt--b">가</b><b class="rt rt--i">가</b><b class="rt rt--u">가</b><svg class="xi"><use href="#xi-border"/></svg><svg class="xi"><use href="#xi-fill"/></svg><b class="rt rt--c">가</b></span>
+                  </div><p class="rg__l">글꼴</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows">
+                    <span class="rr"><svg class="xi"><use href="#xi-atop"/></svg><svg class="xi"><use href="#xi-amid"/></svg><svg class="xi"><use href="#xi-abot"/></svg><svg class="xi"><use href="#xi-orient"/></svg><svg class="xi"><use href="#xi-wrap"/></svg></span>
+                    <span class="rr"><svg class="xi"><use href="#xi-aleft"/></svg><svg class="xi"><use href="#xi-acenter"/></svg><svg class="xi"><use href="#xi-aright"/></svg><svg class="xi"><use href="#xi-indent"/></svg><svg class="xi"><use href="#xi-merge"/></svg></span>
+                  </div><p class="rg__l">맞춤</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows">
+                    <span class="rr"><span class="rdd rdd--num">회계</span></span>
+                    <span class="rr"><b class="rt">₩</b><b class="rt">%</b><b class="rt">,</b><svg class="xi"><use href="#xi-decup"/></svg><svg class="xi"><use href="#xi-decdn"/></svg></span>
+                  </div><p class="rg__l">표시 형식</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows rg__b--list">
+                    <span class="rlbl"><svg class="xi"><use href="#xi-cond"/></svg>조건부 서식</span><span class="rlbl"><svg class="xi"><use href="#xi-table"/></svg>표 서식</span><span class="rlbl"><svg class="xi"><use href="#xi-cellstyle"/></svg>셀 스타일</span>
+                  </div><p class="rg__l">스타일</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows rg__b--list">
+                    <span class="rlbl"><svg class="xi"><use href="#xi-insert"/></svg>삽입</span><span class="rlbl"><svg class="xi"><use href="#xi-delete"/></svg>삭제</span><span class="rlbl"><svg class="xi"><use href="#xi-format"/></svg>서식</span>
+                  </div><p class="rg__l">셀</p></div>
+                  <div class="rg"><div class="rg__b"><span class="rcol rcol--lbl"><span class="rlbl"><b class="rsig">Σ</b>자동 합계</span><span class="rlbl"><svg class="xi"><use href="#xi-filld"/></svg>채우기</span><span class="rlbl"><svg class="xi"><use href="#xi-erase"/></svg>지우기</span></span><span class="rbig"><svg><use href="#xi-sort"/></svg><em>정렬 및 필터</em></span><span class="rbig"><svg><use href="#xi-findsel"/></svg><em>찾기 및 선택</em></span></div><p class="rg__l">편집</p></div>
+                </div>
+                <div class="xl__fx">
+                  <span class="xl__name"><span data-name>A1</span><i>⌄</i></span>
+                  <span class="xl__fxb"><i>⋮</i><i>✕</i><i>✓</i><i class="fx">fx</i></span>
+                  <span class="xl__formula"><span data-formula></span></span>
+                </div>
+                <div class="xl__grid" data-grid></div>
+                <div class="xl__tabs"><span class="xl__nav">◀ ▶</span><span class="xl__tab on">12월 발주</span><span class="xl__tab">공급업체</span><span class="xl__tab">단가표</span><span class="xl__plus">⊕</span><span class="xl__hscroll"><i></i></span></div>
+                <div class="xw__status"><span>준비</span><span class="xw__acc">접근성: 계속 진행 가능</span><span class="xw__agg" data-xl-agg></span><span class="xw__views"><i class="on"></i><i></i><i></i></span><span class="xw__zoom">−<i></i>+ 100%</span></div>
               </div>
             </div>
             <div class="drop-hint"><p>놓으면 도킹됩니다</p></div>
             <div class="busy"><span class="busy__chip"><i></i>AI 제어 중 · Esc로 중지</span></div>
-          </div>
-          <div class="chat">
+          </div>          <div class="chat">
             <div class="chat__head">
               <svg class="chat__mark" viewBox="0 0 200 500" aria-hidden="true"><path d="M0 500V100A100 100 0 0 1 200 100V500Z"/></svg>
               <span class="chat__name">대화</span>
@@ -173,7 +375,7 @@
               <div class="chat__scroll">
                 <div class="msg msg--u" data-k="user">발주목록 엑셀 보고 SAP 구매 오더에 넣어줘</div>
                 <ol class="steps">
-                  <li data-k="s1"><b>→</b> 읽기: 발주목록.xlsx A2:E5</li>
+                  <li data-k="s1"><b>→</b> 읽기: 발주목록.xlsx B5:I8</li>
                   <li data-k="s2"><b>→</b> 탭 전환: SAP · 구매 오더 생성</li>
                   <li data-k="s3"><b>→</b> 입력: 공급업체 100245</li>
                   <li data-k="s4"><b>→</b> 입력: 품목 4건 · 수량 · 단가</li>

@@ -9,6 +9,7 @@ AppPilot은 morvi의 개발 코드명입니다. 앱 창과 바로 가기는 morv
 
 ```text
 morvi_home/
+├─ .github/workflows/pages.yml   GitHub Pages 배포. "배포"를 보세요.
 ├─ index.html                 페이지 본문(한국어)
 ├─ favicon.ico                16, 32, 48 px 아이콘
 ├─ assets/
@@ -19,7 +20,8 @@ morvi_home/
 ├─ tests/                     홈페이지 테스트. 앱 저장소의 Python으로 실행합니다.
 ├─ scripts/
 │  ├─ build-release.ps1       다운로드 파일을 모두 만드는 스크립트(명령 하나)
-│  └─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
+│  ├─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
+│  └─ publish-release.ps1     다운로드 파일을 GitHub Release에 올립니다. 게시하면 사이트가 배포됩니다.
 ├─ downloads/                 build-release.ps1의 출력. git이 무시합니다.
 │  ├─ morvi-setup-<버전>.exe  설치 프로그램. 다운로드 카드의 첫 단추입니다.
 │  ├─ morvi-windows.zip       개발자용 ZIP
@@ -126,19 +128,28 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 
 
 ## 배포
 
-정적 호스팅(예: Azure Static Web Apps, GitHub Pages)에 다음 파일을 올리세요.
+사이트 주소는 https://morvi-0723.github.io/morvi_home/ 입니다. GitHub Pages가 사이트를 제공합니다. GitHub Actions(`.github\workflows\pages.yml`)가 배포합니다.
 
-- `index.html`
-- `favicon.ico`
-- `assets\` 폴더 전체
-- `downloads\` 폴더 전체
+- 다운로드 파일(`downloads\`)은 git에 넣지 않습니다. 설치 프로그램만 약 65 MB입니다. 다운로드 파일은 GitHub Release에 둡니다.
+- 워크플로는 이 저장소의 `index.html`, `favicon.ico`, `assets\`와 최신 Release의 파일로 사이트를 만듭니다. Release의 파일은 사이트의 `downloads\`에 들어갑니다.
+- 워크플로는 다음 때에 실행됩니다: `main`에 푸시할 때, Release를 게시할 때, Actions 탭에서 "Run workflow"를 클릭할 때.
+- 사이트에는 `tests\`, `scripts\`, `README.md`, `design_handoff_morvi_brand.zip`이 들어가지 않습니다. 디자인 zip에는 다른 회사의 앱 아이콘(비교용)이 있습니다. 디자인팀은 이 아이콘을 제품에 넣지 말라고 했습니다.
 
-다음 파일은 올리지 마세요.
+새 버전을 배포하려면, 다음 순서로 합니다.
 
-- `design_handoff_morvi_brand.zip`. 이 파일에는 다른 회사의 앱 아이콘(비교용)이 있습니다. 디자인팀은 이 아이콘을 제품에 넣지 말라고 했습니다.
-- `scripts\` 폴더
+1. 다운로드 파일을 만듭니다("다운로드 파일 만들기"를 보세요).
+2. 다음 명령을 실행합니다.
 
-`index.html`의 `og:image`는 상대 경로입니다. 링크 미리보기(카카오톡, Slack, X 등)는 절대 URL이 필요합니다. 도메인을 정하면, `og:image`를 `https://<도메인>/assets/brand/og-image.png`로 바꾸고 `og:url`을 추가하세요.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-release.ps1
+```
+
+- 이 스크립트는 Release `v<버전>`(`release.js`의 버전)을 만듭니다. 그 Release에 세 파일을 올립니다: `morvi-setup-<버전>.exe`, `morvi-windows.zip`, `site-downloads.zip`(`release.js`, `skills\`, `docs\`).
+- Release가 이미 있으면, 같은 이름의 파일을 바꿉니다.
+- 스크립트는 Release를 초안으로 만들고, 파일을 모두 올린 뒤에 게시합니다. 게시가 워크플로를 실행합니다.
+- 토큰은 환경 변수 `GITHUB_TOKEN`에서 읽습니다. 이 변수가 없으면, git이 저장한 `morvi-0723`의 GitHub 로그인을 씁니다.
+
+`index.html`의 `og:url`과 `og:image`는 사이트의 절대 주소입니다. 링크 미리보기(카카오톡, Slack, X 등)가 이 주소를 씁니다. 사이트 주소가 바뀌면, 두 값도 고치세요.
 
 ## 브랜드
 

@@ -1,0 +1,63 @@
+# Deploys the site to GitHub Pages: the files of this repository plus the download files of the latest GitHub Release
+# (made by scripts/publish-release.ps1). The download files are not in git: the installer alone is about 65 MB.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/downloads
+          cp -r index.html favicon.ico assets _site/
+          # The download files of the latest release: the installer, the ZIP and site-downloads.zip
+          # (release.js, skills/, docs/). Without a release the page shows no download card data.
+          if gh release view --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download --repo "$GITHUB_REPOSITORY" --dir _dl --pattern 'morvi-setup-*.exe' --pattern 'morvi-windows.zip' --pattern 'site-downloads.zip'
+            unzip -q _dl/site-downloads.zip -d _site/downloads
+            mv _dl/morvi-setup-*.exe _dl/morvi-windows.zip _site/downloads/ 2>/dev/null || true
+            test -f _site/downloads/release.js
+            # release.js must name the files that are really there.
+            grep -o '"file": *"downloads/[^"]*"' _site/downloads/release.js | sed 's/.*"downloads\//downloads\//; s/"$//' | while read -r f; do
+              test -f "_site/$f" || { echo "missing $f"; exit 1; }
+            done
+          else
+            echo "::warning::No release yet: the site has no download files."
+          fi
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

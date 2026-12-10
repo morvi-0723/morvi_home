@@ -179,8 +179,13 @@ def test_an_older_release_offers_the_zip(page, release):
     assert not page.errors
 
 
-def test_without_release_js_the_button_keeps_the_zip(page):
-    _open(page, None)
+@pytest.mark.parametrize("release", [None, {**RELEASE, "closed": True}])
+def test_closed_downloads_offer_no_file(page, release):
+    """No release.js, or release.js marked closed by the Pages workflow: the button links to nothing."""
+    _open(page, release)
     card = _card(page)
-    assert card["mode"] == "zip" and card["main"] == "downloads/morvi-windows.zip" and not card["news"]
+    assert card["mode"] == "closed" and card["main"] is None and card["mainName"] is None
+    assert card["mainText"] == "곧 공개됩니다" and not card["news"]
+    if release:
+        assert card["version"] == "v9.9.9"
     assert not page.errors

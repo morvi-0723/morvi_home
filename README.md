@@ -21,7 +21,7 @@ morvi_home/
 ├─ scripts/
 │  ├─ build-release.ps1       다운로드 파일을 모두 만드는 스크립트(명령 하나)
 │  ├─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
-│  └─ publish-release.ps1     다운로드 파일을 GitHub Release에 올립니다. 게시하면 사이트가 배포됩니다.
+│  └─ publish-release.ps1     사이트 데이터를 GitHub Release에 올립니다. -Public: 프로그램도 올립니다.
 ├─ downloads/                 build-release.ps1의 출력. git이 무시합니다.
 │  ├─ morvi-setup-<버전>.exe  설치 프로그램. 다운로드 카드의 첫 단추입니다.
 │  ├─ morvi-windows.zip       개발자용 ZIP
@@ -144,10 +144,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-release.ps1
 ```
 
-- 이 스크립트는 Release `v<버전>`(`release.js`의 버전)을 만듭니다. 그 Release에 세 파일을 올립니다: `morvi-setup-<버전>.exe`, `morvi-windows.zip`, `site-downloads.zip`(`release.js`, `skills\`, `docs\`).
+- 이 스크립트는 Release `v<버전>`(`release.js`의 버전)을 만듭니다. 그 Release에 `site-downloads.zip`(`release.js`, `skills\`, `docs\`)을 올립니다.
+- 기본으로 프로그램은 공개하지 않습니다. 스크립트는 설치 프로그램과 ZIP을 올리지 않고, 전에 올린 설치 프로그램과 ZIP을 Release에서 지웁니다. 사이트의 다운로드 버튼은 "곧 공개됩니다"를 보여 주고, 동작하지 않습니다.
 - Release가 이미 있으면, 같은 이름의 파일을 바꿉니다.
 - 스크립트는 Release를 초안으로 만들고, 파일을 모두 올린 뒤에 게시합니다. 게시가 워크플로를 실행합니다.
 - 토큰은 환경 변수 `GITHUB_TOKEN`에서 읽습니다. 이 변수가 없으면, git이 저장한 `morvi-0723`의 GitHub 로그인을 씁니다.
+
+프로그램 다운로드를 공개하려면, 다음 두 가지를 모두 합니다.
+
+1. GitHub 저장소의 Settings > Secrets and variables > Actions > Variables에서 변수 `MORVI_DOWNLOADS_OPEN`을 `true`로 만듭니다.
+2. `publish-release.ps1`을 `-Public`과 함께 실행합니다. 스크립트는 `morvi-setup-<버전>.exe`와 `morvi-windows.zip`도 올립니다.
+
+다운로드를 다시 닫으려면, 변수를 지우거나 `true`가 아닌 값으로 바꾸고, `publish-release.ps1`을 `-Public` 없이 실행합니다.
 
 `index.html`의 `og:url`과 `og:image`는 사이트의 절대 주소입니다. 링크 미리보기(카카오톡, Slack, X 등)가 이 주소를 씁니다. 사이트 주소가 바뀌면, 두 값도 고치세요.
 

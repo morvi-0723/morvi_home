@@ -18,12 +18,18 @@
 .PARAMETER Repo
     The GitHub repository. Default: morvi-0723/morvi_home.
 
+.PARAMETER Public
+    Also upload the installer and the ZIP. Without -Public the release has only site-downloads.zip, and the
+    installer and the ZIP of an earlier upload are removed. The site offers the program only with -Public and the
+    repository variable MORVI_DOWNLOADS_OPEN=true.
+
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish-release.ps1
 #>
 param(
     [string]$Downloads = (Join-Path $PSScriptRoot '..\downloads'),
-    [string]$Repo = 'morvi-0723/morvi_home'
+    [string]$Repo = 'morvi-0723/morvi_home',
+    [switch]$Public
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -79,6 +85,7 @@ try {
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entry) | Out-Null
         }
 } finally { $zip.Dispose() }
+if (-not $Public) { $assets = @() }
 $assets += $bundle
 
 $main = Invoke-Gh GET "$api/branches/main"
@@ -92,7 +99,9 @@ catch {
     }
 }
 foreach ($a in $release.assets) {
-    if ($assets | Where-Object { (Split-Path $_ -Leaf) -eq $a.name }) { Invoke-Gh DELETE "$api/releases/assets/$($a.id)" | Out-Null }
+    $replace = $assets | Where-Object { (Split-Path $_ -Leaf) -eq $a.name }
+    $hide = -not $Public -and ($a.name -like 'morvi-setup-*.exe' -or $a.name -eq 'morvi-windows.zip')
+    if ($replace -or $hide) { Invoke-Gh DELETE "$api/releases/assets/$($a.id)" | Out-Null }
 }
 foreach ($path in $assets) {
     $name = Split-Path $path -Leaf

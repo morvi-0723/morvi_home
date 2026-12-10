@@ -56,8 +56,17 @@
   }
   function fillRelease() {
     const R = window.MORVI_RELEASE;
-    if (!R || !SHA256.test(R.sha256 || '')) {
-      doc.dataset.dl = 'zip';
+    // No release, or downloads not open yet (the Pages workflow marks release.js "closed"): no download link.
+    if (!R || R.closed || !SHA256.test(R.sha256 || '')) {
+      doc.dataset.dl = 'closed';
+      if (R && R.version) $$('[data-rel="version"]').forEach((el) => setText(el, 'v' + R.version));
+      $$('[data-dl-link]').forEach((a) => {
+        a.removeAttribute('href');
+        a.removeAttribute('download');
+        a.setAttribute('aria-disabled', 'true');
+        const label = a.querySelector('span:not(.btn__meta)');
+        if (label) setText(label, '곧 공개됩니다');
+      });
       return;
     }
     // The button downloads the installer. An older release (no installer): the ZIP.

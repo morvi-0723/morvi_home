@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>morvi — 놓고, 말하면, 움직인다.</title>
-<meta name="description" content="morvi는 Windows 앱을 왼쪽 영역에 놓고 오른쪽 대화창에 할 일을 쓰면, AI가 화면을 보고 마우스와 키보드로 그 앱을 조작하는 Windows 11 데스크톱 앱입니다.">
+<title>morvi — 내 방식으로 일하는 Windows AI</title>
+<meta name="description" content="morvi에 일을 맡기고 Windows 앱에서 일하는 순서와 규칙을 가르치세요. 직접 확인해 저장한 방식은 다음 작업에도 다시 쓸 수 있습니다.">
 <meta name="theme-color" content="#13211C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="morvi">
-<meta property="og:title" content="morvi — 놓고, 말하면, 움직인다.">
-<meta property="og:description" content="Windows 앱을 왼쪽에 놓고, 대화창에 할 일을 쓰세요. AI가 화면을 보고 마우스와 키보드로 앱을 조작합니다.">
+<meta property="og:title" content="morvi — 내 방식으로 일하는 Windows AI">
+<meta property="og:description" content="morvi에 일을 맡기고 Windows 앱에서 일하는 순서와 규칙을 가르치세요. 직접 확인해 저장한 방식은 다음 작업에도 다시 쓸 수 있습니다.">
 <meta property="og:image" content="assets/brand/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,10 +37,10 @@
     </a>
     <nav class="nav__links" aria-label="주요 메뉴">
       <a href="#how">작동 방식</a>
+      <a href="#learn">가르치기</a>
       <a href="#apps">지원 앱</a>
       <a href="#files">파일</a>
       <a href="#skills">스킬</a>
-      <a href="#learn">가르치기</a>
       <a href="#safety">안전</a>
       <a href="#privacy">데이터</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -67,15 +67,15 @@
       </div>
       <h1 class="hero__title" id="hero-title">
         <span class="wordmark hero__wm">morvi</span>
-        <span class="hero__tag">놓고, 말하면, 움직인다.</span>
+        <span class="hero__tag">내가 가르친 방식으로 일하는 AI.</span>
       </h1>
-      <p class="hero__lead">Windows 앱을 왼쪽에 놓고, 오른쪽 대화창에 할 일을 쓰세요.<br class="br-wide"> AI가 화면을 보고 마우스와 키보드로 그 앱을 직접 조작합니다.</p>
+      <p class="hero__lead">Windows 앱에서 할 일을 맡기고, 일하는 순서와 규칙을 알려 주세요.<br class="br-wide"> 확인해 저장한 방식은 다음 작업에도 다시 쓸 수 있습니다.</p>
       <div class="hero__cta">
         <a class="btn btn--paper" href="#download">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           Windows용 다운로드
         </a>
-        <a class="btn btn--line" href="#how">작동 방식 보기</a>
+        <a class="btn btn--line" href="#learn">가르치는 방법 보기</a>
       </div>
       <p class="hero__meta mono"><span>Windows 11</span><span data-rel="version">v0.9.1</span><span>Azure OpenAI</span></p>
     </div>
@@ -176,12 +176,91 @@
 
 <div class="sheet" data-theme="light">
 
-<!-- 02 APPS -->
+<!-- 02 LEARN: task recording (/learn → /skill), app and site learning, memory -->
+<section class="sec sec--learn" id="learn" data-theme="light" aria-labelledby="learn-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>02 — 가르치기</p>
+    <h2 class="h-display words" id="learn-title">할 일뿐 아니라, 일하는 방식도 가르치세요.</h2>
+    <p class="lead rv">앱 다루는 요령부터 반복 작업의 순서와 규칙까지. 가르친 방식은 다음 작업에서도 그대로 씁니다.</p>
+
+    <ul class="teach-paths" aria-label="가르치는 방법">
+      <li class="teach-path rv" style="--i:0">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></span>
+        <h3>대화로 가르치기</h3>
+        <p>일을 시키며 알려 준 순서와 규칙이 작업 스킬이 됩니다.</p>
+      </li>
+      <li class="teach-path rv" style="--i:1">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5v14.2l3.9-3.7 2.5 5.8 2.7-1.2-2.5-5.7h5.4Z"/></svg></span>
+        <h3>직접 보여 주기</h3>
+        <p>앱에서 한 번 해 보이면, 그 과정을 그대로 배웁니다.</p>
+      </li>
+      <li class="teach-path rv" style="--i:2">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+        <h3>앱과 사이트 배우기</h3>
+        <p>처음 보는 앱도 둘러보고, 모르는 것은 물어보며 익힙니다.</p>
+      </li>
+      <li class="teach-path rv" style="--i:3">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h4"/></svg></span>
+        <h3>스킬 직접 쓰기</h3>
+        <p>정해 둔 절차를 문서로 넣으면, 그 방식대로 일합니다.</p>
+      </li>
+    </ul>
+
+    <div class="learn">
+      <figure class="ldemo rv">
+        <div class="ldemo__chat" aria-hidden="true">
+          <p class="lcmd mono">/learn start 월말 정산</p>
+          <p class="lnote">작업 기록 중 · 평소처럼 시키세요</p>
+          <div class="msg msg--u">3월 매출 합계를 보고서 표에 넣어줘. 환불 건은 합계에서 빼줘.</div>
+          <p class="lcmd mono">/learn stop</p>
+          <div class="ldraft">
+            <p class="ldraft__k mono">작업 스킬 초안</p>
+            <p class="ldraft__t">월말 정산</p>
+            <ul class="ldraft__f">
+              <li><span>입력값</span>{월} · 예: 3월</li>
+              <li><span>필요한 앱</span>Excel · Word</li>
+              <li><span>지킬 것</span>환불 건 제외</li>
+            </ul>
+            <p class="ldraft__btns"><span class="cbtn cbtn--yes">저장</span><span class="cbtn">고치기</span><span class="cbtn">버리기</span></p>
+          </div>
+          <p class="lcmd lcmd--run mono">/skill 월말 정산 4월</p>
+        </div>
+        <figcaption class="fdemo__cap">예시 화면<span class="sr-only">: 월말 정산에서 환불 건을 빼라고 알려 줍니다. 이 규칙을 작업 스킬에 저장하고, 4월 정산에도 적용합니다.</span></figcaption>
+      </figure>
+
+      <div class="learn__side">
+        <div class="learn__example rv">
+          <p class="mono">대화로 가르치기 · 월말 정산</p>
+          <h3>3월에 가르친 규칙을 4월에도.</h3>
+          <p>“환불 건은 빼 줘.” 한 번 알려 준 규칙이 작업 스킬에 남아, 다음 달에는 월만 바꿔 맡기면 됩니다.</p>
+        </div>
+        <figure class="lstat rv">
+          <figcaption class="lstat__h">같은 작업을 시킬 때<span>시험 앱 · 각 6회 평균</span></figcaption>
+          <div class="lstat__row">
+            <p class="lstat__k">단계</p>
+            <div class="lbar"><i class="lbar__b lbar__b--off" style="--v:100%"></i><span class="mono">31.7</span></div>
+            <div class="lbar"><i class="lbar__b" style="--v:9.5%"></i><span class="mono">3.0</span></div>
+          </div>
+          <div class="lstat__row">
+            <p class="lstat__k">입력 토큰</p>
+            <div class="lbar"><i class="lbar__b lbar__b--off" style="--v:100%"></i><span class="mono">868,107</span></div>
+            <div class="lbar"><i class="lbar__b" style="--v:3.4%"></i><span class="mono">29,800</span></div>
+          </div>
+          <p class="lstat__legend"><span><i class="lbar__dot lbar__dot--off"></i>작업 스킬 없이</span><span><i class="lbar__dot"></i>작업 스킬로</span></p>
+          <p class="lstat__fine">2026-12-09 측정, 모델 GPT-5.4. 결과는 작업과 앱에 따라 다릅니다.</p>
+        </figure>
+      </div>
+    </div>
+    <p class="learn__memory rv"><strong>말해 둔 선호도 기억합니다.</strong> “날짜는 연도까지 써 줘.” 한 번 말한 취향을 다음 대화에서도 챙깁니다.</p>
+  </div>
+</section>
+
+<!-- 03 APPS -->
 <section class="sec sec--apps" id="apps" data-theme="light" aria-labelledby="apps-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>02 — 지원 앱</p>
-    <h2 class="h-display words" id="apps-title">API도, 플러그인도 필요 없습니다. 화면을 보고, 사람처럼 앱을 다룹니다.</h2>
-    <p class="lead rv">morvi는 앱과 따로 연동하지 않습니다. 스크린샷으로 화면을 보고, Windows UI Automation으로 버튼 이름과 화면 텍스트를 읽습니다. 그래서 앱마다 따로 연동할 필요가 없습니다.</p>
+    <p class="kicker rv"><span class="dot"></span>03 — 지원 앱</p>
+    <h2 class="h-display words" id="apps-title">화면을 보고, 사람처럼 앱을 다룹니다.</h2>
+    <p class="lead rv">앱을 따로 연동할 필요가 없습니다. 평소 쓰던 앱을 morvi에 놓고 할 일을 말하세요.</p>
 
     <div class="apps">
       <article class="card app rv" style="--i:0">
@@ -190,7 +269,7 @@
         </div>
         <h3 class="app__t">웹 브라우저</h3>
         <p class="app__who">Edge · Chrome · 웨일 · Firefox · Brave · Opera</p>
-        <p class="app__d">도킹한 브라우저 창 안에서만 탐색합니다. 보내기나 결제 버튼을 누르기 전에 사이트 도메인을 보여 주고 확인을 받습니다.</p>
+        <p class="app__d">검색하고, 비교하고, 양식을 채웁니다. 결제와 보내기 전에는 꼭 묻습니다.</p>
       </article>
       <article class="card app rv" style="--i:1">
         <div class="app__art art-office" aria-hidden="true">
@@ -198,8 +277,7 @@
         </div>
         <h3 class="app__t">Office</h3>
         <p class="app__who">Excel · PowerPoint · Word</p>
-        <p class="app__d">수식, 피벗 테이블, 차트, 슬라이드를 만듭니다. 리본 명령은 KeyTips 단축키로 실행합니다.</p>
-        <p class="app__note">영어 Office UI에서 시험했습니다.</p>
+        <p class="app__d">수식, 피벗 테이블, 차트, 슬라이드를 능숙하게 다룹니다.</p>
       </article>
       <article class="card app rv" style="--i:2">
         <div class="app__art art-talk" aria-hidden="true">
@@ -207,7 +285,7 @@
         </div>
         <h3 class="app__t">카카오톡</h3>
         <p class="app__who">KakaoTalk</p>
-        <p class="app__d">채팅방 창도 영역 안으로 모읍니다. 메시지를 보내기 전에 채팅방 이름과 보낼 내용을 보여 주고 확인을 받습니다.</p>
+        <p class="app__d">채팅방을 찾아 메시지를 준비합니다. 보내기 전에는 받는 사람과 내용을 보여 줍니다.</p>
       </article>
       <article class="card app rv" style="--i:3">
         <div class="app__art art-any" aria-hidden="true">
@@ -215,23 +293,23 @@
         </div>
         <h3 class="app__t">그 밖의 Windows 앱</h3>
         <p class="app__who">메모장 · 계산기 · 메일 앱 …</p>
-        <p class="app__d">창으로 열리는 앱을 도킹합니다. 접근성 정보로 버튼 이름을 읽어, 스크린샷만으로는 헷갈리는 요소를 구분합니다.</p>
+        <p class="app__d">창으로 열리는 앱이면 무엇이든. 버튼 이름까지 읽어 정확히 누릅니다.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 03 MULTI-APP -->
+<!-- 04 MULTI-APP -->
 <section class="sec sec--multi" id="multi" data-theme="light" aria-labelledby="multi-title">
   <div class="wrap multi">
     <div class="multi__copy">
-      <p class="kicker rv"><span class="dot"></span>03 — 여러 앱</p>
+      <p class="kicker rv"><span class="dot"></span>04 — 여러 앱</p>
       <h2 class="h-sec rv" id="multi-title">앱을 오가는 일도<br>한 번에 맡기세요.</h2>
-      <p class="lead rv">앱을 탭으로 여러 개 등록하세요. AI가 작업에 필요한 앱으로 직접 전환하며 일합니다.</p>
+      <p class="lead rv">Excel에서 Word로, 메일에서 메신저로. AI가 필요한 앱을 오가며 일합니다.</p>
       <ul class="ticks">
-        <li class="rv">앱을 최대 10개까지 탭으로 등록합니다. 기본값은 6개입니다.</li>
+        <li class="rv">여러 앱을 탭으로 두고 한 번에 맡깁니다.</li>
         <li class="rv">지시에 없는 앱으로 바꿀 때는 먼저 묻습니다.</li>
-        <li class="rv">AI는 같은 작업에서 직접 복사한 내용만 붙여 넣습니다. 복사한 뒤 클립보드가 바뀌었으면 붙여 넣지 않습니다.</li>
+        <li class="rv">복사한 내용만 정확히 옮겨 붙입니다.</li>
       </ul>
     </div>
     <div class="multi__demo scrub" data-scrub="multi" aria-hidden="true">
@@ -265,19 +343,19 @@
   </div>
 </section>
 
-<!-- 04 FILES: attach files (read, process, upload) and make documents -->
+<!-- 05 FILES: read files, make documents, upload -->
 <section class="sec sec--files" id="files" data-theme="light" aria-labelledby="files-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>04 — 파일과 문서</p>
+    <p class="kicker rv"><span class="dot"></span>05 — 파일과 문서</p>
     <h2 class="h-display words" id="files-title">파일을 건네고, 결과는 파일로 받으세요.</h2>
-    <p class="lead rv">PDF, Word, Excel 파일을 대화창에 끌어다 놓으세요. AI가 파일을 읽고, 필요한 부분을 가공해 앱이나 웹 페이지에 올립니다. 한 일은 Word, Excel, PowerPoint, PDF 문서로 만듭니다.</p>
+    <p class="lead rv">PDF, 엑셀, 워드를 그대로 건네세요. 필요한 부분만 골라 앱과 웹에 올리고, 한 일은 보고서로 남깁니다.</p>
 
     <div class="files">
-      <ol class="fsteps">
-        <li class="rv" style="--i:0"><span class="fsteps__k mono">읽기</span><div><h3>첨부한 파일을 읽습니다</h3><p>PDF(스캔본 포함), Word, Excel, PowerPoint, 텍스트 파일을 읽습니다. "파일 첨부" 단추, 끌어 놓기, Ctrl+V로 첨부합니다. morvi는 사본을 쓰고, 원본 파일은 바꾸지 않습니다.</p></div></li>
-        <li class="rv" style="--i:1"><span class="fsteps__k mono">만들기</span><div><h3>문서로 만들어 줍니다</h3><p>Word, Excel, PowerPoint, PDF 파일을 만들고, 작업 화면의 캡처도 넣습니다. 저장 카드에서 "허용"을 누르면 <code>문서\morvi</code> 폴더에 저장됩니다.</p></div></li>
-        <li class="rv" style="--i:2"><span class="fsteps__k mono">올리기</span><div><h3>앱과 웹 페이지에 올립니다</h3><p>앱의 "열기" 창과 웹 페이지의 파일 선택에 파일을 넣습니다. 첨부하지 않은 파일을 올리기 전에는 "이 파일을 올릴까요?"라고 묻습니다.</p></div></li>
-      </ol>
+      <ul class="fsteps">
+        <li class="rv" style="--i:0"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h6"/></svg></span><div><h3>읽습니다</h3><p>스캔한 PDF부터 표와 슬라이드까지 내용을 읽습니다.</p></div></li>
+        <li class="rv" style="--i:1"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4Z"/><path d="M4 10h16M9.5 5v14"/><path d="M13 14.5h4"/></svg></span><div><h3>만듭니다</h3><p>한 일을 Word, Excel, PowerPoint, PDF로 정리합니다.</p></div></li>
+        <li class="rv" style="--i:2"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 15.5V4.5m0 0-4 4m4-4 4 4"/><path d="M5 14.5v5h14v-5"/></svg></span><div><h3>올립니다</h3><p>필요한 파일을 앱과 웹 페이지에 직접 올립니다.</p></div></li>
+      </ul>
 
       <figure class="fdemo rv" aria-hidden="true">
         <div class="fdemo__chat">
@@ -296,174 +374,32 @@
         <figcaption class="fdemo__cap">예시 화면</figcaption>
       </figure>
     </div>
-    <p class="files__fine rv">한 메시지에 파일 10개까지, 파일 하나는 100 MB까지 첨부합니다. 암호가 걸린 파일과 이전 형식(.doc, .xls, .ppt)은 읽지 못합니다.</p>
   </div>
 </section>
 
-<!-- 05 SKILLS: what a skill is, the built-in skills (cards from downloads/skills/index.json), making, sharing, cost -->
+<!-- 06 SKILLS: the built-in skills (cards from downloads/skills/index.json) and what a skill gives -->
 <section class="sec sec--skills" id="skills" data-theme="light" aria-labelledby="skills-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>05 — 앱 스킬</p>
-    <h2 class="h-display words" id="skills-title">앱을 다루는 요령을 읽고, 만들고, 나누세요.</h2>
+    <p class="kicker rv"><span class="dot"></span>06 — 앱 스킬</p>
+    <h2 class="h-display words" id="skills-title">자주 쓰는 앱은, 이미 익혀 두었습니다.</h2>
+    <p class="lead rv">Office부터 카카오톡, 네이버, 쿠팡까지. 앱마다 쓰는 요령을 알고 시작하니 더 빠르고 정확합니다.</p>
 
-    <div class="skx">
-      <div class="skx__copy">
-        <p class="lead rv">스킬은 앱 하나를 다루는 요령을 적은 문서입니다. 파일 이름은 SKILL.md입니다. 사람도 그대로 읽을 수 있습니다.</p>
-        <ul class="ticks">
-          <li class="rv">AI가 앱을 조작하면, morvi는 그 앱의 스킬을 AI에게 함께 보냅니다.</li>
-          <li class="rv">스킬은 안내만 합니다. morvi의 안전 규칙과 확인 카드는 바꾸지 못합니다.</li>
-          <li class="rv">화면이 스킬과 다르면, AI는 화면을 따릅니다.</li>
-          <li class="rv">형식은 Agent Skills입니다. 어떤 언어로도 쓸 수 있습니다.</li>
-        </ul>
-      </div>
-      <figure class="skdoc rv">
-        <div class="skdoc__bar"><span class="skdoc__file mono">team-approval/SKILL.md</span><span class="skdoc__tag">내 스킬</span></div>
-<pre class="skdoc__code"><code><span class="t-dim">---</span>
-<span class="t-k">name:</span> team-approval
-<span class="t-k">description:</span> 사내 전자결재에서 문서를 찾고, 기안하고, 결재선을 정하는 요령. 브라우저에 전자결재가 열려 있을 때 씁니다.
-<span class="t-k">metadata:</span>
-  <span class="t-k">morvi-title:</span> "사내 전자결재"
-  <span class="t-k">morvi-author:</span> "홍길동"
-  <span class="t-k">morvi-language:</span> "ko"
-  <span class="t-k">morvi-sites:</span> "approval.example.com"
-<span class="t-dim">---</span>
-<span class="t-h">## 화면 구성</span>
-
-- 왼쪽 메뉴에 "결재 대기", "기안함", "결재 완료"가 있습니다.
-- "새 기안"은 오른쪽 위에 있습니다.
-
-<span class="t-h">## 함정</span>
-
-- "임시저장"은 기안함에만 저장합니다. 결재는 시작되지 않습니다.
-
-<span class="t-h">## 안전</span>
-
-- "상신", "승인", "반려"는 다른 사람에게 알림을 보냅니다.</code></pre>
-        <figcaption class="skdoc__cap">예: 사용자가 한국어로 만든 사내 전자결재 사이트의 스킬</figcaption>
-      </figure>
+    <div class="skgrid rv" data-sk-wrap>
+      <ul class="skgrid__list" role="list" data-sk-grid></ul>
+      <a class="skc skc--yours" href="#learn" data-sk-yours hidden>
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <p class="skc__t">내 앱도 가르치세요</p>
+        <p class="skc__d">사내 시스템도, 처음 보는 앱도 스킬로 만들어 팀과 나눕니다.</p>
+      </a>
     </div>
+    <p class="sklib__empty" data-sk-empty>Excel, Word, PowerPoint, Outlook, Teams, 카카오톡, 네이버, 쿠팡, 웹 브라우저 등의 스킬이 들어 있습니다.</p>
 
-    <div class="sklib">
-      <div class="sklib__head">
-        <h3 class="sk-h3 rv">기본 스킬<span class="sklib__count" data-sk-count></span></h3>
-        <div class="sklib__notes rv">
-          <p>자주 쓰는 앱과 사이트의 스킬입니다. morvi에 들어 있어서, 따로 받지 않아도 됩니다.</p>
-          <p>고쳐 쓰려면, .zip을 받아 morvi의 "가져오기"로 가져오세요. 같은 이름의 내 스킬은 기본 스킬 대신 쓰입니다.</p>
-        </div>
-        <p class="sklib__ver mono rv" data-sk-ver></p>
-      </div>
-      <p class="skgrid__hint" data-sk-hint hidden></p>
-      <div class="skgrid rv" data-sk-wrap>
-        <ul class="skgrid__list" role="list" data-sk-grid></ul>
-        <div class="skc skc--yours" data-sk-yours hidden>
-          <p class="skc__t">내 앱의 스킬</p>
-          <p class="skc__d">목록에 없는 앱이나 사이트도 스킬을 만들 수 있습니다. 만든 스킬은 .zip으로 나누세요.</p>
-          <p class="skc__act"><a class="skc__view" href="#skills-make">만들기와 나누기</a></p>
-        </div>
-      </div>
-      <p class="sklib__empty" data-sk-empty>기본 스킬 목록을 표시하지 못했습니다. <a href="downloads/docs/skills-guide.html#3-기본-스킬" data-sk-guide>앱 스킬 안내</a>의 "3. 기본 스킬"을 보세요.</p>
-    </div>
-
-    <div class="skhow" id="skills-make">
-      <article class="skhow__card rv" style="--i:0">
-        <h3 class="sk-h3">만들기</h3>
-        <ol class="skhow__steps">
-          <li>설정 → 스킬에서 "새 스킬"을 클릭합니다.</li>
-          <li>이름을 입력합니다. 영어 소문자, 숫자, 하이픈(-)으로 씁니다. 예: <code>my-app</code></li>
-          <li>morvi가 템플릿으로 <code>SKILL.md</code>를 만들고 편집기로 엽니다.</li>
-          <li>설명, 불러오는 조건(프로그램, 사이트, 창 제목), 본문을 고쳐 저장합니다. 다음 메시지부터 씁니다.</li>
-        </ol>
-        <p class="skhow__tip">화면에서 알 수 없는 사실만 쓰세요: 위치, 정확한 레이블, 함정, 단축키. 단계별 대본은 쓰지 않습니다.</p>
-        <p class="skhow__act">
-          <button class="btn btn--ink btn--sm" type="button" data-sk-template hidden>템플릿 보기</button>
-          <a class="skhow__more" href="downloads/docs/skills-guide.html#11-스킬-만들기" data-sk-guide>자세히<span class="sr-only">: 스킬 만들기</span></a>
-        </p>
-      </article>
-      <article class="skhow__card rv" style="--i:1">
-        <h3 class="sk-h3">나누기</h3>
-        <ol class="skhow__steps">
-          <li>스킬의 "⋯" → "내보내기…"를 클릭합니다. <code>&lt;이름&gt;.zip</code>이 저장됩니다.</li>
-          <li>받은 사람은 "가져오기"를 클릭하고 .zip을 고릅니다. 스킬 페이지에 끌어다 놓아도 됩니다.</li>
-          <li>"스킬 가져오기" 창이 설치하기 전에 검사 결과, 불러오는 때, 함께 쓰이는 스킬, 본문을 보여 줍니다.</li>
-          <li>검사를 통과한 스킬만 설치됩니다. 경로나 이름이 안전하지 않으면, 아무것도 설치하지 않습니다.</li>
-        </ol>
-        <p class="skhow__tip">나누기 전에 비밀번호, 개인 정보, 회사의 비밀이 없는지 확인하세요.</p>
-        <p class="skhow__act"><a class="skhow__more" href="downloads/docs/skills-guide.html#13-스킬-나누기" data-sk-guide>자세히<span class="sr-only">: 스킬 나누기</span></a></p>
-      </article>
-      <article class="skhow__card skhow__card--cost rv" style="--i:2">
-        <h3 class="sk-h3">비용</h3>
-        <p class="skcost"><span class="skcost__num">약 500–1,000</span><span class="skcost__unit">토큰</span></p>
-        <p class="skcost__what">작업하는 앱의 스킬이 모델 호출마다 쓰는 입력입니다.</p>
-        <ul class="skhow__list">
-          <li>작업하는 앱의 스킬만 전부 들어갑니다. 등록된 다른 앱의 스킬은 한 줄 소개만 들어갑니다.</li>
-          <li>같은 작업의 다음 호출은 이 부분을 프롬프트 캐시에서 읽습니다.</li>
-          <li>측정에서 스킬의 비용은 작업 비용의 <span class="nowrap">약 1–3%였습니다.</span></li>
-        </ul>
-        <p class="skhow__act"><a class="skhow__more" href="downloads/docs/skills-guide.html#7-토큰과-비용" data-sk-guide>자세히<span class="sr-only">: 토큰과 비용</span></a></p>
-      </article>
-    </div>
-
-    <a class="skguide rv" href="downloads/docs/skills-guide.html" data-sk-guide>
-      <span class="skguide__t">앱 스킬 안내 전체 보기</span>
-      <span class="skguide__d">SKILL.md 형식, 불러오는 때, 검사, 가져오기 규칙, 문제 해결</span>
-      <svg class="i skguide__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- 06 LEARN: task recording (/learn → /skill), app and site learning, memory -->
-<section class="sec sec--learn" id="learn" data-theme="light" aria-labelledby="learn-title">
-  <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>06 — 가르치기</p>
-    <h2 class="h-display words" id="learn-title">한 번 보여 주면, 다음부터는 이름만 부르세요.</h2>
-    <p class="lead rv">자주 시키는 일을 작업 스킬로 저장하세요. 다음부터는 <code>/skill</code> 명령 하나로 같은 일을 시킵니다.</p>
-
-    <div class="learn">
-      <figure class="ldemo rv" aria-hidden="true">
-        <div class="ldemo__chat">
-          <p class="lcmd mono">/learn start 월말 정산</p>
-          <p class="lnote">작업 기록 중 · 평소처럼 시키세요</p>
-          <div class="msg msg--u">매출.xlsx의 3월 합계를 보고서.docx 표에 넣어줘</div>
-          <p class="lcmd mono">/learn stop</p>
-          <div class="ldraft">
-            <p class="ldraft__k mono">작업 스킬 초안</p>
-            <p class="ldraft__t">월말 정산</p>
-            <ul class="ldraft__f">
-              <li><span>입력값</span>{월} · 예: 3월</li>
-              <li><span>필요한 앱</span>Excel · Word</li>
-              <li><span>단계</span>4단계</li>
-            </ul>
-            <p class="ldraft__btns"><span class="cbtn cbtn--yes">저장</span><span class="cbtn">고치기</span><span class="cbtn">버리기</span></p>
-          </div>
-          <p class="lcmd lcmd--run mono">/skill 월말 정산 4월</p>
-        </div>
-        <figcaption class="fdemo__cap">예시 화면</figcaption>
-      </figure>
-
-      <div class="learn__side">
-        <figure class="lstat rv">
-          <figcaption class="lstat__h">같은 작업을 시킬 때<span>시험 앱 · 각 6회 평균</span></figcaption>
-          <div class="lstat__row">
-            <p class="lstat__k">단계</p>
-            <div class="lbar"><i class="lbar__b lbar__b--off" style="--v:100%"></i><span class="mono">31.7</span></div>
-            <div class="lbar"><i class="lbar__b" style="--v:9.5%"></i><span class="mono">3.0</span></div>
-          </div>
-          <div class="lstat__row">
-            <p class="lstat__k">입력 토큰</p>
-            <div class="lbar"><i class="lbar__b lbar__b--off" style="--v:100%"></i><span class="mono">868,107</span></div>
-            <div class="lbar"><i class="lbar__b" style="--v:3.4%"></i><span class="mono">29,800</span></div>
-          </div>
-          <p class="lstat__legend"><span><i class="lbar__dot lbar__dot--off"></i>작업 스킬 없이</span><span><i class="lbar__dot"></i>작업 스킬로</span></p>
-          <p class="lstat__fine">2026-12-09 측정, 모델 GPT-5.4. 결과는 작업과 앱에 따라 다릅니다.</p>
-        </figure>
-
-        <ul class="lcards">
-          <li class="rv" style="--i:0"><h3>작업 기록</h3><p><code>/learn start</code>로 기록을 시작하고, <code>/learn stop</code>으로 끝냅니다. morvi가 초안을 만들고, 사용자가 "저장"을 눌러야 저장합니다. 명령은 모델에 보내지 않습니다.</p></li>
-          <li class="rv" style="--i:1"><h3>앱과 사이트 학습</h3><p>"이 앱 학습하기…"나 "이 사이트 학습하기…"를 고르세요. AI가 화면을 둘러보고 앱 스킬의 초안을 씁니다. 지난 대화 기록으로도 배웁니다.</p></li>
-          <li class="rv" style="--i:2"><h3>기억</h3><p>"기억해 줘"라고 말하면, 선호와 고친 점을 기억합니다. 설정의 "기억"에서 보고, 고치고, 지웁니다. 기억은 허락이 아닙니다. 확인 카드는 그대로 나타납니다.</p></li>
-        </ul>
-      </div>
-    </div>
+    <ul class="skfeat">
+      <li class="rv" style="--i:0"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><h3>누구나 읽는 문서</h3><p>스킬은 사람이 읽고 고칠 수 있는 짧은 문서입니다.</p></li>
+      <li class="rv" style="--i:1"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3.5 19c.6-3 2.6-5 5-5s4.4 2 5 5"/><path d="M15.5 11a2.5 2.5 0 1 0 0-5"/><path d="M17 14.2c1.8.5 3 2.2 3.4 4.8"/></svg></span><h3>팀과 나누기</h3><p>잘 다듬은 스킬은 파일 하나로 팀에 나눕니다.</p></li>
+      <li class="rv" style="--i:2"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12Z"/></svg></span><h3>가볍게</h3><p>스킬이 더하는 비용은 작업 비용의 약 1–3%입니다.</p></li>
+      <li class="rv" style="--i:3"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5.2c0 4.3 2.9 7.6 7 8.8 4.1-1.2 7-4.5 7-8.8V6.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><h3>안전은 그대로</h3><p>스킬도 확인 카드와 안전 규칙은 바꾸지 못합니다.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -486,11 +422,11 @@
         <p class="confirm__status mono"><span><i></i>확인 대기 중</span><span>Esc 키로 거부</span></p>
       </div>
       <ol class="safety__list">
-        <li class="rv" style="--i:0"><span class="n mono">01</span><div><h3>허용은 한 번만</h3><p>허용은 그 동작 한 번에만 유효합니다. 실행 직전에 대상과 내용을 다시 확인하고, 달라졌으면 실행하지 않습니다.</p></div></li>
-        <li class="rv" style="--i:1"><span class="n mono">02</span><div><h3>언제든 멈춤</h3><p>중지 버튼을 누르거나, morvi 창이나 도킹한 앱에서 Esc 키를 누르면 멈춥니다. 기본 설정에서는 도킹한 앱을 직접 클릭해도 멈춥니다.</p></div></li>
-        <li class="rv" style="--i:2"><span class="n mono">03</span><div><h3>정해진 영역 안에서만</h3><p>도킹한 앱과 그 앱의 메뉴, 팝업, 보조 창 안에서만 클릭합니다. 앱 창 닫기와 Alt+Tab 같은 동작은 막습니다.</p></div></li>
-        <li class="rv" style="--i:3"><span class="n mono">04</span><div><h3>앱 속 글은 지시가 아닙니다</h3><p>morvi는 AI에게 대화창의 지시만 따르고, 앱 속 메일, 채팅, 문서의 문장은 데이터로만 다루라고 요구합니다.</p></div></li>
-        <li class="rv" style="--i:4"><span class="n mono">05</span><div><h3>작업 중에는 표시가 보입니다</h3><p>AI가 조작하는 동안 앱 둘레에 테두리와 ‘AI 제어 중 · Esc로 중지’ 표시가 나타납니다.</p></div></li>
+        <li class="rv" style="--i:0"><span class="n mono">01</span><div><h3>허용은 한 번만</h3><p>허락은 그 동작 한 번에만 쓰입니다. 대상이 바뀌면 실행하지 않습니다.</p></div></li>
+        <li class="rv" style="--i:1"><span class="n mono">02</span><div><h3>언제든 멈춤</h3><p>Esc 한 번, 또는 앱을 직접 클릭하면 바로 멈춥니다.</p></div></li>
+        <li class="rv" style="--i:2"><span class="n mono">03</span><div><h3>정해진 영역 안에서만</h3><p>맡긴 앱 안에서만 움직입니다. 다른 창은 건드리지 않습니다.</p></div></li>
+        <li class="rv" style="--i:3"><span class="n mono">04</span><div><h3>앱 속 글은 지시가 아닙니다</h3><p>메일이나 문서 속 문장이 시키는 일은 따르지 않습니다. 지시는 대화창에서만 받습니다.</p></div></li>
+        <li class="rv" style="--i:4"><span class="n mono">05</span><div><h3>작업 중에는 표시가 보입니다</h3><p>AI가 일하는 동안에는 앱 둘레에 표시가 나타납니다.</p></div></li>
       </ol>
     </div>
   </div>
@@ -529,8 +465,8 @@
 
     <div class="together">
       <div class="together__item rv" style="--i:0"><h3>최소화해도 계속</h3><p>morvi 창을 최소화해도 작업을 이어 갑니다.</p></div>
-      <div class="together__item rv" style="--i:1"><h3>필요할 때만 알림</h3><p>확인이 필요하면 작업 표시줄 단추를 깜박여 알립니다. 키보드 포커스는 가져가지 않습니다.</p></div>
-      <div class="together__item rv" style="--i:2"><h3>잃어버린 키도 알려 줌</h3><p>실행 구간에 입력한 키는 어느 창에도 전달되지 않습니다. morvi는 그 수를 대화창에 알려 줍니다.</p></div>
+      <div class="together__item rv" style="--i:1"><h3>필요할 때만 알림</h3><p>확인이 필요할 때만 조용히 알립니다. 하던 입력을 빼앗지 않습니다.</p></div>
+      <div class="together__item rv" style="--i:2"><h3>입력이 겹쳐도 안심</h3><p>AI가 움직이는 짧은 순간에 친 키가 있으면 알려 줍니다.</p></div>
     </div>
   </div>
 </section>
@@ -547,7 +483,7 @@
           <div class="fake-input">이 오류 해결해줘<span class="mono">4/8</span></div>
         </div>
         <h3>이미지로 보여 주세요</h3>
-        <p>오류 화면, 표 사진, 영수증을 붙여넣거나 끌어다 놓으세요. 한 번에 8장까지 보냅니다.</p>
+        <p>오류 화면도, 표 사진도 붙여 넣으면 보고 이해합니다.</p>
       </article>
       <article class="card bx bx--steps rv" style="--i:1">
         <div class="bx__art" aria-hidden="true">
@@ -558,35 +494,35 @@
           </ol>
         </div>
         <h3>과정이 남습니다</h3>
-        <p>단계마다 무엇을 눌렀는지와 그때의 화면을 남깁니다. 단계를 누르면 스크린샷을 크게 봅니다.</p>
+        <p>무엇을 눌렀는지, 그때 화면이 어땠는지 단계마다 남습니다.</p>
       </article>
       <article class="card bx bx--resume rv" style="--i:2">
         <div class="bx__art" aria-hidden="true">
           <p class="resume"><span>사용자 조작으로 중지됨 · 3단계</span><b class="resume__btn"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>재개</b></p>
         </div>
         <h3>멈춘 곳에서 다시</h3>
-        <p>앱 클릭이나 화면 잠금으로 작업이 멈추면, ‘재개’를 눌러 이어서 합니다. 작업하던 앱이 열려 있어야 합니다.</p>
+        <p>중간에 멈춰도 처음부터 다시 할 필요가 없습니다.</p>
       </article>
       <article class="card bx bx--model rv" style="--i:3">
         <div class="bx__art" aria-hidden="true">
           <ul class="models"><li class="on"><span>GPT-6 Astra</span><em class="mono">권장</em></li><li><span>GPT-5.4</span><em class="mono">빠름</em></li><li class="add mono">+ 내 Azure 리소스</li></ul>
         </div>
         <h3>모델을 고르세요</h3>
-        <p>모델 프로필로 엔드포인트와 배포를 고릅니다. 권장 모델은 GPT-6 Astra입니다. GPT-5.4는 더 빠릅니다.</p>
+        <p>정확한 GPT-6 Astra, 빠른 GPT-5.4. 일에 맞게 고릅니다.</p>
       </article>
       <article class="card bx bx--memory rv" style="--i:4">
         <div class="bx__art" aria-hidden="true">
           <div class="mem"><span class="msg msg--u">고마워! 방금 저장한 파일 이름이 뭐였지?</span><span class="msg msg--a"><b>회의록.txt</b>예요. 문서 폴더에 있어요.</span></div>
         </div>
         <h3>대화가 이어집니다</h3>
-        <p>같은 대화에서는 앞의 내용을 기억합니다. 방금 한 일을 이어서 물어보세요.</p>
+        <p>방금 한 일에 이어서 편하게 물어보세요.</p>
       </article>
       <article class="card bx bx--follow rv" style="--i:5">
         <div class="bx__art" aria-hidden="true">
           <div class="follow"><div class="follow__win"><i class="follow__dock"></i><i class="follow__chat"></i></div></div>
         </div>
         <h3>창을 옮겨도 제자리</h3>
-        <p>morvi 창을 옮기거나 크기를 바꾸면, 도킹한 앱이 따라와 영역에 다시 맞춥니다. 앱이 연 대화 상자도 영역 안으로 옮깁니다.</p>
+        <p>morvi를 옮기면 맡긴 앱도 함께 따라옵니다.</p>
       </article>
       <article class="card bx bx--steer rv" style="--i:6">
         <div class="bx__art" aria-hidden="true">
@@ -597,7 +533,7 @@
           </div>
         </div>
         <h3>작업 중에도 말하세요</h3>
-        <p>AI가 일하는 동안 Enter를 누르면, 지시가 지금 작업에 바로 반영됩니다. "다음에 하기"를 누르면, 작업이 끝난 뒤에 보냅니다.</p>
+        <p>일하는 도중에 지시를 더하거나, 다음 일을 미리 맡깁니다.</p>
       </article>
       <article class="card bx bx--history rv" style="--i:7">
         <div class="bx__art" aria-hidden="true">
@@ -608,14 +544,14 @@
           </ul>
         </div>
         <h3>대화 기록함</h3>
-        <p>지난 대화를 찾고, 다시 열고, "이어서 하기"로 계속합니다. Markdown으로 내보낼 수 있습니다. 대화 기록 파일은 이 PC에 저장합니다.</p>
+        <p>지난 대화를 찾아 그대로 이어서 합니다.</p>
       </article>
       <article class="card bx bx--tokens rv" style="--i:8">
         <div class="bx__art" aria-hidden="true">
           <p class="donel mono"><span>완료</span>5단계<span>·</span>28초<span>·</span>입력 28.1K<span>·</span>출력 900</p>
         </div>
-        <h3>쓴 토큰이 보입니다</h3>
-        <p>요청이 끝나면, 결과 줄에 단계, 시간, 토큰 수가 나타납니다. 결과 줄에 마우스를 올리면, 호출별 토큰을 봅니다.</p>
+        <h3>비용이 보입니다</h3>
+        <p>일마다 걸린 시간과 쓴 토큰을 한눈에 봅니다.</p>
       </article>
     </div>
   </div>
@@ -630,17 +566,16 @@
 
     <div class="flow rv" aria-hidden="true">
       <div class="flow__node"><img src="assets/brand/morvi-icon-night.svg" alt="" width="44" height="44"><div><b>이 PC</b><span>morvi</span></div></div>
-      <div class="flow__wire"><span class="flow__label mono">HTTPS · Responses API</span><i class="flow__pulse"></i></div>
+      <div class="flow__wire"><span class="flow__label mono">암호화 전송</span><i class="flow__pulse"></i></div>
       <div class="flow__node"><span class="flow__cloud"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .5-8.4 5.6 5.6 0 0 0-10.8 1.6 3.4 3.4 0 0 0 .5 6.8Z"/></svg></span><div><b>내 Azure OpenAI</b><span>내 리소스 · 내 배포</span></div></div>
     </div>
-    <p class="flow__what rv">보내는 것: 지시 · 도킹 영역 스크린샷 · 첨부 파일의 내용 · 화면 텍스트 · 창 제목 · 기억(켠 경우)</p>
+    <p class="flow__what rv">지시와 맡긴 앱의 화면만 보냅니다.</p>
 
     <div class="privacy">
-      <div class="privacy__item rv" style="--i:0"><h3>Microsoft Entra ID로 로그인</h3><p>터미널에서 az login을 한 번 실행하면 됩니다. API 키를 쓰면 환경 변수에서만 읽고, 설정 파일에는 저장하지 않습니다.</p></div>
-      <div class="privacy__item rv" style="--i:1"><h3>보이는 만큼만 보냅니다</h3><p>스크린샷은 도킹 영역을 찍습니다. 앱 밖의 부분과 다른 창이 가린 부분은 보내기 전에 회색으로 칠합니다. 접근성 도구로 암호 입력란의 값을 읽지 않습니다.</p></div>
-      <div class="privacy__item rv" style="--i:2"><h3>대화 기록은 이 PC에</h3><p>대화 기록 파일은 이 PC에 저장합니다. 기본 보관 기간은 글 90일, 스크린샷 14일입니다. 메신저, 메일, 암호 관리자, 은행 앱의 스크린샷은 저장하지 않습니다. 설정 → 대화 기록에서 끌 수 있습니다.</p></div>
+      <div class="privacy__item rv" style="--i:0"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5.2c0 4.3 2.9 7.6 7 8.8 4.1-1.2 7-4.5 7-8.8V6.5Z"/><path d="M9.5 11.5h5v4h-5Z"/><path d="M10.5 11.5v-1.5a1.5 1.5 0 0 1 3 0v1.5"/></svg></span><h3>회사 계정으로 로그인</h3><p>Microsoft Entra ID로 로그인합니다. 키를 파일에 남기지 않습니다.</p></div>
+      <div class="privacy__item rv" style="--i:1"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><path d="M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><h3>보이는 만큼만</h3><p>맡긴 앱 밖의 화면은 가리고 보냅니다. 암호 칸은 읽지 않습니다.</p></div>
+      <div class="privacy__item rv" style="--i:2"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 5.5h17v10h-17Z"/><path d="M9 19.5h6M12 15.5v4"/></svg></span><h3>기록은 내 PC에</h3><p>대화 기록은 이 PC에만 남고, 언제든 끌 수 있습니다.</p></div>
     </div>
-    <p class="fine rv">실행 로그에는 요청의 요약만 남습니다. 대화를 이어 가기 위해 요청과 스크린샷은 연결한 Azure OpenAI 리소스에도 저장됩니다. 그 보존 기간은 Azure의 정책을 따릅니다.</p>
   </div>
 </section>
 
@@ -648,76 +583,39 @@
 <section class="sec sec--download" id="download" data-theme="light" aria-labelledby="download-title">
   <div class="wrap">
     <p class="kicker rv"><span class="dot"></span>11 — 시작하기</p>
-    <h2 class="h-display words" id="download-title">지금, 첫 앱을 놓아 보세요.</h2>
+    <h2 class="h-display words" id="download-title">지금, 첫 앱을 맡겨 보세요.</h2>
 
     <div class="dl">
       <div class="dl__card rv">
         <img class="dl__icon" src="assets/brand/morvi-icon-night.svg" alt="" width="112" height="112">
-        <p class="dl__name"><span class="wordmark">morvi</span><span class="dl__for">Windows 11용</span></p>
+        <p class="dl__name"><span class="wordmark">morvi</span><span class="dl__for">Windows 11용 · <span data-rel="version">v0.9.1</span></span></p>
         <a class="btn btn--paper btn--lg" href="downloads/morvi-windows.zip" download="morvi-windows.zip" data-dl-link>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-          <span data-for="setup">설치 파일 다운로드</span><span data-for="zip">ZIP 다운로드</span><span class="btn__meta" data-rel="size"></span>
+          <span>Windows용 다운로드</span><span class="btn__meta" data-rel="size"></span>
         </a>
-        <p class="dl__note" data-for="setup">Python이 필요 없습니다. 관리자 권한도 필요 없습니다.</p>
-        <dl class="dl__meta">
-          <div><dt>버전</dt><dd data-rel="version">v0.9.1</dd></div>
-          <div><dt>빌드</dt><dd><span data-rel="commit">—</span> · <span data-rel="date">—</span></dd></div>
-          <div class="dl__sha"><dt>SHA-256</dt><dd><code data-rel="sha">—</code><button class="copy" type="button" data-copy="sha"><span class="sr-only" data-for="setup">설치 파일의 SHA-256</span><span class="sr-only" data-for="zip">ZIP의 SHA-256</span><span data-copy-label>복사</span></button></dd></div>
-        </dl>
-        <div class="dl__zip" data-for="setup">
-          <p class="dl__zip-h mono">개발자용 ZIP</p>
-          <p class="dl__zip-d">압축을 풀고 <code>run.bat</code>으로 실행합니다. Python 3.11이 필요합니다.</p>
-          <a class="btn btn--line btn--sm" href="downloads/morvi-windows.zip" download="morvi-windows.zip" data-dl-zip>ZIP 다운로드<span class="btn__meta" data-rel="zip-size"></span></a>
-          <dl class="dl__meta">
-            <div class="dl__sha"><dt>SHA-256</dt><dd><code data-rel="zip-sha">—</code><button class="copy" type="button" data-copy="zip-sha"><span class="sr-only">ZIP의 SHA-256</span><span data-copy-label>복사</span></button></dd></div>
-          </dl>
-        </div>
+        <p class="dl__note">설치 파일 하나로 끝납니다. 관리자 권한이 필요 없습니다.</p>
       </div>
 
       <aside class="news rv" data-for="setup" aria-labelledby="news-title">
-        <h3 class="news__t" id="news-title"><span class="news__k mono">새 소식</span> v0.9.1</h3>
+        <h3 class="news__t" id="news-title"><span class="news__k mono">새 기능</span> v0.9.1</h3>
         <ul class="news__list">
-          <li><b>파일 첨부</b> PDF, Word, Excel, PowerPoint 파일을 대화창에 첨부합니다. AI가 파일을 읽고, 앱과 웹 페이지에 올립니다. <a href="#files">파일과 문서</a></li>
-          <li><b>작업 스킬</b> <code>/learn start</code>와 <code>/learn stop</code>으로 작업을 기록하고, <code>/skill</code>로 다시 시킵니다. <a href="#learn">가르치기</a></li>
-          <li><b>앱 학습과 기억</b> AI가 앱과 사이트를 둘러보고 스킬을 씁니다. "기억해 줘"라고 말하면, 선호를 기억합니다.</li>
-          <li><b>문서 만들기와 대화 기록함</b> Word, Excel, PowerPoint, PDF 문서를 만듭니다. 지난 대화를 찾아 이어서 합니다.</li>
+          <li><b>파일을 건네세요</b> PDF와 Office 파일을 읽고, 앱과 웹에 올립니다.</li>
+          <li><b>가르친 대로 일합니다</b> 알려 준 순서와 규칙을 작업 스킬로 기억합니다.</li>
+          <li><b>보고서로 남깁니다</b> 한 일을 Word, Excel, PowerPoint, PDF로 만듭니다.</li>
         </ul>
       </aside>
 
       <div class="dl__how">
-        <h3 class="dl__h rv">설치 순서</h3>
-        <ol class="dsteps" data-for="setup">
-          <li class="rv" style="--i:0"><span class="dsteps__n mono">1</span><div><b>설치 파일을 받아 실행합니다.</b><p>"Windows의 PC 보호" 창이 열리면, "추가 정보"를 클릭하고 "실행"을 클릭합니다. 설치 파일에 아직 코드 서명이 없어서 이 창이 열립니다.</p></div></li>
-          <li class="rv" style="--i:1"><span class="dsteps__n mono">2</span><div><b>"설치"를 클릭합니다.</b><p>설치 파일은 morvi를 지금 Windows 계정에만 설치합니다. 관리자 권한이 필요 없습니다. 마지막 화면에서 "마침"을 클릭하면, morvi가 시작됩니다.</p></div></li>
-          <li class="rv" style="--i:2"><span class="dsteps__n mono">3</span><div><b>Azure에 로그인합니다.</b><p>터미널에서 <code>az login</code>을 실행합니다. Azure CLI가 없으면, 첫 요청 때 브라우저 로그인을 안내합니다.</p></div></li>
-          <li class="rv" style="--i:3"><span class="dsteps__n mono">4</span><div><b>내 모델을 연결합니다.</b><p>설정 → 모델에서 Azure OpenAI 엔드포인트와 배포를 프로필로 추가합니다. 그다음 연결 테스트를 누릅니다.</p></div></li>
-          <li class="rv" style="--i:4"><span class="dsteps__n mono">5</span><div><b>앱을 놓고, 말하세요.</b><p>앱 창을 왼쪽 영역에 놓고, 대화창에 할 일을 씁니다.</p></div></li>
-        </ol>
-        <ol class="dsteps" data-for="zip">
-          <li class="rv" style="--i:0"><span class="dsteps__n mono">1</span><div><b>ZIP을 받아 압축을 풉니다.</b><p>원하는 폴더에 압축을 풉니다.</p></div></li>
-          <li class="rv" style="--i:1"><span class="dsteps__n mono">2</span><div><b>Azure에 로그인합니다.</b><p>터미널에서 <code>az login</code>을 실행합니다. Azure CLI가 없으면, 첫 요청 때 브라우저 로그인을 안내합니다.</p></div></li>
-          <li class="rv" style="--i:2"><span class="dsteps__n mono">3</span><div><b><code>run.bat</code>을 더블클릭합니다.</b><p>첫 실행에서 Python 환경을 자동으로 만듭니다. 몇 분 걸릴 수 있습니다.</p></div></li>
-          <li class="rv" style="--i:3"><span class="dsteps__n mono">4</span><div><b>내 모델을 연결합니다.</b><p>설정 → 모델에서 Azure OpenAI 엔드포인트와 배포를 프로필로 추가합니다. 그다음 연결 테스트를 누릅니다.</p></div></li>
-          <li class="rv" style="--i:4"><span class="dsteps__n mono">5</span><div><b>앱을 놓고, 말하세요.</b><p>앱 창을 왼쪽 영역에 놓고, 대화창에 할 일을 씁니다.</p></div></li>
+        <ol class="dsteps">
+          <li class="rv" style="--i:0"><span class="dsteps__n mono">1</span><div><b>설치합니다</b><p>받은 설치 파일을 실행하면 끝입니다.</p></div></li>
+          <li class="rv" style="--i:1"><span class="dsteps__n mono">2</span><div><b>내 Azure를 연결합니다</b><p>회사 계정으로 로그인하고, 쓸 모델을 고릅니다.</p></div></li>
+          <li class="rv" style="--i:2"><span class="dsteps__n mono">3</span><div><b>앱을 맡기고 말합니다</b><p>앱을 왼쪽에 놓고, 할 일을 쓰세요.</p></div></li>
         </ol>
         <div class="req rv">
           <p class="req__h mono">필요한 것</p>
           <ul>
             <li>Windows 11</li>
-            <li data-for="zip">Python 3.11</li>
-            <li>Azure OpenAI 리소스와 computer-use 지원 배포 (예: gpt-6-astra)</li>
-            <li>Azure CLI 로그인 또는 API 키 환경 변수</li>
-            <li>Entra ID로 로그인하면, 그 계정에 리소스의 Cognitive Services OpenAI User 역할</li>
-          </ul>
-          <p class="req__more" data-for="zip">자세한 설명은 ZIP 안의 <code>README.md</code>에 있습니다.</p>
-          <p class="req__more" data-for="setup">자세한 설명은 <code>README.md</code>에 있습니다. 이 파일은 설치 폴더 <code>%LOCALAPPDATA%\Programs\morvi</code>에 있습니다.</p>
-        </div>
-        <div class="req req--keep rv" data-for="setup">
-          <p class="req__h mono">업데이트와 제거</p>
-          <ul>
-            <li>업데이트하려면, 새 설치 파일을 실행합니다. 설치 파일이 실행 중인 morvi를 닫습니다. 업데이트가 끝나면, morvi를 다시 시작합니다.</li>
-            <li>제거하려면, 설정 → 앱 → 설치된 앱에서 morvi를 제거합니다.</li>
-            <li>제거할 때 설정과 로그를 남길지 묻습니다. 기본값은 "남기기"입니다.</li>
+            <li>Azure OpenAI 리소스 (예: GPT-6 Astra)</li>
           </ul>
         </div>
       </div>
@@ -734,41 +632,32 @@
     </div>
     <div class="faq__list">
       <details class="qa rv">
-        <summary>morvi는 어떻게 앱을 조작하나요?</summary>
-        <p>Azure OpenAI Responses API의 computer-use 도구를 씁니다. AI가 도킹 영역의 스크린샷을 보고 다음 동작을 정하면, morvi가 그 동작을 실제 마우스와 키보드 입력으로 실행합니다. 버튼 이름과 화면 텍스트는 Windows UI Automation으로 읽습니다.</p>
+        <summary>어떤 앱에서 쓸 수 있나요?</summary>
+        <p>창으로 열리는 Windows 앱이라면 대부분 맡길 수 있습니다. Office, 브라우저, 메신저, 사내 시스템도 됩니다.</p>
       </details>
       <details class="qa rv">
-        <summary>어떤 PC에서 쓸 수 있나요?</summary>
-        <p data-for="setup">Windows 11이 필요합니다. 설치 파일에는 Python이 들어 있습니다. ZIP으로 설치하면, Python 3.11이 필요합니다. macOS는 지원하지 않습니다.</p>
-        <p data-for="zip">Windows 11과 Python 3.11이 필요합니다. macOS는 지원하지 않습니다.</p>
+        <summary>무엇을 가르칠 수 있나요?</summary>
+        <p>앱을 다루는 요령, 반복 작업의 순서, 꼭 지킬 규칙, 내 취향까지 가르칠 수 있습니다. 가르친 내용은 다음 작업에도 그대로 씁니다.</p>
+      </details>
+      <details class="qa rv">
+        <summary>AI가 실수하면요?</summary>
+        <p>보내기, 게시, 결제, 삭제처럼 되돌릴 수 없는 일 앞에서는 꼭 먼저 묻습니다. Esc 한 번이면 언제든 멈춥니다.</p>
+      </details>
+      <details class="qa rv">
+        <summary>제 데이터는 어디로 가나요?</summary>
+        <p>사용자가 연결한 Azure OpenAI로만 갑니다. 대화 기록은 이 PC에만 남습니다.</p>
+      </details>
+      <details class="qa rv">
+        <summary>AI가 일하는 동안 PC를 쓸 수 있나요?</summary>
+        <p>네. 다른 창에서 하던 일을 계속하세요. morvi는 입력이 멈춘 틈에만 잠깐 움직입니다.</p>
+      </details>
+      <details class="qa rv">
+        <summary>모델 요금은 어떻게 내나요?</summary>
+        <p>모델 사용 요금은 연결한 Azure OpenAI에 청구됩니다.</p>
       </details>
       <details class="qa rv" data-for="setup">
-        <summary>설치할 때 "Windows의 PC 보호" 창이 열리면 어떻게 하나요?</summary>
-        <p>"추가 정보"를 클릭하고, "실행"을 클릭하세요. 설치 파일에 아직 코드 서명이 없어서 Windows가 이 창을 엽니다. 받은 파일이 맞는지 확인하려면, PowerShell에서 <code>Get-FileHash</code>로 파일의 <span class="nowrap">SHA-256</span>을 구하고 다운로드 카드의 값과 비교하세요.</p>
-      </details>
-      <details class="qa rv">
-        <summary>모든 앱에서 되나요?</summary>
-        <p>창으로 열리는 앱을 도킹할 수 있습니다. 다만 제한이 있습니다. 관리자 권한으로 실행 중인 앱을 제어하려면, morvi도 관리자 권한으로 실행해야 합니다. 응답하지 않는 앱은 도킹할 수 없습니다. 접근성 정보가 적은 앱에서는 확인 카드가 보내기 버튼을 알아보지 못할 수 있습니다. Office는 영어 UI에서 시험했습니다. 카카오톡과 Outlook은 실제 계정으로 처음부터 끝까지 시험하지 않았습니다.</p>
-      </details>
-      <details class="qa rv">
-        <summary>작업 스킬과 앱 스킬은 어떻게 다른가요?</summary>
-        <p>앱 스킬은 앱을 다루는 요령입니다. morvi가 도킹한 앱에 맞춰 자동으로 불러옵니다. 작업 스킬은 사용자가 저장한 작업의 단계입니다. 사용자가 <code>/skill</code>로 실행할 때만 씁니다. 작업 스킬도 확인 카드를 건너뛰지 않습니다.</p>
-      </details>
-      <details class="qa rv">
-        <summary>대화 기록은 어디에 저장되나요?</summary>
-        <p>이 PC의 <code>%LOCALAPPDATA%\AppPilot\history</code> 폴더에 저장합니다. 기본 보관 기간은 글 90일, 스크린샷 14일이고, 전체 크기는 1 GB까지입니다. 설정 → 대화 기록에서 끄면, 새 대화부터 저장하지 않습니다.</p>
-      </details>
-      <details class="qa rv">
-        <summary>얼마나 빠른가요?</summary>
-        <p>GPT-6 Astra에서 모델 호출 한 번과 실행 한 번에 약 4–7초가 걸립니다. 사람보다 느릴 수 있습니다. 그동안 다른 창에서 하던 일을 계속하세요.</p>
-      </details>
-      <details class="qa rv">
-        <summary>AI가 실수하지는 않나요?</summary>
-        <p>실수할 수 있습니다. 보내기, 게시, 결제, 삭제 전에는 확인을 받습니다. 중요한 결과는 직접 확인하세요.</p>
-      </details>
-      <details class="qa rv">
-        <summary>비용은 어떻게 되나요?</summary>
-        <p>모델 사용 요금은 연결한 Azure OpenAI 리소스에 청구됩니다. 요금은 Azure의 가격 정책을 따릅니다.</p>
+        <summary>설치할 때 경고 창이 떠요.</summary>
+        <p>"추가 정보"를 누르고 "실행"을 누르세요. 코드 서명을 준비하고 있습니다.</p>
       </details>
     </div>
   </div>
@@ -782,10 +671,10 @@
     <div class="foot__top">
       <div class="foot__brand">
         <a class="lockup lockup--foot" href="#top" aria-label="morvi 처음으로"><img src="assets/brand/morvi-icon-paper.svg" alt="" width="36" height="36"><span class="wordmark">morvi</span></a>
-        <p class="foot__tag">놓고, 말하면, 움직인다.</p>
+        <p class="foot__tag">내가 가르친 방식으로 일하는 AI.</p>
       </div>
       <nav class="foot__links" aria-label="바닥글 메뉴">
-        <a href="#how">작동 방식</a><a href="#apps">지원 앱</a><a href="#files">파일</a><a href="#skills">스킬</a><a href="#learn">가르치기</a><a href="#safety">안전</a><a href="#privacy">데이터</a><a href="#download">시작하기</a><a href="#faq">자주 묻는 질문</a>
+        <a href="#how">작동 방식</a><a href="#learn">가르치기</a><a href="#apps">지원 앱</a><a href="#files">파일</a><a href="#skills">스킬</a><a href="#safety">안전</a><a href="#privacy">데이터</a><a href="#download">시작하기</a><a href="#faq">자주 묻는 질문</a>
       </nav>
     </div>
     <p class="foot__bottom mono"><span>Windows 11</span><span data-rel="version">v0.9.1</span><span>© 2026 morvi</span></p>
@@ -793,20 +682,5 @@
   </div>
 </footer>
 
-<dialog class="skview" id="skill-view" aria-labelledby="skview-title">
-  <div class="skview__in">
-    <div class="skview__head">
-      <div class="skview__hd">
-        <p class="skview__k mono" data-v="kicker">SKILL.md</p>
-        <h2 class="skview__t" id="skview-title" data-v="title"></h2>
-        <p class="skview__meta" data-v="meta"></p>
-      </div>
-      <button class="skview__x" type="button" data-v="close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="sr-only">닫기</span></button>
-    </div>
-    <dl class="skview__facts" data-v="facts"></dl>
-    <pre class="skview__text" tabindex="0" data-v="text"></pre>
-    <div class="skview__foot" data-v="foot"></div>
-  </div>
-</dialog>
 </body>
 </html>

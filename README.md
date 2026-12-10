@@ -12,7 +12,7 @@ homepage/
 ├─ favicon.ico                16, 32, 48 px 아이콘
 ├─ assets/
 │  ├─ css/style.css           디자인 토큰, 레이아웃, 반응형 규칙
-│  ├─ js/main.js              스크롤 연출, 다운로드 정보 표시, 기본 스킬 카드와 SKILL.md 보기
+│  ├─ js/main.js              스크롤 연출, 다운로드 정보 표시, 기본 스킬 카드
 │  ├─ brand/                  morvi 아이콘 SVG, 파비콘 PNG, OG 이미지
 │  └─ fonts/                  Pretendard, Instrument Sans, JetBrains Mono (OFL)
 ├─ scripts/
@@ -25,7 +25,7 @@ homepage/
 │  ├─ skills/
 │  │  ├─ index.json           기본 스킬 목록. 페이지가 읽습니다.
 │  │  ├─ <이름>.zip           기본 스킬마다 하나. morvi의 "가져오기"가 읽는 ZIP입니다.
-│  │  ├─ <이름>/SKILL.md      그 ZIP의 SKILL.md. 페이지의 "SKILL.md 보기"가 읽습니다.
+│  │  ├─ <이름>/SKILL.md      그 ZIP의 SKILL.md. 스킬 안내 사본이 씁니다.
 │  │  └─ skill_template/SKILL.md   "새 스킬"이 쓰는 템플릿
 │  └─ docs/skills-guide.html  docs/스킬안내.html의 사본
 └─ design_handoff_morvi_brand.zip   디자인팀 핸드오프 원본. git이 무시합니다. 배포하지 않습니다.
@@ -71,8 +71,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 2. `build_skills.py`를 실행합니다. 이 스크립트는 1의 ZIP 안에 있는 `apppilot` 패키지로 기본 스킬을 내보냅니다. 그래서 기본 스킬과 앱은 항상 같은 커밋입니다.
    - `downloads\skills\<이름>.zip`: 기본 스킬마다 하나입니다. morvi의 "내보내기…"와 같은 코드(`apppilot.skills.export_skill`)로 만듭니다. 그래서 morvi의 "가져오기"가 그대로 읽습니다. ZIP 안에는 `<이름>/SKILL.md`와 그 스킬의 다른 파일(`references/`)이 있습니다.
    - 스크립트는 ZIP마다 가져오기 창의 검사(`apppilot.skills.inspect_import`)를 실행합니다. 검사를 통과하지 못하거나 이름이 달라지면, 스크립트는 실패합니다.
-   - `downloads\skills\<이름>\SKILL.md`: 그 ZIP의 `SKILL.md`입니다. 페이지의 "SKILL.md 보기"가 읽습니다.
-   - `downloads\skills\skill_template\SKILL.md`: "새 스킬"이 쓰는 템플릿입니다. 페이지의 "템플릿 보기"가 읽습니다.
+   - `downloads\skills\<이름>\SKILL.md`: 그 ZIP의 `SKILL.md`입니다.
+   - `downloads\skills\skill_template\SKILL.md`: "새 스킬"이 쓰는 템플릿입니다.
    - `downloads\skills\index.json`: 페이지가 읽는 목록입니다. 앱의 버전, 커밋, 커밋 날짜가 있습니다. 스킬마다 제목, 설명, 버전, 작성자, 언어, 라이선스, 불러오는 때(프로그램, 사이트, 창 제목, 요청의 낱말), 우선순위, 어림 토큰, `references/` 파일, ZIP의 경로, 크기, SHA-256이 있습니다. 어림 토큰은 morvi의 "스킬" 페이지와 같은 값(`Skill.tokens()`)입니다.
    - `downloads\docs\skills-guide.html`: 커밋의 `docs\스킬안내.html` 사본입니다. "스킬 안내 사본"을 보세요.
 3. 커밋의 설치 프로그램 `downloads\morvi-setup-<버전>.exe`를 만듭니다. 스크립트는 `tools\build_installer.ps1 -FromCommit`을 실행합니다. 그래서 설치 프로그램의 앱, `installer` 폴더, 디자인은 모두 그 커밋의 파일입니다.
@@ -112,7 +112,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - 홈페이지는 앱 스킬의 전체 설명을 `downloads\docs\skills-guide.html`로 링크합니다.
 - 이 파일은 빌드할 때 커밋의 `docs\스킬안내.html`을 복사한 것입니다. 원본은 `docs\스킬안내.html` 하나입니다. 사본을 고치지 마세요. 내용을 바꾸려면, `docs\스킬안내.md`와 `docs\스킬안내.html`을 고치고 커밋한 뒤 다시 빌드하세요.
 - 복사할 때 링크만 바꿉니다.
-  - 기본 스킬과 템플릿의 `SKILL.md` 링크(`../apppilot/skills/<이름>/SKILL.md`)는 홈페이지의 보기 창으로 갑니다: `../../index.html#skill-<이름>`, 템플릿은 `../../index.html#skills-template`. 이유: 정적 호스팅은 `.md` 파일을 화면에 보여 주지 않고 내려받게 할 수 있습니다. 예: `python -m http.server`는 `.md`를 `application/octet-stream`으로 보냅니다.
+  - 기본 스킬과 템플릿의 `SKILL.md` 링크(`../apppilot/skills/<이름>/SKILL.md`)는 홈페이지의 스킬 카드로 갑니다: `../../index.html#skill-<이름>`, 템플릿은 `../../index.html#skills-template`(앱 스킬 섹션). 이유: 정적 호스팅은 `.md` 파일을 화면에 보여 주지 않고 내려받게 할 수 있습니다. 예: `python -m http.server`는 `.md`를 `application/octet-stream`으로 보냅니다.
   - 홈페이지에 없는 저장소 파일의 링크(예: `README.md`, `architecture.md`, `스킬안내.md`)는 글자만 남습니다.
   - `#…` 링크와 웹 주소는 그대로입니다.
 - 링크를 바꾼 뒤에도 홈페이지에 없는 파일을 가리키는 링크가 있으면, 스크립트는 실패합니다.
@@ -161,53 +161,44 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 
 | 순서 | 섹션 | `id` | 내용 |
 |---|---|---|---|
-| 1 | 히어로와 작동 방식 | `top`, `how` | 아이콘의 두 창이 앱 창의 영역과 대화 패널로 커집니다. 그다음 "놓고, 말하면, 움직인다."를 Excel 예시로 보여 줍니다. |
-| 2 | 지원 앱 | `apps` | 웹 브라우저, Office, 카카오톡, 그 밖의 Windows 앱 |
-| 3 | 여러 앱 | `multi` | 탭 등록과 앱 전환. 스크롤에 맞춰 Excel에서 Word로 전환합니다. |
-| 4 | 파일과 문서 | `files` | 파일 첨부(읽기), 문서 만들기, 파일 올리기, 첨부 한도. 영수증 PDF 예시 채팅의 단계가 차례로 나타납니다. |
-| 5 | 앱 스킬 | `skills` | 스킬의 뜻과 안전, SKILL.md 예시, 기본 스킬 카드, SKILL.md 보기, 만들기(`skills-make`), 나누기, 비용, 스킬 안내 링크. "앱 스킬 섹션"을 보세요. |
-| 6 | 가르치기 | `learn` | 작업 기록과 작업 스킬(`/learn start` → `/learn stop` → 초안 카드 → `/skill`), 측정 결과의 막대(단계 31.7 → 3.0, 입력 토큰 868,107 → 29,800), 앱과 사이트 학습, 기억 |
+| 1 | 히어로와 작동 방식 | `top`, `how` | 사용자가 일하는 방식을 가르칠 수 있다고 소개합니다. 스크롤하면 "놓고, 말하면, 움직인다."를 Excel 예시로 보여 줍니다. |
+| 2 | 가르치기 | `learn` | 가르치는 방법 네 가지(대화로 가르치기, 직접 보여 주기, 앱과 사이트 배우기, 스킬 직접 쓰기)를 아이콘 카드로 소개합니다. 월말 정산 예시, 작업 스킬의 시험 결과, 선호를 기억하는 기능도 보여 줍니다. |
+| 3 | 지원 앱 | `apps` | 웹 브라우저, Office, 카카오톡, 그 밖의 Windows 앱 |
+| 4 | 여러 앱 | `multi` | 탭 등록과 앱 전환. 스크롤에 맞춰 Excel에서 Word로 전환합니다. |
+| 5 | 파일과 문서 | `files` | 읽기, 만들기, 올리기를 아이콘과 한 줄로 소개합니다. 영수증 PDF 예시 채팅의 단계가 차례로 나타납니다. |
+| 6 | 앱 스킬 | `skills` | 기본 스킬 카드(아이콘, 이름, 한 줄), "내 앱도 가르치세요" 칸, 스킬의 장점 네 가지. "앱 스킬 섹션"을 보세요. |
 | 7 | 안전 | `safety` | 확인 카드와 안전 규칙 |
 | 8 | 함께 쓰기 | `together` | 사용자와 AI가 화면을 함께 쓰는 방식. 스크롤에 맞춰 타임라인이 진행합니다. |
 | 9 | 디테일 | `details` | 이미지 첨부, 작업 단계, 재개, 모델, 대화, 창 위치 유지, 작업 중 지시, 대화 기록함, 토큰 표시 |
-| 10 | 데이터 | `privacy` | 보내는 데이터, 인증, 이 PC에 저장하는 대화 기록 |
-| 11 | 시작하기 | `download` | 다운로드 카드(설치 프로그램, 개발자용 ZIP), 새 소식(설치 프로그램이 있을 때만), 설치 순서, 요구 사항, 업데이트와 제거. "다운로드 카드"를 보세요. |
-| 12 | 자주 묻는 질문 | `faq` | 질문 9개. 설치 프로그램이 없는 릴리스에서는 8개입니다("Windows의 PC 보호"의 질문 없음). |
+| 10 | 데이터 | `privacy` | 보내는 곳, 회사 계정 로그인, 가리는 화면, 이 PC의 기록. 아이콘과 한 줄로 소개합니다. |
+| 11 | 시작하기 | `download` | 다운로드 카드, 새 소식(설치 프로그램이 있을 때만), 시작 세 단계, 요구 사항. "다운로드 카드"를 보세요. |
+| 12 | 자주 묻는 질문 | `faq` | 짧은 질문 7개. 설치 프로그램이 없는 릴리스에서는 6개입니다("Windows의 PC 보호"의 질문 없음). |
 
 - 섹션의 번호(`kicker`)는 위 순서와 같습니다. 섹션을 옮기거나 더하면, 모든 번호, 메뉴와 바닥글의 링크, `style.css`의 섹션 주석을 함께 고치세요.
+- 이 페이지는 제품 소개입니다. 사용법, 경로, 설정, 파일 형식, 해시 같은 설명은 넣지 않습니다. 기능은 아이콘과 한 줄의 장점으로 씁니다. 사용법은 저장소의 `README.md`와 `docs\`가 맡습니다.
+- "직접 보여 주기"는 시연 녹화(`/learn-rec`)를 소개합니다.
 
 ## 다운로드 카드
 
 - 카드의 내용은 `release.js`가 정합니다. `main.js`는 `html`의 `data-dl`을 `setup`이나 `zip`으로 정합니다.
-  - `data-dl`이 `setup`이면(`release.js`에 `setup`이 있음), 큰 단추는 "설치 파일 다운로드"입니다. 크기와 SHA-256은 설치 프로그램의 값입니다. 그 아래에 "개발자용 ZIP"(크기, SHA-256)이 있습니다.
-  - 그 밖의 경우(`setup`이 없는 `release.js`, `release.js`가 없을 때, JavaScript가 꺼져 있을 때), 카드는 ZIP의 카드입니다. 큰 단추는 "ZIP 다운로드"입니다.
-- `data-for="setup"`인 요소는 `data-dl`이 `setup`일 때만 보입니다. `data-for="zip"`인 요소는 `data-dl`이 `setup`일 때 숨습니다. 설치 순서, 요구 사항, 자주 묻는 질문의 문구와 "새 소식" 상자가 이 규칙을 씁니다.
-- 설치 프로그램의 설치 순서: 설치 파일을 받아 실행("Windows의 PC 보호" 창이 열리면, "추가 정보" → "실행"), "설치", Azure 로그인, 모델 연결, 앱 놓기
-- "업데이트와 제거" 상자: 새 설치 파일의 실행, 설정 → 앱 → 설치된 앱의 제거, 설정과 로그를 남기는 기본값
-- 복사 단추는 화면 낭독기에 어느 SHA-256인지 알립니다(설치 파일, ZIP).
-- "새 소식" 상자(`aside.news`)는 최신 버전(지금은 v0.9.1)의 주요 변경을 알립니다. 상자에는 `data-for="setup"`이 있습니다. 그래서 상자는 `release.js`에 `setup`이 있을 때만 보입니다.
-  - `setup`이 없는 `release.js`, `release.js`가 없을 때, JavaScript가 꺼져 있을 때 상자는 숨습니다.
-  - 이유: 페이지는 카드가 주지 않는 설치 파일을 알리지 않습니다.
-- 설치 프로그램의 사용 방법은 저장소의 `README.md`에서 "설치 프로그램으로 설치"를 보세요.
+  - `data-dl`이 `setup`이면(`release.js`에 `setup`이 있음), 단추는 설치 프로그램을 받습니다. 크기는 설치 프로그램의 값입니다.
+  - 그 밖의 경우(`setup`이 없는 `release.js`, `release.js`가 없을 때, JavaScript가 꺼져 있을 때), 단추는 ZIP을 받습니다.
+- 카드는 버전과 크기만 보여 줍니다. 해시, 빌드, ZIP 링크는 넣지 않습니다.
+- `data-for="setup"`인 요소는 `data-dl`이 `setup`일 때만 보입니다. `data-for="zip"`인 요소는 `data-dl`이 `setup`일 때 숨습니다. 설치 안내 문장, 자주 묻는 질문, "새 소식" 상자가 이 규칙을 씁니다.
+- "새 소식" 상자(`aside.news`)는 최신 버전(지금은 v0.9.1)의 주요 기능 세 가지를 한 줄씩 알립니다. 상자는 `release.js`에 `setup`이 있을 때만 보입니다.
+- 설치 방법은 저장소의 `README.md`에서 "설치 프로그램으로 설치"를 보세요.
 
 ## 앱 스킬 섹션
 
-- 기본 스킬 카드는 `main.js`가 `downloads\skills\index.json`으로 만듭니다. `index.html`에는 카드가 없습니다. 그래서 기본 스킬이 바뀌어도 `index.html`을 고치지 않습니다. 다시 빌드만 하세요.
-- `main.js`는 `index.json`을 `release.js`의 커밋으로 요청합니다(`?v=<커밋>`). 두 파일의 커밋이 다르면, 브라우저 콘솔에 경고를 씁니다. 이때는 `build-release.ps1`을 다시 실행하세요.
-- 카드: 제목(`morvi-title`), 버전, 이름, 프로그램, 사이트, 언어, 크기(어림 토큰), "SKILL.md 보기", ZIP 다운로드
-  - 프로그램과 사이트는 2개까지 보입니다. 나머지는 "외 N개"입니다. 전체는 "SKILL.md 보기"의 "불러오는 때"에 있습니다.
-  - 크기는 morvi의 "스킬" 페이지와 같이 표시합니다. 100 토큰부터는 10 단위로 반올림합니다. 예: "약 520 토큰"
-  - 순서: 프로그램이 있는 스킬, 그다음 사이트만 있는 스킬입니다. 각각 우선순위(`morvi-priority`)가 큰 순서, 그다음 이름의 순서입니다.
-  - 마지막 줄의 빈칸은 "내 앱의 스킬" 칸이 채웁니다. 이 칸은 "만들기와 나누기"로 갑니다.
-  - 휴대폰 폭(699px 이하)에서는 카드가 옆으로 넘어갑니다.
-- "SKILL.md 보기"는 대화 상자(`<dialog>`)에 그 스킬의 `SKILL.md`를 글자 그대로 보여 줍니다. 불러오는 때, 크기, 한 줄 소개의 크기, `references/` 파일도 보여 줍니다.
-  - Esc 키나 "닫기"로 닫습니다. 닫으면 키보드 포커스는 누른 단추로 돌아갑니다.
-  - 대화 상자가 열려 있으면, 페이지는 스크롤되지 않습니다(`html:has(.skview[open])`). 스크롤 막대의 자리는 `scrollbar-gutter: stable`이 지킵니다.
-- "템플릿 보기"는 같은 대화 상자에 템플릿(`skill_template/SKILL.md`)을 보여 줍니다.
-- 주소 끝이 `#skill-<이름>`이면(예: `index.html#skill-excel`), 페이지는 그 스킬의 카드로 가서 보기 창을 엽니다. `#skills-template`은 템플릿을 엽니다. 스킬 안내 사본의 링크가 이 주소를 씁니다. 스킬 하나를 다른 사람에게 보여 줄 때도 이 주소를 쓰세요.
-- `index.json`을 읽지 못하면(예: 다운로드 파일을 만들지 않았습니다, JavaScript가 꺼져 있습니다), 카드 대신 안내 문장과 스킬 안내 링크가 보입니다.
-- SKILL.md 예시(사내 전자결재)는 `docs\스킬안내.md`의 "예: 한국어 스킬"을 줄인 것입니다. 이 예시도 검사를 통과합니다.
-- 시작하기 섹션의 "새 소식"은 손으로 씁니다. 버전을 올리면, `CHANGELOG.md`의 새 항목으로 고치세요. 표시 규칙은 "다운로드 카드"를 보세요.
+- 기본 스킬 카드는 `main.js`가 `downloads\skills\index.json`으로 만듭니다. `index.html`에는 카드가 없습니다.
+- 카드: 아이콘 타일, 이름, 한 줄 소개. 단추와 기술 정보(버전, 토큰, ZIP)는 없습니다.
+  - 아이콘, 이름, 한 줄은 `main.js`의 `SKILL_UI`가 정합니다. 그림은 `GLYPH`의 선 아이콘입니다. 다른 회사의 로고는 쓰지 않습니다(브랜드 규칙).
+  - 기본 스킬을 더하면, `SKILL_UI`에 한 줄을 더하세요. 없으면 `index.json`의 제목과 기본 아이콘을 씁니다.
+  - 순서는 `SKILL_UI`의 순서입니다. 그 밖의 스킬은 뒤에 우선순위 순서로 옵니다.
+  - 마지막 줄의 빈칸은 "내 앱도 가르치세요" 칸이 채웁니다. 이 칸은 가르치기 섹션으로 갑니다.
+- 주소 끝이 `#skill-<이름>`이면(예: `index.html#skill-excel`), 페이지는 그 스킬의 카드로 갑니다. 스킬 안내 사본의 링크가 이 주소를 씁니다.
+- `index.json`을 읽지 못하면, 카드 대신 짧은 안내 문장이 보입니다.
+- 시작하기 섹션의 "새 소식"은 손으로 씁니다. 버전을 올리면, `CHANGELOG.md`의 새 항목으로 고치세요.
 
 ## 스크롤 연출
 
@@ -224,7 +215,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - 페이지의 기능 설명은 저장소의 `README.md`를 따릅니다. 기준 커밋은 `55eb6fe`(2026-11-11)입니다.
 - 앱 스킬 섹션은 `docs\스킬안내.md`와 morvi의 "스킬" 페이지의 레이블을 따릅니다. 비용의 숫자(약 500–1,000 토큰, 작업 비용의 약 1–3%)는 `CHANGELOG.md`의 v0.4.0 항목에서 왔습니다. 기준 커밋은 `9a8b079`(2026-11-12)입니다.
 - "새 소식 v0.9.1"의 문구는 `CHANGELOG.md`의 v0.6.0–v0.9.1 항목(파일 첨부, 작업 스킬, 앱 학습과 기억, 문서 만들기와 대화 기록함)을 따릅니다.
-- 다운로드 카드의 설치 프로그램 문구(설치 순서, 업데이트와 제거, 자주 묻는 질문)는 저장소 `README.md`의 "설치 프로그램으로 설치"를 따릅니다. 기준 커밋은 `b66a4d1`(2026-11-12)입니다.
+- 다운로드 카드의 설치 프로그램 문구(시작 세 단계, 자주 묻는 질문)는 저장소 `README.md`의 "설치 프로그램으로 설치"를 따릅니다. 기준 커밋은 `b66a4d1`(2026-11-12)입니다.
 - 앱의 동작이나 문구가 바뀌면, `index.html`의 해당 문장도 고치세요.
 - 연출의 단계 문구는 앱의 형식을 따릅니다. 예: `클릭: '3월' 시트`, `입력: =SUM(D2:D13)`, `키: Enter`, `앱 전환: Word · 보고서.docx`, `완료 · 4단계 · 22초`
 - 예시 Excel의 3월 매출 합계(₩184,320,000)는 `main.js`의 `MAR` 값의 합입니다. 값을 바꾸면, `index.html`의 답변 문장도 고치세요.

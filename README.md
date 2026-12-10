@@ -1,13 +1,14 @@
 # morvi 홈페이지
 
-이 폴더는 morvi 소개·다운로드 홈페이지입니다.
+이 저장소는 morvi 소개·다운로드 홈페이지입니다. (https://github.com/morvi-0723/morvi_home)
+앱 저장소(D:\dev\pc_app_control, 이 문서에서 "앱 저장소")와 따로 관리합니다. 다운로드 파일은 앱 저장소의 커밋으로 만듭니다.
 AppPilot은 morvi의 개발 코드명입니다. 앱 창과 바로 가기는 morvi를 표시합니다. 코드 패키지(`apppilot`)와 설정·로그 폴더 이름에는 코드명이 남아 있습니다.
 홈페이지는 정적 페이지입니다. 백엔드가 없습니다.
 
 ## 폴더 구조
 
 ```text
-homepage/
+morvi_home/
 ├─ index.html                 페이지 본문(한국어)
 ├─ favicon.ico                16, 32, 48 px 아이콘
 ├─ assets/
@@ -15,6 +16,7 @@ homepage/
 │  ├─ js/main.js              스크롤 연출, 다운로드 정보 표시, 기본 스킬 카드
 │  ├─ brand/                  morvi 아이콘 SVG, 파비콘 PNG, OG 이미지
 │  └─ fonts/                  Pretendard, Instrument Sans, JetBrains Mono (OFL)
+├─ tests/                     홈페이지 테스트. 앱 저장소의 Python으로 실행합니다.
 ├─ scripts/
 │  ├─ build-release.ps1       다운로드 파일을 모두 만드는 스크립트(명령 하나)
 │  └─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
@@ -38,7 +40,7 @@ homepage/
 3. 다음 명령을 실행합니다.
 
 ```powershell
-cd <저장소 폴더>\homepage
+cd D:\dev\pc_app_control_intro
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
@@ -54,15 +56,17 @@ python -m http.server 8080 --bind 127.0.0.1
 ## 다운로드 파일 만들기
 
 1. PowerShell을 엽니다.
-2. 저장소 폴더로 이동합니다.
-3. 다음 명령을 실행합니다.
+2. 이 저장소 폴더로 이동합니다.
+3. 다음 명령을 실행합니다. `-AppRepo`는 앱 저장소입니다.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-release.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -AppRepo D:\dev\pc_app_control
 ```
 
+- `-AppRepo`를 생략하면, 스크립트는 환경 변수 `MORVI_APP_REPO`를 씁니다. 그것도 없으면, 이 저장소 옆의 `pc_app_control` 폴더를 씁니다.
+
 `build-release.ps1`은 한 커밋에서 다음 파일을 모두 만듭니다.
-3단계(설치 프로그램)에는 Inno Setup 6.7.4가 필요합니다. 설치 방법은 저장소의 `README.md`에서 "설치 프로그램 빌드"를 보세요.
+3단계(설치 프로그램)에는 Inno Setup 6.7.4가 필요합니다. 설치 방법은 앱 저장소의 `README.md`에서 "설치 프로그램 빌드"를 보세요.
 
 1. 커밋(기본값: `master`)의 앱 파일을 `downloads\morvi-windows.zip`으로 묶습니다.
    - 묶는 파일: `apppilot`, `requirements.txt`, `setup.ps1`, `run.bat`, `README.md`, `docs`, `pyproject.toml`, `CHANGELOG.md`(0.2.0부터)
@@ -88,20 +92,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 
 참고:
 
-- 버전을 올리면, 커밋한 뒤 이 스크립트를 다시 실행하세요. 그러면 다운로드 카드와 기본 스킬 카드가 새 버전을 표시합니다. 버전을 올리는 순서는 저장소의 `README.md`에서 "버전 관리"를 보세요.
+- 버전을 올리면, 커밋한 뒤 이 스크립트를 다시 실행하세요. 그러면 다운로드 카드와 기본 스킬 카드가 새 버전을 표시합니다. 버전을 올리는 순서는 앱 저장소의 `README.md`에서 "버전 관리"를 보세요.
 - 다른 커밋을 묶으려면, `-Commit <커밋>`을 지정하세요.
 - 다른 폴더에 만들려면, `-OutDir <폴더>`를 지정하세요. `release.js`의 파일 경로는 항상 `downloads/morvi-windows.zip`과 `downloads/morvi-setup-<버전>.exe`입니다. `index.json`의 경로도 항상 `downloads/`로 시작합니다.
 - 다운로드 단추의 주소와 저장할 파일 이름은 `release.js`에서 옵니다.
   - 큰 다운로드 단추는 `setup.file`(설치 프로그램)을 씁니다. `setup`이 없으면, `file`(ZIP)을 씁니다.
   - "개발자용 ZIP"의 단추는 항상 `file`을 씁니다.
   - 내려받는 파일을 바꾸려면, 이 스크립트의 `file`과 파일 이름을 바꾸세요.
-- `build_skills.py`에는 Python 3.11 이상이 필요합니다. 표준 라이브러리만 씁니다. 스크립트는 저장소의 `.venv`, `py -3`, `python`의 순서로 Python을 찾습니다. 다른 Python을 쓰려면, `-Python <python.exe>`를 지정하세요.
+- `build_skills.py`에는 Python 3.11 이상이 필요합니다. 표준 라이브러리만 씁니다. 스크립트는 앱 저장소의 `.venv`, `py -3`, `python`의 순서로 Python을 찾습니다. 다른 Python을 쓰려면, `-Python <python.exe>`를 지정하세요.
 - 기본 스킬만 내보냅니다. 스크립트는 이 PC의 내 스킬(`%APPDATA%\AppPilot\skills`)을 읽지 않습니다. 기본 스킬이 아닌 스킬이 섞이면, 스크립트는 실패합니다.
 - 스크립트는 모든 파일을 임시 파일과 임시 폴더(`downloads` 안)에 먼저 만듭니다. 그다음 이전 다운로드 파일을 바꿉니다. 스크립트가 실패하면, 이전 다운로드 파일이 모두 남습니다.
 - 같은 커밋을 다시 빌드하면, 기본 스킬 ZIP은 바이트까지 같습니다. ZIP 안의 파일 시각은 앱 ZIP의 시각입니다. 설치 프로그램도 바이트까지 같습니다.
 - 앱 스킬이 없는 커밋(0.4.0보다 오래된 커밋)을 빌드하면, `index.json`의 스킬 목록은 비어 있습니다. 스킬 안내 사본도 없습니다.
 - `git archive`는 이 PC의 `core.autocrlf` 설정을 따릅니다. 그래서 다른 PC에서 만든 ZIP은 SHA-256이 다를 수 있습니다.
 - 앱 코드나 기본 스킬을 바꾸면, 커밋한 뒤 이 스크립트를 다시 실행하세요.
+- 테스트는 앱 저장소의 Python으로 실행합니다: `D:\dev\pc_app_control\.venv\Scripts\python -m pytest tests -q -p no:cacheprovider`. `tests\conftest.py`가 앱 저장소(`MORVI_APP_REPO` 또는 옆 폴더)를 찾습니다.
 - `tests\test_homepage_skills.py`는 `build_skills.py`를 시험합니다. 기본 스킬 ZIP은 가져오기 검사를 통과해야 합니다. 내 스킬은 섞이면 안 됩니다. 스킬 안내 사본의 링크는 홈페이지의 파일을 가리켜야 합니다.
 - `tests\test_homepage_release.py`는 `build-release.ps1`과 다운로드 카드를 시험합니다. 설치 프로그램의 빌드는 대역 스크립트(`-InstallerScript`)가 맡습니다.
   - `release.js`의 `setup`, 실패한 빌드 뒤에 남는 이전 다운로드 파일, `-NoInstaller`
@@ -113,7 +118,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - 이 파일은 빌드할 때 커밋의 `docs\스킬안내.html`을 복사한 것입니다. 원본은 `docs\스킬안내.html` 하나입니다. 사본을 고치지 마세요. 내용을 바꾸려면, `docs\스킬안내.md`와 `docs\스킬안내.html`을 고치고 커밋한 뒤 다시 빌드하세요.
 - 복사할 때 링크만 바꿉니다.
   - 기본 스킬과 템플릿의 `SKILL.md` 링크(`../apppilot/skills/<이름>/SKILL.md`)는 홈페이지의 스킬 카드로 갑니다: `../../index.html#skill-<이름>`, 템플릿은 `../../index.html#skills-template`(앱 스킬 섹션). 이유: 정적 호스팅은 `.md` 파일을 화면에 보여 주지 않고 내려받게 할 수 있습니다. 예: `python -m http.server`는 `.md`를 `application/octet-stream`으로 보냅니다.
-  - 홈페이지에 없는 저장소 파일의 링크(예: `README.md`, `architecture.md`, `스킬안내.md`)는 글자만 남습니다.
+  - 홈페이지에 없는 앱 저장소 파일의 링크(예: `README.md`, `architecture.md`, `스킬안내.md`)는 글자만 남습니다.
   - `#…` 링크와 웹 주소는 그대로입니다.
 - 링크를 바꾼 뒤에도 홈페이지에 없는 파일을 가리키는 링크가 있으면, 스크립트는 실패합니다.
 - 사본의 파일 이름은 영어(`skills-guide.html`)입니다. 이유: 정적 호스팅과 업로드 도구가 한글 파일 이름을 다르게 다룰 수 있습니다.
@@ -175,7 +180,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 | 12 | 자주 묻는 질문 | `faq` | 짧은 질문 7개. 설치 프로그램이 없는 릴리스에서는 6개입니다("Windows의 PC 보호"의 질문 없음). |
 
 - 섹션의 번호(`kicker`)는 위 순서와 같습니다. 섹션을 옮기거나 더하면, 모든 번호, 메뉴와 바닥글의 링크, `style.css`의 섹션 주석을 함께 고치세요.
-- 이 페이지는 제품 소개입니다. 사용법, 경로, 설정, 파일 형식, 해시 같은 설명은 넣지 않습니다. 기능은 아이콘과 한 줄의 장점으로 씁니다. 사용법은 저장소의 `README.md`와 `docs\`가 맡습니다.
+- 이 페이지는 제품 소개입니다. 사용법, 경로, 설정, 파일 형식, 해시 같은 설명은 넣지 않습니다. 기능은 아이콘과 한 줄의 장점으로 씁니다. 사용법은 앱 저장소의 `README.md`와 `docs\`가 맡습니다.
 - "직접 보여 주기"는 시연 녹화(`/learn-rec`)를 소개합니다.
 
 ## 다운로드 카드
@@ -186,7 +191,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 - 카드는 버전과 크기만 보여 줍니다. 해시, 빌드, ZIP 링크는 넣지 않습니다.
 - `data-for="setup"`인 요소는 `data-dl`이 `setup`일 때만 보입니다. `data-for="zip"`인 요소는 `data-dl`이 `setup`일 때 숨습니다. 설치 안내 문장, 자주 묻는 질문, "새 소식" 상자가 이 규칙을 씁니다.
 - "새 소식" 상자(`aside.news`)는 최신 버전(지금은 v0.9.1)의 주요 기능 세 가지를 한 줄씩 알립니다. 상자는 `release.js`에 `setup`이 있을 때만 보입니다.
-- 설치 방법은 저장소의 `README.md`에서 "설치 프로그램으로 설치"를 보세요.
+- 설치 방법은 앱 저장소의 `README.md`에서 "설치 프로그램으로 설치"를 보세요.
 
 ## 앱 스킬 섹션
 
@@ -212,10 +217,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\homepage\scripts\build-rel
 
 ## 문구 기준
 
-- 페이지의 기능 설명은 저장소의 `README.md`를 따릅니다. 기준 커밋은 `55eb6fe`(2026-11-11)입니다.
+- 페이지의 기능 설명은 앱 저장소의 `README.md`를 따릅니다. 기준 커밋은 `55eb6fe`(2026-11-11)입니다.
 - 앱 스킬 섹션은 `docs\스킬안내.md`와 morvi의 "스킬" 페이지의 레이블을 따릅니다. 비용의 숫자(약 500–1,000 토큰, 작업 비용의 약 1–3%)는 `CHANGELOG.md`의 v0.4.0 항목에서 왔습니다. 기준 커밋은 `9a8b079`(2026-11-12)입니다.
 - "새 소식 v0.9.1"의 문구는 `CHANGELOG.md`의 v0.6.0–v0.9.1 항목(파일 첨부, 작업 스킬, 앱 학습과 기억, 문서 만들기와 대화 기록함)을 따릅니다.
-- 다운로드 카드의 설치 프로그램 문구(시작 세 단계, 자주 묻는 질문)는 저장소 `README.md`의 "설치 프로그램으로 설치"를 따릅니다. 기준 커밋은 `b66a4d1`(2026-11-12)입니다.
+- 다운로드 카드의 설치 프로그램 문구(시작 세 단계, 자주 묻는 질문)는 앱 저장소 `README.md`의 "설치 프로그램으로 설치"를 따릅니다. 기준 커밋은 `b66a4d1`(2026-11-12)입니다.
 - 앱의 동작이나 문구가 바뀌면, `index.html`의 해당 문장도 고치세요.
 - 연출의 단계 문구는 앱의 형식을 따릅니다. 예: `클릭: '3월' 시트`, `입력: =SUM(D2:D13)`, `키: Enter`, `앱 전환: Word · 보고서.docx`, `완료 · 4단계 · 22초`
 - 예시 Excel의 3월 매출 합계(₩184,320,000)는 `main.js`의 `MAR` 값의 합입니다. 값을 바꾸면, `index.html`의 답변 문장도 고치세요.

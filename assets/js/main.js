@@ -79,6 +79,15 @@
     $$('[data-dl-link]').forEach((a) => {
       a.href = main.file + '?v=' + encodeURIComponent(R.commit);
       a.download = String(main.file).split('/').pop();
+      a.removeAttribute('aria-disabled');
+      const label = a.querySelector('span:not(.btn__meta)');
+      if (label) setText(label, 'Windows용 다운로드');
+    });
+    $$('[data-dl-cta]').forEach((a) => {
+      a.href = '#download';
+      a.removeAttribute('aria-disabled');
+      const label = a.querySelector('span') || a;
+      setText(label, a.dataset.openLabel);
     });
     $$('[data-dl-zip]').forEach((a) => {
       a.href = R.file + '?v=' + encodeURIComponent(R.commit);

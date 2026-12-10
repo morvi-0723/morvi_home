@@ -821,9 +821,9 @@ code { font-family: var(--f-mono); font-size: .88em; }
 /* What the card offers comes from release.js: the installer (html[data-dl="setup"]), else (an older release, no
    release.js, no JS) the ZIP. */
 html:not([data-dl="setup"]) [data-for="setup"], html[data-dl="setup"] [data-for="zip"] { display: none !important; }
-/* Downloads not open yet (html[data-dl="closed"]): the button shows "곧 공개됩니다" and does nothing. */
-.btn[aria-disabled="true"] { cursor: default; opacity: .55; pointer-events: none; }
-html[data-dl="closed"] .dl__note { display: none; }
+/* Downloads not open yet (the default; main.js opens them from release.js): the buttons show "곧 공개" and do nothing. */
+.btn[aria-disabled="true"] { cursor: not-allowed; opacity: .45; pointer-events: none; }
+html:not([data-dl="setup"]):not([data-dl="zip"]) .dl__note { display: none; }
 .dl__note { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--p-3); word-break: keep-all; }
 .dl__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--p-5); font-size: 12.5px; color: var(--p-3); }
 .dl__more a { color: var(--paper); text-underline-offset: 3px; }

@@ -822,6 +822,9 @@ code { font-family: var(--f-mono); font-size: .88em; }
    release.js, no JS) the ZIP. */
 html:not([data-dl="setup"]) [data-for="setup"], html[data-dl="setup"] [data-for="zip"] { display: none !important; }
 .dl__note { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--p-3); word-break: keep-all; }
+.dl__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--p-5); font-size: 12.5px; color: var(--p-3); }
+.dl__more a { color: var(--paper); text-underline-offset: 3px; }
+.dl__more code { font: 11px var(--f-mono); color: var(--p-2); }
 .dsteps { display: grid; }
 .dsteps li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); }
 .dsteps li:first-child { border-top: 0; padding-top: 4px; }

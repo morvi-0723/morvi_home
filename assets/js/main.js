@@ -71,6 +71,14 @@
       a.href = main.file + '?v=' + encodeURIComponent(R.commit);
       a.download = String(main.file).split('/').pop();
     });
+    $$('[data-dl-zip]').forEach((a) => {
+      a.href = R.file + '?v=' + encodeURIComponent(R.commit);
+      a.download = String(R.file).split('/').pop();
+    });
+    $$('[data-rel="sha-short"]').forEach((el) => {
+      setText(el, main.sha256.slice(0, 12) + '…');
+      el.title = main.sha256;
+    });
   }
 
 

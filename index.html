@@ -16,6 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ko" href="https://morvi-0723.github.io/morvi_home/">
+<link rel="alternate" hreflang="en" href="https://morvi-0723.github.io/morvi_home/en/">
+<link rel="alternate" hreflang="x-default" href="https://morvi-0723.github.io/morvi_home/en/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -23,6 +26,24 @@
 <link rel="stylesheet" href="assets/fonts/pretendard/pretendard-subset.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
+<script>
+/* Language: a saved choice wins; otherwise the device language (Korean → this page, anything else → English). */
+(function () {
+  var KEY = 'morvi-lang', HERE = 'ko', OTHER = 'en/';
+  try {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-lang]');
+      if (a) localStorage.setItem(KEY, a.getAttribute('data-lang'));
+    });
+    var pref = localStorage.getItem(KEY);
+    if (!pref) {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      pref = /^ko\b/i.test(l) ? 'ko' : 'en';
+    }
+    if (pref !== HERE) location.replace(OTHER + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <script src="downloads/release.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
@@ -40,12 +61,14 @@
       <a href="#how">작동 방식</a>
       <a href="#learn">가르치기</a>
       <a href="#apps">지원 앱</a>
+      <a href="#case">사례</a>
       <a href="#files">파일</a>
       <a href="#skills">스킬</a>
       <a href="#safety">안전</a>
       <a href="#privacy">데이터</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
+    <div class="lang" role="group" aria-label="언어"><a class="on" href="./" data-lang="ko" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="en/" data-lang="en" hreflang="en" lang="en">EN</a></div>
   </div>
 </header>
 
@@ -94,82 +117,6 @@
 
     <div class="stage" aria-hidden="true">
       <svg class="sprite" width="0" height="0" focusable="false">
-        <!-- SAP GUI (Belize) -->
-        <symbol id="si-menu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M4 8.5h8M4 11h5" stroke="#346187"/></symbol>
-        <symbol id="si-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2B7D2B"/><path d="m4.6 8.2 2.3 2.4 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="si-save" viewBox="0 0 16 16"><path d="M2 2h10l2 2v10H2z" fill="#5E696E"/><path d="M4.5 2h6v4h-6z" fill="#fff"/><path d="M8.5 2.8h1.2v2.4H8.5z" fill="#5E696E"/><path d="M4 9h8v4.2H4z" fill="#D5DADD"/></symbol>
-        <symbol id="si-back" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3.5" fill="#2B7D2B"/><path d="M8.6 4.6 5.2 8l3.4 3.4M11.8 4.6 8.4 8l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-        <symbol id="si-exit" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="7" fill="#E78C07"/><path d="M4.6 8.6 8 5.2l3.4 3.4M4.6 11.8 8 8.4l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-        <symbol id="si-cancel" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#BB0000"/><path d="m5.2 5.2 5.6 5.6m0-5.6-5.6 5.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="si-print" viewBox="0 0 16 16"><path d="M4 1.5h8v4H4z" fill="#fff" stroke="#5E696E"/><rect x="1.5" y="5.5" width="13" height="6.5" rx="1.2" fill="#5E696E"/><path d="M4 9.5h8v5H4z" fill="#fff" stroke="#5E696E"/></symbol>
-        <symbol id="si-find" viewBox="0 0 16 16"><path d="M2.5 3h3.5v5.5H2.5zM10 3h3.5v5.5H10zM6 5.5h4v2.5H6z" fill="#5E696E"/><circle cx="4.3" cy="11" r="3.3" fill="#5E696E"/><circle cx="11.7" cy="11" r="3.3" fill="#5E696E"/><circle cx="4.3" cy="11" r="1.4" fill="#fff"/><circle cx="11.7" cy="11" r="1.4" fill="#fff"/></symbol>
-        <symbol id="si-findnext" viewBox="0 0 16 16"><use href="#si-find"/><path d="M11 1.5h4M13 -.5v4" stroke="#5E696E" stroke-width="1.4"/></symbol>
-        <symbol id="si-pfirst" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M5.5 6h5M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
-        <symbol id="si-pprev" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
-        <symbol id="si-pnext" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5.5v6m-2.5-3L8 11l2.5-2.5" fill="none" stroke="#5E696E"/></symbol>
-        <symbol id="si-plast" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5v6m-2.5-3L8 10.5l2.5-2.5m-5 4h5" fill="none" stroke="#5E696E"/></symbol>
-        <symbol id="si-session" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="m12.5.8.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9.6 2.9l2-.2z" fill="#E78C07"/></symbol>
-        <symbol id="si-link" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="M6 12.5V9.5h4.5M8.8 7.8l1.8 1.7-1.8 1.7" fill="none" stroke="#E78C07" stroke-width="1.5"/></symbol>
-        <symbol id="si-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#E78C07"/><path d="M6 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3v.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.9" r=".95" fill="#fff"/></symbol>
-        <symbol id="si-gear" viewBox="0 0 16 16"><path d="M8 1.2 9.3 3l2.2-.5.4 2.2 2 1-1 2 1 2-2 1-.4 2.2-2.2-.5L8 14.8 6.7 13l-2.2.5-.4-2.2-2-1 1-2-1-2 2-1 .4-2.2L6.7 3z" fill="#5E696E"/><circle cx="8" cy="8" r="2.4" fill="#fff"/><path d="M8 3.3v1.4M8 11.3v1.4" stroke="#E78C07" stroke-width="1.2"/></symbol>
-        <symbol id="si-tmenu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><rect x="5.5" y="5.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><path d="M7.5 8.5h5M7.5 11h3.5" stroke="#5E696E"/></symbol>
-        <symbol id="si-doc" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M9.5 1.5v3h3" fill="none" stroke="#5E696E"/></symbol>
-        <symbol id="si-otherdoc" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2.5 2.5v8.5h-8.5z" fill="#fff" stroke="#5E696E"/><path d="M6 6h8.5v8.5H6z" fill="#FCD687" stroke="#B57B11"/><path d="M8 10.3h4.5M10.8 8.6l1.7 1.7-1.7 1.7" fill="none" stroke="#5E696E" stroke-width="1.2"/></symbol>
-        <symbol id="si-checkdoc" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="4" fill="#5E696E"/><rect x="9.5" y="10.5" width="5" height="4" fill="#2B7D2B"/><rect x="1.5" y="10.5" width="5" height="4" fill="#E78C07"/><path d="M4 5.5v5M4 8h8v2.5" fill="none" stroke="#5E696E"/></symbol>
-        <symbol id="si-preview" viewBox="0 0 16 16"><path d="M2.5 1.5h7l2.5 2.5v10.5H2.5z" fill="#fff" stroke="#5E696E"/><path d="M4.5 5h4M4.5 7h5" stroke="#5E696E"/><circle cx="9.5" cy="10" r="2.3" fill="#fff" stroke="#346187" stroke-width="1.3"/><path d="m11.2 11.7 2.8 2.8" stroke="#346187" stroke-width="1.6"/></symbol>
-        <symbol id="si-info" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#346187"/><path d="M8 6.8v5" stroke="#346187" stroke-width="2"/><circle cx="8" cy="4.4" r="1.1" fill="#346187"/></symbol>
-        <symbol id="si-pers" viewBox="0 0 16 16"><circle cx="5" cy="4.5" r="2.3" fill="#5E696E"/><path d="M1 12c.4-2.6 1.9-4.2 4-4.2s3.6 1.6 4 4.2z" fill="#5E696E"/><rect x="9" y="6.5" width="6" height="8" fill="#fff" stroke="#5E696E"/><path d="M10.5 9h3M10.5 11h3M10.5 13h3" stroke="#5E696E"/></symbol>
-        <symbol id="si-cart" viewBox="0 0 22 18"><path d="M1 2h3l2.4 9.5h11L20 4.5H5" fill="none" stroke="#32363A" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 7.8h12.4M9.5 4.5v7M13 4.5v7M16.5 4.5v7" stroke="#32363A" stroke-width=".9"/><circle cx="8" cy="15" r="1.6" fill="#32363A"/><circle cx="16" cy="15" r="1.6" fill="#32363A"/></symbol>
-        <symbol id="si-collapse" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="#fff" stroke="#346187"/><path d="M4 5.5h8M4 8h5M4 10.5h8" stroke="#346187"/><path d="m10.5 7.6 1.6 1.6 1.6-1.6" fill="none" stroke="#346187"/></symbol>
-        <symbol id="si-zoom" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="#fff" stroke="#346187" stroke-width="1.5"/><path d="m10 10 4.5 4.5" stroke="#346187" stroke-width="2"/></symbol>
-        <symbol id="si-selall" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/><path d="M5.5 2.5h9v11h-9z" fill="#346187" opacity=".55"/></symbol>
-        <symbol id="si-desel" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/></symbol>
-        <symbol id="si-trash" viewBox="0 0 16 16"><path d="M3.5 4.5h9l-.8 10H4.3z" fill="#fff" stroke="#346187" stroke-width="1.2"/><path d="M2 4h12M6 2h4M6.5 7v5M9.5 7v5" stroke="#346187" stroke-width="1.2"/></symbol>
-        <symbol id="si-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
-        <symbol id="si-unlock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.5-.8" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
-        <symbol id="si-copy" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="9" height="10" fill="#fff" stroke="#346187"/><rect x="5.5" y="4.5" width="9" height="10" fill="#fff" stroke="#346187"/></symbol>
-        <symbol id="si-sortup" viewBox="0 0 16 16"><path d="M2 14.5h12M4 11.5h8M6 8.5h4" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 3.7 8 1.5l2.2 2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
-        <symbol id="si-sortdn" viewBox="0 0 16 16"><path d="M6 8.5h4M4 11.5h8M2 14.5h12" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 4.3 8 6.5l2.2-2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
-        <symbol id="si-filter" viewBox="0 0 16 16"><path d="M1.5 2.5h13l-5 6v5.5l-3-1.5v-4z" fill="#fff" stroke="#346187" stroke-width="1.3" stroke-linejoin="round"/></symbol>
-        <symbol id="si-clip" viewBox="0 0 16 16"><path d="M10.5 4.5 5.4 9.6a1.6 1.6 0 0 0 2.3 2.3l5.4-5.4a3 3 0 0 0-4.3-4.3L3.3 7.7a4.4 4.4 0 0 0 6.2 6.2l4-4" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
-        <symbol id="si-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M1.5 9h13M6 5.5v8M10.5 5.5v8" stroke="#346187" stroke-width=".8"/></symbol>
-        <!-- Microsoft Excel -->
-        <symbol id="xi-xl" viewBox="0 0 16 16"><rect x="4" y="1.5" width="11" height="13" rx="1.2" fill="#21A366"/><path d="M4 5.8h11M4 10.2h11M9.5 1.5v13" stroke="#185C37" stroke-width=".7"/><rect x="1" y="4" width="8" height="8" rx="1" fill="#107C41"/><path d="m3 6 3.5 4.5M6.5 6 3 10.5" stroke="#fff" stroke-width="1.3"/></symbol>
-        <symbol id="xi-save" viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#444" stroke-width="1.1"/><path d="M5 2.5v3.5h5.5V2.5M4.5 13.5v-4h7v4" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
-        <symbol id="xi-undo" viewBox="0 0 16 16"><path d="M3 6.5h7a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="#444" stroke-width="1.2"/><path d="M6 3.5 3 6.5l3 3" fill="none" stroke="#444" stroke-width="1.2"/></symbol>
-        <symbol id="xi-redo" viewBox="0 0 16 16"><path d="M13 6.5H6a3.5 3.5 0 0 0 0 7h4" fill="none" stroke="#9A9A9A" stroke-width="1.2"/><path d="m10 3.5 3 3-3 3" fill="none" stroke="#9A9A9A" stroke-width="1.2"/></symbol>
-        <symbol id="xi-search" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="#555" stroke-width="1.2"/><path d="m10 10 4 4" stroke="#555" stroke-width="1.2"/></symbol>
-        <symbol id="xi-comment" viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3.5 2.5V11H2z" fill="none" stroke="#333" stroke-width="1.1" stroke-linejoin="round"/></symbol>
-        <symbol id="xi-share" viewBox="0 0 16 16"><path d="M9 3.5 13 7l-4 3.5V8.5C6 8.5 4 9.5 3 12c0-4 2-6 6-6.5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></symbol>
-        <symbol id="xi-paste" viewBox="0 0 28 28"><rect x="3" y="4" width="15" height="20" rx="1.5" fill="#C4975A"/><rect x="6.5" y="2" width="8" height="4.5" rx="1" fill="#6E6E6E"/><path d="M11 10h13v16H11z" fill="#fff" stroke="#6E6E6E"/><path d="M13.5 14h8M13.5 17h8M13.5 20h6" stroke="#9A9A9A"/></symbol>
-        <symbol id="xi-cut" viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#444"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#444"/><path d="M6 10.3 11.6 1.5M10 10.3 4.4 1.5" stroke="#444"/></symbol>
-        <symbol id="xi-copy" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/><path d="M5.5 4.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/></symbol>
-        <symbol id="xi-brush" viewBox="0 0 16 16"><rect x="2" y="1.5" width="11" height="4.5" rx="1" fill="#F2C33B" stroke="#A97F0F" stroke-width=".7"/><path d="M13 3.8h1.5v4H7.5v2.5" fill="none" stroke="#444"/><rect x="6.3" y="10" width="2.4" height="5" rx=".6" fill="#444"/></symbol>
-        <symbol id="xi-border" viewBox="0 0 16 16"><path d="M2 2h12v12H2zM8 2v12M2 8h12" fill="none" stroke="#999" stroke-dasharray="1.2 1"/><path d="M2 14h12" stroke="#222" stroke-width="1.6"/></symbol>
-        <symbol id="xi-fill" viewBox="0 0 16 16"><path d="m7 1.8 5 5-4.5 4.5-5-5z" fill="#fff" stroke="#444"/><path d="M12.5 8.5c.8 1.2 1.2 2 1.2 2.5a1.2 1.2 0 0 1-2.4 0c0-.5.4-1.3 1.2-2.5z" fill="#444"/><rect x="1" y="12.8" width="14" height="2.6" fill="#FFD43B"/></symbol>
-        <symbol id="xi-atop" viewBox="0 0 16 16"><path d="M2 2.5h12M5 5.5h6M5 8.5h6" stroke="#444" stroke-width="1.2"/></symbol>
-        <symbol id="xi-amid" viewBox="0 0 16 16"><path d="M2 8h12M5 5.2h6M5 10.8h6" stroke="#444" stroke-width="1.2"/></symbol>
-        <symbol id="xi-abot" viewBox="0 0 16 16"><path d="M2 13.5h12M5 7.5h6M5 10.5h6" stroke="#444" stroke-width="1.2"/></symbol>
-        <symbol id="xi-orient" viewBox="0 0 16 16"><path d="m3 13 9-9M9 4h3v3" fill="none" stroke="#444" stroke-width="1.1"/><text x="2" y="8" font-size="6.5" font-family="Segoe UI" fill="#444">ab</text></symbol>
-        <symbol id="xi-wrap" viewBox="0 0 16 16"><path d="M2 3.5h12M2 7.5h10a2 2 0 0 1 0 4H8m1.5-1.6L8 11.5l1.5 1.6M2 11.5h3.5" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
-        <symbol id="xi-aleft" viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
-        <symbol id="xi-acenter" viewBox="0 0 16 16"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
-        <symbol id="xi-aright" viewBox="0 0 16 16"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M6 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
-        <symbol id="xi-indent" viewBox="0 0 16 16"><path d="M7 3.5h7M7 6.5h7M7 9.5h7M7 12.5h7M2 6l2.5 2L2 10" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
-        <symbol id="xi-merge" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" fill="#fff" stroke="#444"/><path d="M3.5 8h9M5 6.3 3.3 8 5 9.7M11 6.3 12.7 8 11 9.7" fill="none" stroke="#2B7CD3" stroke-width="1.1"/></symbol>
-        <symbol id="xi-decup" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">←.0</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">.00</text></symbol>
-        <symbol id="xi-decdn" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">.00</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">→.0</text></symbol>
-        <symbol id="xi-cond" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h13M1.5 10.5h13M6 1.5v13" stroke="#666" stroke-width=".7"/><rect x="7" y="2.5" width="6.5" height="2.6" fill="#E74856"/><rect x="7" y="7" width="4" height="2.6" fill="#2B7CD3"/><rect x="7" y="11.5" width="5.5" height="2.2" fill="#21A366"/></symbol>
-        <symbol id="xi-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#666"/><path d="M1.5 2.5h13v3h-13z" fill="#2B7CD3"/><path d="M1.5 8.5h13M1.5 11h13M6 5.5v8M10.5 5.5v8" stroke="#8AB4E8" stroke-width=".8"/></symbol>
-        <symbol id="xi-cellstyle" viewBox="0 0 16 16"><rect x="1.5" y="2" width="6" height="5" fill="#FFC7CE" stroke="#666" stroke-width=".6"/><rect x="8.5" y="2" width="6" height="5" fill="#C6EFCE" stroke="#666" stroke-width=".6"/><rect x="1.5" y="9" width="6" height="5" fill="#FFEB9C" stroke="#666" stroke-width=".6"/><rect x="8.5" y="9" width="6" height="5" fill="#BDD7EE" stroke="#666" stroke-width=".6"/></symbol>
-        <symbol id="xi-insert" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#21A366"/><path d="M12 9.8v3.4M10.3 11.5h3.4" stroke="#fff" stroke-width="1.1"/></symbol>
-        <symbol id="xi-delete" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#D13438"/><path d="m10.8 10.3 2.4 2.4m0-2.4-2.4 2.4" stroke="#fff" stroke-width="1.1"/></symbol>
-        <symbol id="xi-format" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><rect x="9" y="8.5" width="6" height="6" fill="#fff" stroke="#2B7CD3"/><path d="M12 8.5v6M9 11.5h6" stroke="#2B7CD3" stroke-width=".8"/></symbol>
-        <symbol id="xi-filld" viewBox="0 0 16 16"><rect x="2" y="1.5" width="12" height="13" fill="#fff" stroke="#666"/><path d="M8 4v7m-3-3 3 3 3-3" fill="none" stroke="#2B7CD3" stroke-width="1.3"/></symbol>
-        <symbol id="xi-erase" viewBox="0 0 16 16"><path d="m6 13.5-4-4 6.5-6.5 5.5 5.5-4.5 5z" fill="#fff" stroke="#444"/><path d="m4.5 7 5.5 5.5" stroke="#444"/><path d="M2 9.5 6 13.5" stroke="#E74856" stroke-width="2"/></symbol>
-        <symbol id="xi-sort" viewBox="0 0 28 28"><text x="2" y="11" font-size="9" font-weight="700" font-family="Segoe UI" fill="#2B7CD3">A</text><text x="2" y="23" font-size="9" font-weight="700" font-family="Segoe UI" fill="#444">Z</text><path d="M11.5 5v17m-2.5-2.5 2.5 2.5 2.5-2.5" fill="none" stroke="#444" stroke-width="1.3"/><path d="M15 6h11l-4.3 5.5v7l-2.4-1.3v-5.7z" fill="#fff" stroke="#444" stroke-width="1.2" stroke-linejoin="round"/></symbol>
-        <symbol id="xi-findsel" viewBox="0 0 28 28"><circle cx="11.5" cy="11.5" r="7" fill="#fff" stroke="#444" stroke-width="1.6"/><path d="m16.5 16.5 8 8" stroke="#444" stroke-width="2.4"/></symbol>
-      </svg>      <svg class="sprite" width="0" height="0" focusable="false">
         <!-- SAP GUI (Belize) -->
         <symbol id="si-menu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M4 8.5h8M4 11h5" stroke="#346187"/></symbol>
         <symbol id="si-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2B7D2B"/><path d="m4.6 8.2 2.3 2.4 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -523,11 +470,42 @@
   </div>
 </section>
 
-<!-- 04 MULTI-APP -->
+<!-- 04 CASE: a floor plan in AutoCAD from one sentence -->
+<section class="sec sec--dark sec--case" id="case" data-theme="dark" aria-labelledby="case-title">
+  <div class="wrap case">
+    <div class="case__copy">
+      <p class="kicker rv"><span class="dot"></span>04 — 실제 사례</p>
+      <h2 class="h-sec rv" id="case-title">한 문장으로<br>18평 평면도까지.</h2>
+      <p class="lead lead--dark rv">AutoCAD 창을 영역에 놓고 한 문장으로 부탁했습니다. morvi는 AutoCAD 명령줄에 직접 입력해 벽, 문, 창, 가구, 치수를 그렸습니다.</p>
+      <p class="case__ask rv"><span class="case__ask-who">요청</span>방2개 거실1 화장실1 주방있는 집 설계해줘 18평 치수까지 다 넣어.</p>
+      <ul class="ticks ticks--dark">
+        <li class="rv">도면층을 나눠 그립니다. 예: 문은 A-DOOR, 창은 A-WINDOW, 가구는 A-FURN.</li>
+        <li class="rv">실마다 이름, 크기, 면적을 씁니다. 예: 방 1 3300 × 3100, 10.23㎡.</li>
+        <li class="rv">전체, 실내, 개구부 치수를 모두 넣습니다.</li>
+      </ul>
+      <dl class="case__facts rv">
+        <div><dt>전체 크기</dt><dd>8,500 × 7,000 mm</dd></div>
+        <div><dt>면적</dt><dd>59.5㎡ ≈ 18평</dd></div>
+        <div><dt>구성</dt><dd>방 2 · 거실 1 · 화장실 1 · 주방</dd></div>
+      </dl>
+    </div>
+    <figure class="case__fig rv">
+      <a class="case__shot" href="assets/cases/acad-floorplan.webp" target="_blank" rel="noopener">
+        <img src="assets/cases/acad-floorplan.webp" width="1659" height="1421" loading="lazy" decoding="async" alt="AutoCAD에 그린 18평 주택 평면도. 방 1(3300 × 3100), 방 2(2700 × 3100), 화장실(1900 × 2300), 현관, 거실, 주방·식당과 가구, 전체 치수 8500 × 7000이 있습니다.">
+      </a>
+      <div class="case__log">
+        <p class="case__log-t"><i></i>morvi 작업 기록</p>
+        <img src="assets/cases/acad-steps.webp" width="896" height="588" loading="lazy" decoding="async" alt="morvi의 작업 단계 기록. AutoLISP 함수 정의, 도면층(A-DOOR, A-FURN) 명령, Enter 키 입력이 차례로 보입니다.">
+      </div>
+      <figcaption class="case__cap">실제 작업 화면 · AutoCAD 2027 · 결과 도면과 morvi의 단계 기록</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- 05 MULTI-APP -->
 <section class="sec sec--multi" id="multi" data-theme="light" aria-labelledby="multi-title">
   <div class="wrap multi">
     <div class="multi__copy">
-      <p class="kicker rv"><span class="dot"></span>04 — 여러 앱</p>
+      <p class="kicker rv"><span class="dot"></span>05 — 여러 앱</p>
       <h2 class="h-sec rv" id="multi-title">앱을 오가는 일도<br>한 번에 맡기세요.</h2>
       <p class="lead rv">Excel을 보며 SAP에 입력하고, 사양서를 보며 AutoCAD 도면을 채웁니다. AI가 필요한 앱을 오가며 일합니다.</p>
       <ul class="ticks">
@@ -595,10 +573,10 @@
   </div>
 </section>
 
-<!-- 05 FILES: read files, make documents, upload -->
+<!-- 06 FILES: read files, make documents, upload -->
 <section class="sec sec--files" id="files" data-theme="light" aria-labelledby="files-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>05 — 파일과 문서</p>
+    <p class="kicker rv"><span class="dot"></span>06 — 파일과 문서</p>
     <h2 class="h-display words" id="files-title">파일을 건네고, 결과는 파일로 받으세요.</h2>
     <p class="lead rv">PDF, 엑셀, 워드를 그대로 건네세요. 필요한 부분만 골라 앱과 웹에 올리고, 한 일은 보고서로 남깁니다.</p>
 
@@ -629,10 +607,10 @@
   </div>
 </section>
 
-<!-- 06 SKILLS: the built-in skills (cards from downloads/skills/index.json) and what a skill gives -->
+<!-- 07 SKILLS: the built-in skills (cards from downloads/skills/index.json) and what a skill gives -->
 <section class="sec sec--skills" id="skills" data-theme="light" aria-labelledby="skills-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>06 — 앱 스킬</p>
+    <p class="kicker rv"><span class="dot"></span>07 — 앱 스킬</p>
     <h2 class="h-display words" id="skills-title">자주 쓰는 앱은, 이미 익혀 두었습니다.</h2>
     <p class="lead rv">Office부터 카카오톡, 네이버, 쿠팡까지. 앱마다 쓰는 요령을 알고 시작하니 더 빠르고 정확합니다.</p>
 
@@ -655,10 +633,10 @@
   </div>
 </section>
 
-<!-- 07 SAFETY -->
+<!-- 08 SAFETY -->
 <section class="sec sec--dark sec--safety" id="safety" data-theme="dark" aria-labelledby="safety-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>07 — 안전</p>
+    <p class="kicker rv"><span class="dot"></span>08 — 안전</p>
     <h2 class="h-display words words--dark" id="safety-title">되돌릴 수 없는 일 앞에서는 먼저 묻습니다.</h2>
     <p class="lead lead--dark rv">메시지 보내기, 게시, 결제, 삭제. morvi는 이런 동작 직전에 멈추고, 어디에 무엇을 하려는지 보여 줍니다.</p>
 
@@ -684,10 +662,10 @@
   </div>
 </section>
 
-<!-- 08 TOGETHER -->
+<!-- 09 TOGETHER -->
 <section class="sec sec--together" id="together" data-theme="light" aria-labelledby="together-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>08 — 함께 쓰기</p>
+    <p class="kicker rv"><span class="dot"></span>09 — 함께 쓰기</p>
     <h2 class="h-display words" id="together-title">AI가 일하는 동안, 당신도 일합니다.</h2>
     <p class="lead rv">다른 창에서 하던 일을 계속하세요. morvi는 당신의 입력이 잠깐 멈춘 틈에 앱을 앞으로 가져와 조작합니다. 그다음 쓰던 창을 다시 앞으로 돌려줍니다.</p>
 
@@ -723,10 +701,10 @@
   </div>
 </section>
 
-<!-- 09 DETAILS -->
+<!-- 10 DETAILS -->
 <section class="sec sec--details" id="details" data-theme="light" aria-labelledby="details-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>09 — 디테일</p>
+    <p class="kicker rv"><span class="dot"></span>10 — 디테일</p>
     <h2 class="h-sec rv" id="details-title">작은 부분까지 챙겼습니다.</h2>
     <div class="bento">
       <article class="card bx bx--img rv" style="--i:0">
@@ -809,10 +787,10 @@
   </div>
 </section>
 
-<!-- 10 PRIVACY -->
+<!-- 11 PRIVACY -->
 <section class="sec sec--dark sec--privacy" id="privacy" data-theme="dark" aria-labelledby="privacy-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>10 — 데이터</p>
+    <p class="kicker rv"><span class="dot"></span>11 — 데이터</p>
     <h2 class="h-display words words--dark" id="privacy-title">내 Azure로, 내 계정으로.</h2>
     <p class="lead lead--dark rv">morvi는 지시와 화면을 사용자가 연결한 Azure OpenAI 리소스로만 보냅니다.</p>
 
@@ -831,10 +809,10 @@
   </div>
 </section>
 
-<!-- 11 DOWNLOAD -->
+<!-- 12 DOWNLOAD -->
 <section class="sec sec--download" id="download" data-theme="light" aria-labelledby="download-title">
   <div class="wrap">
-    <p class="kicker rv"><span class="dot"></span>11 — 시작하기</p>
+    <p class="kicker rv"><span class="dot"></span>12 — 시작하기</p>
     <h2 class="h-display words" id="download-title">지금, 첫 앱을 맡겨 보세요.</h2>
 
     <div class="dl">
@@ -880,7 +858,7 @@
 <section class="sec sec--faq" id="faq" data-theme="light" aria-labelledby="faq-title">
   <div class="wrap faq">
     <div class="faq__head">
-      <p class="kicker rv"><span class="dot"></span>12 — 자주 묻는 질문</p>
+      <p class="kicker rv"><span class="dot"></span>13 — 자주 묻는 질문</p>
       <h2 class="h-sec rv" id="faq-title">궁금한 점</h2>
     </div>
     <div class="faq__list">

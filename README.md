@@ -248,4 +248,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-release.ps
 - Excel 화면은 Microsoft 365 Excel을 본떴습니다: 제목 표시줄(자동 저장, 검색), 리본(홈 탭), 수식 입력줄, 표 서식이 있는 시트, 시트 탭, 상태 표시줄(선택 범위의 평균·개수·합계). 리본은 창 너비에 맞는 그룹만 보입니다.
 - 아이콘은 `index.html`의 SVG 스프라이트(`#si-*`: SAP, `#xi-*`: Excel)에 있습니다.
 - 스크롤 연출의 길이는 `style.css`의 `--story-h`입니다(기본 470vh, 터치 화면 400vh).
+- "04 실제 사례"는 AutoCAD 실제 작업 화면입니다. 이미지는 `assets/cases/`에 있습니다(WebP). 사례를 더하면 섹션 번호(kicker)와 HTML 주석 번호를 모두 다시 맞추세요.
+- 영어 페이지는 `en/index.html`입니다. 구조(클래스, data-* 속성)는 `index.html`과 같고 글만 다릅니다. 한국어 문구를 바꾸면 영어 페이지도 같이 고치세요.
+- JS가 쓰는 글(데모의 Excel·SAP 값, 채팅 상태, 스킬 설명)은 `main.js`의 `L('한국어', 'English')`와 `SKILL_EN`에 있습니다. 페이지 언어는 `<html lang>`으로 정합니다.
+- 언어 선택: 저장된 선택(`localStorage`의 `morvi-lang`)이 먼저입니다. 저장된 선택이 없으면 단말의 첫 번째 언어가 한국어일 때 한국어, 그 밖에는 영어 페이지로 갑니다. 머리글의 `한국어 | EN` 버튼으로 바꾸면 선택이 저장됩니다.
 - "여러 앱" 섹션의 예시는 Excel 사양서의 값을 AutoCAD 도면의 블록 속성에 넣는 일입니다.

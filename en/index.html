@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>morvi — The Windows AI that works your way</title>
+<meta name="description" content="Hand work to morvi and teach it the order and rules you follow in Windows apps. A method you have checked and saved can be reused on your next task.">
+<meta name="theme-color" content="#13211C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="morvi">
+<meta property="og:title" content="morvi — The Windows AI that works your way">
+<meta property="og:description" content="Hand work to morvi and teach it the order and rules you follow in Windows apps. A method you have checked and saved can be reused on your next task.">
+<meta property="og:url" content="https://morvi-0723.github.io/morvi_home/en/">
+<meta property="og:image" content="https://morvi-0723.github.io/morvi_home/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ko" href="https://morvi-0723.github.io/morvi_home/">
+<link rel="alternate" hreflang="en" href="https://morvi-0723.github.io/morvi_home/en/">
+<link rel="alternate" hreflang="x-default" href="https://morvi-0723.github.io/morvi_home/en/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/pretendard/pretendard-subset.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<script>
+/* Language: a saved choice wins; otherwise the device language (English → this page, Korean → the Korean page). */
+(function () {
+  var KEY = 'morvi-lang', HERE = 'en', OTHER = '../';
+  try {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-lang]');
+      if (a) localStorage.setItem(KEY, a.getAttribute('data-lang'));
+    });
+    var pref = localStorage.getItem(KEY);
+    if (!pref) {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      pref = /^ko\b/i.test(l) ? 'ko' : 'en';
+    }
+    if (pref !== HERE) location.replace(OTHER + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
+<script src="../downloads/release.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-theme="dark">
+  <div class="nav__in">
+    <a class="lockup" href="#top" aria-label="morvi, back to top">
+      <img class="lockup__icon lockup__icon--paper" src="../assets/brand/morvi-icon-paper.svg" alt="" width="28" height="28">
+      <img class="lockup__icon lockup__icon--night" src="../assets/brand/morvi-icon-night.svg" alt="" width="28" height="28">
+      <span class="wordmark">morvi</span>
+    </a>
+    <nav class="nav__links" aria-label="Main menu">
+      <a href="#how">How it works</a>
+      <a href="#learn">Teach</a>
+      <a href="#apps">Apps</a>
+      <a href="#case">Case study</a>
+      <a href="#files">Files</a>
+      <a href="#skills">Skills</a>
+      <a href="#safety">Safety</a>
+      <a href="#privacy">Data</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="../" data-lang="ko" hreflang="ko" lang="ko">한국어</a><a class="on" href="./" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 STORY: hero → the icon's two windows become the app → Dock it, say it, watch it work. -->
+<section class="story" id="top" data-theme="dark" aria-labelledby="hero-title">
+  <span class="anchor anchor--how" id="how" aria-hidden="true"></span>
+  <div class="story__pin">
+    <div class="wall" aria-hidden="true"></div>
+
+    <div class="hero">
+      <div class="hero__arches" aria-hidden="true">
+        <span class="hero__glow hero__glow--l"></span>
+        <span class="hero__glow hero__glow--r"></span>
+        <span class="slot slot--l"></span>
+        <span class="slot slot--r"></span>
+        <span class="hero__floor"></span>
+      </div>
+      <h1 class="hero__title" id="hero-title">
+        <span class="wordmark hero__wm">morvi</span>
+        <span class="hero__tag">The AI that works the way you taught it.</span>
+      </h1>
+      <p class="hero__lead">Hand off work in your Windows apps, and tell morvi the order and rules to follow.<br class="br-wide"> A method you have checked and saved can be reused on your next task.</p>
+      <p class="hero__meta mono"><span>Windows 11</span><span data-rel="version">v0.9.1</span><span>Azure OpenAI</span></p>
+    </div>
+    <p class="scrollhint mono" aria-hidden="true"><span>Scroll</span><i></i></p>
+
+    <div class="arch arch--l" aria-hidden="true"><i class="arch__fill"></i><i class="arch__final"></i><i class="arch__shade"></i></div>
+    <div class="arch arch--r" aria-hidden="true"><i class="arch__fill"></i><i class="arch__final"></i><i class="arch__shade"></i></div>
+
+    <div class="chap" aria-hidden="true">
+      <p class="chap__kicker mono"><span class="dot"></span><span data-chap-num>01</span> / 03 — How it works · Demo</p>
+      <p class="chap__line"><span class="w" data-w="1">Dock it,</span> <span class="w" data-w="2">say it,</span> <span class="w" data-w="3">watch it work.</span></p>
+      <div class="chap__descs">
+        <p class="chap__desc" data-d="1">Drag each app window you want to control into the region on the left. A docked app becomes a tab. Dock SAP, then Excel, and you have two tabs.</p>
+        <p class="chap__desc" data-d="2">Type what you want done in the chat on the right. Write it the way you would say it.</p>
+        <p class="chap__desc" data-d="3">The AI moves between apps, reads the screen, and types with the real mouse and keyboard. It shows each step as it goes.</p>
+      </div>
+    </div>
+    <ol class="sr-only">
+      <li>Dock: drag each app window you want to control into the region on the left. A docked app becomes a tab. Example: dock the SAP Create Purchase Order window first, then the Excel window with purchase-orders.xlsx open.</li>
+      <li>Say: write what you want done in the chat on the right. Example: "Put the order list in Excel into an SAP purchase order"</li>
+      <li>Watch it work: the AI reads 4 order items in Excel, switches to the SAP tab, and enters the vendor and the 4 items. It asks you before it saves.</li>
+    </ol>
+
+    <div class="stage" aria-hidden="true">
+      <svg class="sprite" width="0" height="0" focusable="false">
+        <!-- SAP GUI (Belize) -->
+        <symbol id="si-menu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M4 8.5h8M4 11h5" stroke="#346187"/></symbol>
+        <symbol id="si-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2B7D2B"/><path d="m4.6 8.2 2.3 2.4 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="si-save" viewBox="0 0 16 16"><path d="M2 2h10l2 2v10H2z" fill="#5E696E"/><path d="M4.5 2h6v4h-6z" fill="#fff"/><path d="M8.5 2.8h1.2v2.4H8.5z" fill="#5E696E"/><path d="M4 9h8v4.2H4z" fill="#D5DADD"/></symbol>
+        <symbol id="si-back" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3.5" fill="#2B7D2B"/><path d="M8.6 4.6 5.2 8l3.4 3.4M11.8 4.6 8.4 8l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="si-exit" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="7" fill="#E78C07"/><path d="M4.6 8.6 8 5.2l3.4 3.4M4.6 11.8 8 8.4l3.4 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="si-cancel" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#BB0000"/><path d="m5.2 5.2 5.6 5.6m0-5.6-5.6 5.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="si-print" viewBox="0 0 16 16"><path d="M4 1.5h8v4H4z" fill="#fff" stroke="#5E696E"/><rect x="1.5" y="5.5" width="13" height="6.5" rx="1.2" fill="#5E696E"/><path d="M4 9.5h8v5H4z" fill="#fff" stroke="#5E696E"/></symbol>
+        <symbol id="si-find" viewBox="0 0 16 16"><path d="M2.5 3h3.5v5.5H2.5zM10 3h3.5v5.5H10zM6 5.5h4v2.5H6z" fill="#5E696E"/><circle cx="4.3" cy="11" r="3.3" fill="#5E696E"/><circle cx="11.7" cy="11" r="3.3" fill="#5E696E"/><circle cx="4.3" cy="11" r="1.4" fill="#fff"/><circle cx="11.7" cy="11" r="1.4" fill="#fff"/></symbol>
+        <symbol id="si-findnext" viewBox="0 0 16 16"><use href="#si-find"/><path d="M11 1.5h4M13 -.5v4" stroke="#5E696E" stroke-width="1.4"/></symbol>
+        <symbol id="si-pfirst" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M5.5 6h5M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-pprev" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 6v6m-2.5-3L8 6.5 10.5 9" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-pnext" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5.5v6m-2.5-3L8 11l2.5-2.5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-plast" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M8 5v6m-2.5-3L8 10.5l2.5-2.5m-5 4h5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-session" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="m12.5.8.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9.6 2.9l2-.2z" fill="#E78C07"/></symbol>
+        <symbol id="si-link" viewBox="0 0 16 16"><rect x="1.5" y="3" width="12" height="10.5" fill="#fff" stroke="#5E696E"/><path d="M1.5 5.5h12" stroke="#5E696E" stroke-width="2"/><path d="M6 12.5V9.5h4.5M8.8 7.8l1.8 1.7-1.8 1.7" fill="none" stroke="#E78C07" stroke-width="1.5"/></symbol>
+        <symbol id="si-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#E78C07"/><path d="M6 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3v.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.9" r=".95" fill="#fff"/></symbol>
+        <symbol id="si-gear" viewBox="0 0 16 16"><path d="M8 1.2 9.3 3l2.2-.5.4 2.2 2 1-1 2 1 2-2 1-.4 2.2-2.2-.5L8 14.8 6.7 13l-2.2.5-.4-2.2-2-1 1-2-1-2 2-1 .4-2.2L6.7 3z" fill="#5E696E"/><circle cx="8" cy="8" r="2.4" fill="#fff"/><path d="M8 3.3v1.4M8 11.3v1.4" stroke="#E78C07" stroke-width="1.2"/></symbol>
+        <symbol id="si-tmenu" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><rect x="5.5" y="5.5" width="9" height="8" fill="#fff" stroke="#5E696E"/><path d="M7.5 8.5h5M7.5 11h3.5" stroke="#5E696E"/></symbol>
+        <symbol id="si-doc" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5E696E"/><path d="M9.5 1.5v3h3" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-otherdoc" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2.5 2.5v8.5h-8.5z" fill="#fff" stroke="#5E696E"/><path d="M6 6h8.5v8.5H6z" fill="#FCD687" stroke="#B57B11"/><path d="M8 10.3h4.5M10.8 8.6l1.7 1.7-1.7 1.7" fill="none" stroke="#5E696E" stroke-width="1.2"/></symbol>
+        <symbol id="si-checkdoc" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="4" fill="#5E696E"/><rect x="9.5" y="10.5" width="5" height="4" fill="#2B7D2B"/><rect x="1.5" y="10.5" width="5" height="4" fill="#E78C07"/><path d="M4 5.5v5M4 8h8v2.5" fill="none" stroke="#5E696E"/></symbol>
+        <symbol id="si-preview" viewBox="0 0 16 16"><path d="M2.5 1.5h7l2.5 2.5v10.5H2.5z" fill="#fff" stroke="#5E696E"/><path d="M4.5 5h4M4.5 7h5" stroke="#5E696E"/><circle cx="9.5" cy="10" r="2.3" fill="#fff" stroke="#346187" stroke-width="1.3"/><path d="m11.2 11.7 2.8 2.8" stroke="#346187" stroke-width="1.6"/></symbol>
+        <symbol id="si-info" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#346187"/><path d="M8 6.8v5" stroke="#346187" stroke-width="2"/><circle cx="8" cy="4.4" r="1.1" fill="#346187"/></symbol>
+        <symbol id="si-pers" viewBox="0 0 16 16"><circle cx="5" cy="4.5" r="2.3" fill="#5E696E"/><path d="M1 12c.4-2.6 1.9-4.2 4-4.2s3.6 1.6 4 4.2z" fill="#5E696E"/><rect x="9" y="6.5" width="6" height="8" fill="#fff" stroke="#5E696E"/><path d="M10.5 9h3M10.5 11h3M10.5 13h3" stroke="#5E696E"/></symbol>
+        <symbol id="si-cart" viewBox="0 0 22 18"><path d="M1 2h3l2.4 9.5h11L20 4.5H5" fill="none" stroke="#32363A" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.2 7.8h12.4M9.5 4.5v7M13 4.5v7M16.5 4.5v7" stroke="#32363A" stroke-width=".9"/><circle cx="8" cy="15" r="1.6" fill="#32363A"/><circle cx="16" cy="15" r="1.6" fill="#32363A"/></symbol>
+        <symbol id="si-collapse" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="#fff" stroke="#346187"/><path d="M4 5.5h8M4 8h5M4 10.5h8" stroke="#346187"/><path d="m10.5 7.6 1.6 1.6 1.6-1.6" fill="none" stroke="#346187"/></symbol>
+        <symbol id="si-zoom" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="#fff" stroke="#346187" stroke-width="1.5"/><path d="m10 10 4.5 4.5" stroke="#346187" stroke-width="2"/></symbol>
+        <symbol id="si-selall" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/><path d="M5.5 2.5h9v11h-9z" fill="#346187" opacity=".55"/></symbol>
+        <symbol id="si-desel" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 6h13M1.5 9.5h13M5.5 2.5v11" stroke="#346187"/></symbol>
+        <symbol id="si-trash" viewBox="0 0 16 16"><path d="M3.5 4.5h9l-.8 10H4.3z" fill="#fff" stroke="#346187" stroke-width="1.2"/><path d="M2 4h12M6 2h4M6.5 7v5M9.5 7v5" stroke="#346187" stroke-width="1.2"/></symbol>
+        <symbol id="si-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
+        <symbol id="si-unlock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1" fill="#346187"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.5-.8" fill="none" stroke="#346187" stroke-width="1.5"/></symbol>
+        <symbol id="si-copy" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="9" height="10" fill="#fff" stroke="#346187"/><rect x="5.5" y="4.5" width="9" height="10" fill="#fff" stroke="#346187"/></symbol>
+        <symbol id="si-sortup" viewBox="0 0 16 16"><path d="M2 14.5h12M4 11.5h8M6 8.5h4" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 3.7 8 1.5l2.2 2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-sortdn" viewBox="0 0 16 16"><path d="M6 8.5h4M4 11.5h8M2 14.5h12" stroke="#346187" stroke-width="1.4"/><path d="M8 1.5v5M5.8 4.3 8 6.5l2.2-2.2" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-filter" viewBox="0 0 16 16"><path d="M1.5 2.5h13l-5 6v5.5l-3-1.5v-4z" fill="#fff" stroke="#346187" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="si-clip" viewBox="0 0 16 16"><path d="M10.5 4.5 5.4 9.6a1.6 1.6 0 0 0 2.3 2.3l5.4-5.4a3 3 0 0 0-4.3-4.3L3.3 7.7a4.4 4.4 0 0 0 6.2 6.2l4-4" fill="none" stroke="#346187" stroke-width="1.3"/></symbol>
+        <symbol id="si-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#346187"/><path d="M1.5 5.5h13" stroke="#346187" stroke-width="2"/><path d="M1.5 9h13M6 5.5v8M10.5 5.5v8" stroke="#346187" stroke-width=".8"/></symbol>
+        <!-- Microsoft Excel -->
+        <symbol id="xi-xl" viewBox="0 0 16 16"><rect x="4" y="1.5" width="11" height="13" rx="1.2" fill="#21A366"/><path d="M4 5.8h11M4 10.2h11M9.5 1.5v13" stroke="#185C37" stroke-width=".7"/><rect x="1" y="4" width="8" height="8" rx="1" fill="#107C41"/><path d="m3 6 3.5 4.5M6.5 6 3 10.5" stroke="#fff" stroke-width="1.3"/></symbol>
+        <symbol id="xi-save" viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#444" stroke-width="1.1"/><path d="M5 2.5v3.5h5.5V2.5M4.5 13.5v-4h7v4" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-undo" viewBox="0 0 16 16"><path d="M3 6.5h7a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="#444" stroke-width="1.2"/><path d="M6 3.5 3 6.5l3 3" fill="none" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-redo" viewBox="0 0 16 16"><path d="M13 6.5H6a3.5 3.5 0 0 0 0 7h4" fill="none" stroke="#9A9A9A" stroke-width="1.2"/><path d="m10 3.5 3 3-3 3" fill="none" stroke="#9A9A9A" stroke-width="1.2"/></symbol>
+        <symbol id="xi-search" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="#555" stroke-width="1.2"/><path d="m10 10 4 4" stroke="#555" stroke-width="1.2"/></symbol>
+        <symbol id="xi-comment" viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3.5 2.5V11H2z" fill="none" stroke="#333" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-share" viewBox="0 0 16 16"><path d="M9 3.5 13 7l-4 3.5V8.5C6 8.5 4 9.5 3 12c0-4 2-6 6-6.5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-paste" viewBox="0 0 28 28"><rect x="3" y="4" width="15" height="20" rx="1.5" fill="#C4975A"/><rect x="6.5" y="2" width="8" height="4.5" rx="1" fill="#6E6E6E"/><path d="M11 10h13v16H11z" fill="#fff" stroke="#6E6E6E"/><path d="M13.5 14h8M13.5 17h8M13.5 20h6" stroke="#9A9A9A"/></symbol>
+        <symbol id="xi-cut" viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#444"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#444"/><path d="M6 10.3 11.6 1.5M10 10.3 4.4 1.5" stroke="#444"/></symbol>
+        <symbol id="xi-copy" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/><path d="M5.5 4.5h6l2 2v8h-8z" fill="#fff" stroke="#444"/></symbol>
+        <symbol id="xi-brush" viewBox="0 0 16 16"><rect x="2" y="1.5" width="11" height="4.5" rx="1" fill="#F2C33B" stroke="#A97F0F" stroke-width=".7"/><path d="M13 3.8h1.5v4H7.5v2.5" fill="none" stroke="#444"/><rect x="6.3" y="10" width="2.4" height="5" rx=".6" fill="#444"/></symbol>
+        <symbol id="xi-border" viewBox="0 0 16 16"><path d="M2 2h12v12H2zM8 2v12M2 8h12" fill="none" stroke="#999" stroke-dasharray="1.2 1"/><path d="M2 14h12" stroke="#222" stroke-width="1.6"/></symbol>
+        <symbol id="xi-fill" viewBox="0 0 16 16"><path d="m7 1.8 5 5-4.5 4.5-5-5z" fill="#fff" stroke="#444"/><path d="M12.5 8.5c.8 1.2 1.2 2 1.2 2.5a1.2 1.2 0 0 1-2.4 0c0-.5.4-1.3 1.2-2.5z" fill="#444"/><rect x="1" y="12.8" width="14" height="2.6" fill="#FFD43B"/></symbol>
+        <symbol id="xi-atop" viewBox="0 0 16 16"><path d="M2 2.5h12M5 5.5h6M5 8.5h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-amid" viewBox="0 0 16 16"><path d="M2 8h12M5 5.2h6M5 10.8h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-abot" viewBox="0 0 16 16"><path d="M2 13.5h12M5 7.5h6M5 10.5h6" stroke="#444" stroke-width="1.2"/></symbol>
+        <symbol id="xi-orient" viewBox="0 0 16 16"><path d="m3 13 9-9M9 4h3v3" fill="none" stroke="#444" stroke-width="1.1"/><text x="2" y="8" font-size="6.5" font-family="Segoe UI" fill="#444">ab</text></symbol>
+        <symbol id="xi-wrap" viewBox="0 0 16 16"><path d="M2 3.5h12M2 7.5h10a2 2 0 0 1 0 4H8m1.5-1.6L8 11.5l1.5 1.6M2 11.5h3.5" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-aleft" viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-acenter" viewBox="0 0 16 16"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-aright" viewBox="0 0 16 16"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M6 12.5h8" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-indent" viewBox="0 0 16 16"><path d="M7 3.5h7M7 6.5h7M7 9.5h7M7 12.5h7M2 6l2.5 2L2 10" fill="none" stroke="#444" stroke-width="1.1"/></symbol>
+        <symbol id="xi-merge" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" fill="#fff" stroke="#444"/><path d="M3.5 8h9M5 6.3 3.3 8 5 9.7M11 6.3 12.7 8 11 9.7" fill="none" stroke="#2B7CD3" stroke-width="1.1"/></symbol>
+        <symbol id="xi-decup" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">←.0</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">.00</text></symbol>
+        <symbol id="xi-decdn" viewBox="0 0 16 16"><text x="0" y="7" font-size="6" font-family="Segoe UI" fill="#444">.00</text><text x="1" y="14" font-size="6" font-family="Segoe UI" fill="#444">→.0</text></symbol>
+        <symbol id="xi-cond" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h13M1.5 10.5h13M6 1.5v13" stroke="#666" stroke-width=".7"/><rect x="7" y="2.5" width="6.5" height="2.6" fill="#E74856"/><rect x="7" y="7" width="4" height="2.6" fill="#2B7CD3"/><rect x="7" y="11.5" width="5.5" height="2.2" fill="#21A366"/></symbol>
+        <symbol id="xi-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#666"/><path d="M1.5 2.5h13v3h-13z" fill="#2B7CD3"/><path d="M1.5 8.5h13M1.5 11h13M6 5.5v8M10.5 5.5v8" stroke="#8AB4E8" stroke-width=".8"/></symbol>
+        <symbol id="xi-cellstyle" viewBox="0 0 16 16"><rect x="1.5" y="2" width="6" height="5" fill="#FFC7CE" stroke="#666" stroke-width=".6"/><rect x="8.5" y="2" width="6" height="5" fill="#C6EFCE" stroke="#666" stroke-width=".6"/><rect x="1.5" y="9" width="6" height="5" fill="#FFEB9C" stroke="#666" stroke-width=".6"/><rect x="8.5" y="9" width="6" height="5" fill="#BDD7EE" stroke="#666" stroke-width=".6"/></symbol>
+        <symbol id="xi-insert" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#21A366"/><path d="M12 9.8v3.4M10.3 11.5h3.4" stroke="#fff" stroke-width="1.1"/></symbol>
+        <symbol id="xi-delete" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><circle cx="12" cy="11.5" r="3.3" fill="#D13438"/><path d="m10.8 10.3 2.4 2.4m0-2.4-2.4 2.4" stroke="#fff" stroke-width="1.1"/></symbol>
+        <symbol id="xi-format" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="10" height="13" fill="#fff" stroke="#666"/><path d="M1.5 6h10M1.5 10h10" stroke="#666" stroke-width=".7"/><rect x="9" y="8.5" width="6" height="6" fill="#fff" stroke="#2B7CD3"/><path d="M12 8.5v6M9 11.5h6" stroke="#2B7CD3" stroke-width=".8"/></symbol>
+        <symbol id="xi-filld" viewBox="0 0 16 16"><rect x="2" y="1.5" width="12" height="13" fill="#fff" stroke="#666"/><path d="M8 4v7m-3-3 3 3 3-3" fill="none" stroke="#2B7CD3" stroke-width="1.3"/></symbol>
+        <symbol id="xi-erase" viewBox="0 0 16 16"><path d="m6 13.5-4-4 6.5-6.5 5.5 5.5-4.5 5z" fill="#fff" stroke="#444"/><path d="m4.5 7 5.5 5.5" stroke="#444"/><path d="M2 9.5 6 13.5" stroke="#E74856" stroke-width="2"/></symbol>
+        <symbol id="xi-sort" viewBox="0 0 28 28"><text x="2" y="11" font-size="9" font-weight="700" font-family="Segoe UI" fill="#2B7CD3">A</text><text x="2" y="23" font-size="9" font-weight="700" font-family="Segoe UI" fill="#444">Z</text><path d="M11.5 5v17m-2.5-2.5 2.5 2.5 2.5-2.5" fill="none" stroke="#444" stroke-width="1.3"/><path d="M15 6h11l-4.3 5.5v7l-2.4-1.3v-5.7z" fill="#fff" stroke="#444" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+        <symbol id="xi-findsel" viewBox="0 0 28 28"><circle cx="11.5" cy="11.5" r="7" fill="#fff" stroke="#444" stroke-width="1.6"/><path d="m16.5 16.5 8 8" stroke="#444" stroke-width="2.4"/></symbol>
+      </svg>      <div class="win">
+        <div class="win__bar">
+          <img class="win__icon" src="../assets/brand/morvi-icon-night-small.svg" alt="" width="16" height="16">
+          <span class="win__title">morvi</span>
+          <span class="caps"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span>
+        </div>
+        <div class="win__body">
+          <div class="dock" data-app="">
+            <div class="region">
+              <span class="region__label mono">Region 1<span class="region__app" data-region-app></span></span>
+              <div class="region__empty">
+                <svg class="region__empty-i" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="4"/><path d="M7 18h34M24 23v9m0 0-4-4m4 4 4-4"/></svg>
+                <p class="region__empty-t">Drag an app window here</p>
+                <p class="region__empty-s">A docked app becomes a tab. You can dock several apps</p>
+              </div>
+              <div class="region__hover"></div>
+            </div>
+            <div class="apptabs">
+              <span class="apptab apptab--sap"><i class="apptab__ico">SAP</i>Create Purchase Order<b class="ai">AI</b></span>
+              <span class="apptab apptab--xl"><i class="apptab__ico">X</i>purchase-orders.xlsx<b class="ai">AI</b></span>
+              <span class="apptab__add">+</span>
+            </div>
+
+            <!-- SAP GUI for Windows 8.x, Belize theme: ME21N Create Purchase Order -->
+            <div class="appwin appwin--sap">
+              <div class="sg">
+                <div class="sg__menu"><svg class="si sg__mi"><use href="#si-menu"/></svg><span>Purchase Order(<u>O</u>)</span><span>Edit(<u>E</u>)</span><span>Goto(<u>G</u>)</span><span>Environment(<u>N</u>)</span><span>System(<u>Y</u>)</span><span>Help(<u>H</u>)</span><span class="caps caps--sm"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span></div>
+                <div class="sg__tools">
+                  <svg class="si"><use href="#si-ok"/></svg><span class="sg__cmd"></span><i class="sg__dbl">«</i><svg class="si sap__save"><use href="#si-save"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-back"/></svg><svg class="si"><use href="#si-exit"/></svg><svg class="si"><use href="#si-cancel"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-print"/></svg><svg class="si"><use href="#si-find"/></svg><svg class="si si--off"><use href="#si-findnext"/></svg>
+                  <i class="sg__sep"></i><svg class="si si--off"><use href="#si-pfirst"/></svg><svg class="si si--off"><use href="#si-pprev"/></svg><svg class="si si--off"><use href="#si-pnext"/></svg><svg class="si si--off"><use href="#si-plast"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-session"/></svg><svg class="si"><use href="#si-link"/></svg>
+                  <i class="sg__sep"></i><svg class="si"><use href="#si-help"/></svg><svg class="si"><use href="#si-gear"/></svg>
+                </div>
+                <div class="sg__titlebar"><span class="sg__tbtn"><svg class="si"><use href="#si-tmenu"/></svg><i>▾</i></span><span class="sg__title">Create Purchase Order</span></div>
+                <div class="sg__apptb">
+                  <span>Document Overview On</span><svg class="si"><use href="#si-doc"/></svg><svg class="si"><use href="#si-otherdoc"/></svg><span>Hold</span><svg class="si"><use href="#si-checkdoc"/></svg>
+                  <svg class="si"><use href="#si-preview"/></svg><span>Print Preview</span><span>Messages</span><svg class="si"><use href="#si-info"/></svg><svg class="si"><use href="#si-pers"/></svg><span>Personal Setting</span>
+                </div>
+                <div class="sg__body">
+                  <div class="sg__hdr">
+                    <svg class="si sg__cart"><use href="#si-cart"/></svg>
+                    <span class="sg__f sg__f--dd">NB Standard PO</span><span class="sg__f sg__f--po"></span>
+                    <span class="sg__l">Vendor</span><span class="sg__f sg__f--vendor sap__f--in" data-vendor></span>
+                    <span class="sg__l sg__l--date">Doc. Date</span><span class="sg__f sg__f--date">2026.12.11</span>
+                  </div>
+                  <div class="sg__sec"><svg class="si sg__exp"><use href="#si-collapse"/></svg><div class="sg__tabs"><span>Delivery/Invoice</span><span>Conditions</span><span>Texts</span><span>Address</span><span>Communication</span><span>Partners</span><span>Additional Data</span><span class="on">Org. Data</span><span>Status</span></div></div>
+                  <div class="sg__org">
+                    <span class="sg__l">Purch. Org.</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">Hanbit Mfg. Purchasing</span>
+                    <span class="sg__l">Purch. Group</span><span class="sg__f sg__f--s">010</span><span class="sg__t">Materials Purchasing</span>
+                    <span class="sg__l">Company Code</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">Hanbit Manufacturing</span>
+                  </div>
+                  <div class="sg__sec sg__sec--items"><svg class="si sg__exp"><use href="#si-collapse"/></svg><div class="sap__items" data-items></div></div>
+                  <div class="sg__ttb">
+                    <svg class="si"><use href="#si-zoom"/></svg><i class="sg__sep"></i><svg class="si"><use href="#si-selall"/></svg><svg class="si"><use href="#si-desel"/></svg><i class="sg__sep"></i>
+                    <svg class="si"><use href="#si-trash"/></svg><svg class="si"><use href="#si-lock"/></svg><svg class="si"><use href="#si-unlock"/></svg><i class="sg__sep"></i>
+                    <svg class="si"><use href="#si-copy"/></svg><svg class="si"><use href="#si-sortup"/></svg><svg class="si"><use href="#si-sortdn"/></svg><svg class="si"><use href="#si-filter"/></svg><i class="sg__sep"></i><svg class="si"><use href="#si-clip"/></svg>
+                    <span class="sg__btn">Default Values</span><span class="sg__btn">Addl Planning</span>
+                  </div>
+                  <div class="sg__item"><svg class="si sg__exp"><use href="#si-collapse"/></svg><span class="sg__l">Item</span><span class="sg__f sg__f--item" data-item-sel></span><i class="sg__ud">▲</i><i class="sg__ud">▼</i></div>
+                  <div class="sg__tabs sg__tabs--item"><span>Material Data</span><span>Quantities/Weights</span><span class="on">Delivery Schedule</span><span>Delivery</span><span>Invoice</span><span>Conditions</span><span>Texts</span><span>Delivery Address</span><span>Confirmations</span></div>
+                </div>
+                <div class="sg__status"><span class="sap__status" data-sap-status></span><span class="sg__sys"><b class="sg__logo">SAP</b><i>»</i><span>ME21N ▾</span><span>s4hprd</span><span>INS</span></span></div>
+              </div>
+            </div>
+
+            <!-- Microsoft Excel (Microsoft 365) -->
+            <div class="appwin appwin--xl">
+              <div class="xw">
+                <div class="xw__title">
+                  <svg class="xw__logo"><use href="#xi-xl"/></svg>
+                  <span class="xw__auto">AutoSave<i class="xw__tg"></i></span>
+                  <svg class="xi"><use href="#xi-save"/></svg><svg class="xi"><use href="#xi-undo"/></svg><svg class="xi"><use href="#xi-redo"/></svg><i class="xw__more">⌄</i>
+                  <span class="xw__name">purchase-orders.xlsx · Saved ⌄</span>
+                  <span class="xw__search"><svg class="xi"><use href="#xi-search"/></svg>Search (Alt+Q)</span>
+                  <i class="xw__av">KM</i>
+                  <span class="caps caps--sm"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span>
+                </div>
+                <div class="xw__tabs"><span>File</span><span class="on">Home</span><span>Insert</span><span>Draw</span><span>Page Layout</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span><span>Automate</span><span>Help</span><span class="xw__btns"><b class="xw__cmt"><svg class="xi"><use href="#xi-comment"/></svg>Comments</b><b class="xw__share"><svg class="xi"><use href="#xi-share"/></svg>Share</b></span></div>
+                <div class="xw__ribbon">
+                  <div class="rg"><div class="rg__b"><span class="rbig"><svg><use href="#xi-paste"/></svg><em>Paste</em></span><span class="rcol"><svg class="xi"><use href="#xi-cut"/></svg><svg class="xi"><use href="#xi-copy"/></svg><svg class="xi"><use href="#xi-brush"/></svg></span></div><p class="rg__l">Clipboard</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows">
+                    <span class="rr"><span class="rdd rdd--font">Calibri</span><span class="rdd rdd--size">11</span><b class="rt">A<sup>▲</sup></b><b class="rt">A<sup>▼</sup></b></span>
+                    <span class="rr"><b class="rt rt--b">B</b><b class="rt rt--i">I</b><b class="rt rt--u">U</b><svg class="xi"><use href="#xi-border"/></svg><svg class="xi"><use href="#xi-fill"/></svg><b class="rt rt--c">A</b></span>
+                  </div><p class="rg__l">Font</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows">
+                    <span class="rr"><svg class="xi"><use href="#xi-atop"/></svg><svg class="xi"><use href="#xi-amid"/></svg><svg class="xi"><use href="#xi-abot"/></svg><svg class="xi"><use href="#xi-orient"/></svg><svg class="xi"><use href="#xi-wrap"/></svg></span>
+                    <span class="rr"><svg class="xi"><use href="#xi-aleft"/></svg><svg class="xi"><use href="#xi-acenter"/></svg><svg class="xi"><use href="#xi-aright"/></svg><svg class="xi"><use href="#xi-indent"/></svg><svg class="xi"><use href="#xi-merge"/></svg></span>
+                  </div><p class="rg__l">Alignment</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows">
+                    <span class="rr"><span class="rdd rdd--num">Accounting</span></span>
+                    <span class="rr"><b class="rt">₩</b><b class="rt">%</b><b class="rt">,</b><svg class="xi"><use href="#xi-decup"/></svg><svg class="xi"><use href="#xi-decdn"/></svg></span>
+                  </div><p class="rg__l">Number</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows rg__b--list">
+                    <span class="rlbl"><svg class="xi"><use href="#xi-cond"/></svg>Conditional Formatting</span><span class="rlbl"><svg class="xi"><use href="#xi-table"/></svg>Format as Table</span><span class="rlbl"><svg class="xi"><use href="#xi-cellstyle"/></svg>Cell Styles</span>
+                  </div><p class="rg__l">Styles</p></div>
+                  <div class="rg"><div class="rg__b rg__b--rows rg__b--list">
+                    <span class="rlbl"><svg class="xi"><use href="#xi-insert"/></svg>Insert</span><span class="rlbl"><svg class="xi"><use href="#xi-delete"/></svg>Delete</span><span class="rlbl"><svg class="xi"><use href="#xi-format"/></svg>Format</span>
+                  </div><p class="rg__l">Cells</p></div>
+                  <div class="rg"><div class="rg__b"><span class="rcol rcol--lbl"><span class="rlbl"><b class="rsig">Σ</b>AutoSum</span><span class="rlbl"><svg class="xi"><use href="#xi-filld"/></svg>Fill</span><span class="rlbl"><svg class="xi"><use href="#xi-erase"/></svg>Clear</span></span><span class="rbig"><svg><use href="#xi-sort"/></svg><em>Sort &amp; Filter</em></span><span class="rbig"><svg><use href="#xi-findsel"/></svg><em>Find &amp; Select</em></span></div><p class="rg__l">Editing</p></div>
+                </div>
+                <div class="xl__fx">
+                  <span class="xl__name"><span data-name>A1</span><i>⌄</i></span>
+                  <span class="xl__fxb"><i>⋮</i><i>✕</i><i>✓</i><i class="fx">fx</i></span>
+                  <span class="xl__formula"><span data-formula></span></span>
+                </div>
+                <div class="xl__grid" data-grid></div>
+                <div class="xl__tabs"><span class="xl__nav">◀ ▶</span><span class="xl__tab on">Dec Orders</span><span class="xl__tab">Vendors</span><span class="xl__tab">Price List</span><span class="xl__plus">⊕</span><span class="xl__hscroll"><i></i></span></div>
+                <div class="xw__status"><span>Ready</span><span class="xw__acc">Accessibility: Good to go</span><span class="xw__agg" data-xl-agg></span><span class="xw__views"><i class="on"></i><i></i><i></i></span><span class="xw__zoom">−<i></i>+ 100%</span></div>
+              </div>
+            </div>
+            <div class="drop-hint"><p>Drop to dock</p></div>
+            <div class="busy"><span class="busy__chip"><i></i>AI in control · Esc to stop</span></div>
+          </div>          <div class="chat">
+            <div class="chat__head">
+              <svg class="chat__mark" viewBox="0 0 200 500" aria-hidden="true"><path d="M0 500V100A100 100 0 0 1 200 100V500Z"/></svg>
+              <span class="chat__name">Chat</span>
+              <span class="chat__model mono">GPT-6 Astra</span>
+            </div>
+            <div class="chat__target"><span class="chat__target-k">Controlling</span><b data-target>None</b><span class="chat__target-p mono" data-target-p></span></div>
+            <div class="chat__log">
+              <div class="chat__empty">
+                <p class="chat__empty-t">How can I help?</p>
+                <span class="chip">Summarize this screen</span>
+                <span class="chip">Tell me what I can do in this window</span>
+              </div>
+              <div class="chat__scroll">
+                <div class="msg msg--u" data-k="user">Put the order list in Excel into an SAP purchase order</div>
+                <ol class="steps">
+                  <li data-k="s1"><b>→</b> Read: purchase-orders.xlsx B5:I8</li>
+                  <li data-k="s2"><b>→</b> Switch tab: SAP · Create Purchase Order</li>
+                  <li data-k="s3"><b>→</b> Enter: vendor 100245</li>
+                  <li data-k="s4"><b>→</b> Enter: 4 items · quantity · price</li>
+                </ol>
+                <div class="msg msg--a" data-k="answer">I entered 4 items. Total <b>₩12,165,000</b>. I have not saved yet. Shall I save after you check?</div>
+                <p class="result mono" data-k="result"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Done · 4 steps · 2 apps · 46 s</p>
+              </div>
+            </div>
+            <div class="chat__status" data-k="status"><i class="spin"></i><span data-status>Thinking…</span></div>
+            <div class="chat__input">
+              <span class="chat__field"><span class="chat__ph">Type a command</span><span class="chat__typed" data-typed></span></span>
+              <span class="chat__send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v15.6l4.1-3.9 2.6 6.1 2.9-1.2-2.6-6h5.8z"/></svg><i class="cursor__ring"></i></div>
+    </div>
+    <div class="story__dim" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="sheet" data-theme="light">
+
+<!-- 02 LEARN: task recording (/learn → /skill), app and site learning, memory -->
+<section class="sec sec--learn" id="learn" data-theme="light" aria-labelledby="learn-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>02 — Teach</p>
+    <h2 class="h-display words" id="learn-title">Teach it how you work, not just what to do.</h2>
+    <p class="lead rv">From how to use an app to the order and rules of a repeated task. A method you teach carries over to the next task.</p>
+
+    <ul class="teach-paths" aria-label="Ways to teach">
+      <li class="teach-path rv" style="--i:0">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></span>
+        <h3>Teach by chatting</h3>
+        <p>The order and rules you give while assigning work become a task skill.</p>
+      </li>
+      <li class="teach-path rv" style="--i:1">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5v14.2l3.9-3.7 2.5 5.8 2.7-1.2-2.5-5.7h5.4Z"/></svg></span>
+        <h3>Show it yourself</h3>
+        <p>Do it once in the app, and morvi learns the steps.</p>
+      </li>
+      <li class="teach-path rv" style="--i:2">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+        <h3>Learn apps and sites</h3>
+        <p>It explores an unfamiliar app and asks about what it doesn't know.</p>
+      </li>
+      <li class="teach-path rv" style="--i:3">
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h4"/></svg></span>
+        <h3>Write skills yourself</h3>
+        <p>Add a written procedure, and morvi works that way.</p>
+      </li>
+    </ul>
+
+    <div class="learn">
+      <figure class="ldemo rv">
+        <div class="ldemo__chat" aria-hidden="true">
+          <p class="lcmd mono">/learn start Month-end close</p>
+          <p class="lnote">Recording task · give instructions as usual</p>
+          <div class="msg msg--u">Put the March sales total into the report table. Leave refunds out of the total.</div>
+          <p class="lcmd mono">/learn stop</p>
+          <div class="ldraft">
+            <p class="ldraft__k mono">Task skill draft</p>
+            <p class="ldraft__t">Month-end close</p>
+            <ul class="ldraft__f">
+              <li><span>Inputs</span>{month} · e.g. March</li>
+              <li><span>Apps</span>Excel · Word</li>
+              <li><span>Rules</span>Exclude refunds</li>
+            </ul>
+            <p class="ldraft__btns"><span class="cbtn cbtn--yes">Save</span><span class="cbtn">Edit</span><span class="cbtn">Discard</span></p>
+          </div>
+          <p class="lcmd lcmd--run mono">/skill Month-end close April</p>
+        </div>
+        <figcaption class="fdemo__cap">Demo<span class="sr-only">: you tell morvi to leave refunds out of the month-end close. morvi saves this rule in the task skill and applies it to the April close too.</span></figcaption>
+      </figure>
+
+      <div class="learn__side">
+        <div class="learn__example rv">
+          <p class="mono">Teach by chatting · Month-end close</p>
+          <h3>A rule from March, applied in April.</h3>
+          <p>“Leave out refunds.” You say it once, the task skill keeps the rule, and next month you only change the month.</p>
+        </div>
+        <figure class="lstat rv">
+          <figcaption class="lstat__h">When you give the same task<span>Test app · average of 6 runs each</span></figcaption>
+          <div class="lstat__row">
+            <p class="lstat__k">Steps</p>
+            <div class="lbar"><i class="lbar__b lbar__b--off" style="--v:100%"></i><span class="mono">31.7</span></div>
+            <div class="lbar"><i class="lbar__b" style="--v:9.5%"></i><span class="mono">3.0</span></div>
+          </div>
+          <div class="lstat__row">
+            <p class="lstat__k">Input tokens</p>
+            <div class="lbar"><i class="lbar__b lbar__b--off" style="--v:100%"></i><span class="mono">868,107</span></div>
+            <div class="lbar"><i class="lbar__b" style="--v:3.4%"></i><span class="mono">29,800</span></div>
+          </div>
+          <p class="lstat__legend"><span><i class="lbar__dot lbar__dot--off"></i>Without a task skill</span><span><i class="lbar__dot"></i>With a task skill</span></p>
+          <p class="lstat__fine">Measured 2026-12-09 with model GPT-5.4. Results vary by task and app.</p>
+        </figure>
+      </div>
+    </div>
+    <p class="learn__memory rv"><strong>It remembers preferences you state.</strong> “Write dates with the year.” Say it once, and morvi applies it in later chats.</p>
+  </div>
+</section>
+
+<!-- 03 APPS -->
+<section class="sec sec--apps" id="apps" data-theme="light" aria-labelledby="apps-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>03 — Supported apps</p>
+    <h2 class="h-display words" id="apps-title">It reads the screen and uses apps like a person.</h2>
+    <p class="lead rv">You don't need to set up integrations. Dock the apps you already use in morvi and say what you need.</p>
+
+    <div class="apps">
+      <article class="card app rv" style="--i:0">
+        <div class="app__art art-any" aria-hidden="true">
+          <div class="aw"><div class="aw__keys"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i></div><span class="aw__tip mono">'Save' button</span></div>
+        </div>
+        <h3 class="app__t">Business software</h3>
+        <p class="app__who">SAP GUI · AutoCAD · In-house ERP · Groupware …</p>
+        <p class="app__d">It works from the screen, with no dedicated integration. Any app that opens in a window will do.</p>
+      </article>
+      <article class="card app rv" style="--i:1">
+        <div class="app__art art-browser" aria-hidden="true">
+          <div class="aw"><div class="aw__tabs"><i class="on"></i><i></i></div><div class="aw__url mono">example.com</div><div class="aw__page"><i></i><i></i><i class="s"></i><b class="aw__btn">Pay now</b></div></div>
+        </div>
+        <h3 class="app__t">Web browser</h3>
+        <p class="app__who">Edge · Chrome · Whale · Firefox · Brave · Opera</p>
+        <p class="app__d">It searches, compares, and fills in forms. It always asks before a payment or a send.</p>
+      </article>
+      <article class="card app rv" style="--i:2">
+        <div class="app__art art-office" aria-hidden="true">
+          <div class="aw"><div class="aw__ribbon"><i></i><i></i><i></i><i class="kt">H</i></div><div class="aw__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <h3 class="app__t">Office</h3>
+        <p class="app__who">Excel · PowerPoint · Word · Outlook</p>
+        <p class="app__d">It reads values to enter in other apps and organizes results into documents.</p>
+      </article>
+      <article class="card app rv" style="--i:3">
+        <div class="app__art art-talk" aria-hidden="true">
+          <div class="aw"><div class="aw__room mono">Manager Kim</div><div class="aw__bubbles"><i class="in"></i><i class="in s"></i><i class="me"></i></div><div class="aw__box"></div></div>
+        </div>
+        <h3 class="app__t">Messenger</h3>
+        <p class="app__who">KakaoTalk · Teams</p>
+        <p class="app__d">It finds the chat room and prepares the message. Before sending, it shows you the recipient and the text.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CASE: a floor plan in AutoCAD from one sentence -->
+<section class="sec sec--dark sec--case" id="case" data-theme="dark" aria-labelledby="case-title">
+  <div class="wrap case">
+    <div class="case__copy">
+      <p class="kicker rv"><span class="dot"></span>04 — Case study</p>
+      <h2 class="h-sec rv" id="case-title">From one sentence<br>to a full floor plan.</h2>
+      <p class="lead lead--dark rv">We placed an AutoCAD window in the region and made one request. morvi typed straight into the AutoCAD command line and drew the walls, doors, windows, furniture, and dimensions.</p>
+      <p class="case__ask rv"><span class="case__ask-who">Request</span>Design a house with 2 bedrooms, 1 living room, 1 bathroom and a kitchen. 59㎡ (18 pyeong). Include all dimensions.</p>
+      <ul class="ticks ticks--dark">
+        <li class="rv">It draws on separate layers. For example, A-DOOR for doors, A-WINDOW for windows, and A-FURN for furniture.</li>
+        <li class="rv">It labels each room with a name, size, and area. For example, Room 1 3300 × 3100, 10.23㎡.</li>
+        <li class="rv">It adds overall, interior, and opening dimensions.</li>
+      </ul>
+      <dl class="case__facts rv">
+        <div><dt>Overall size</dt><dd>8,500 × 7,000 mm</dd></div>
+        <div><dt>Area</dt><dd>59.5㎡ (18 pyeong)</dd></div>
+        <div><dt>Rooms</dt><dd>2 bedrooms · 1 living room · 1 bathroom · kitchen</dd></div>
+      </dl>
+    </div>
+    <figure class="case__fig rv">
+      <a class="case__shot" href="../assets/cases/acad-floorplan.webp" target="_blank" rel="noopener">
+        <img src="../assets/cases/acad-floorplan.webp" width="1659" height="1421" loading="lazy" decoding="async" alt="An 18-pyeong house floor plan drawn in AutoCAD, with Korean labels. It shows Room 1 (3300 × 3100), Room 2 (2700 × 3100), a bathroom (1900 × 2300), an entrance, a living room, a kitchen and dining area, furniture, and overall dimensions of 8500 × 7000.">
+      </a>
+      <div class="case__log">
+        <p class="case__log-t"><i></i>morvi activity log</p>
+        <img src="../assets/cases/acad-steps.webp" width="896" height="588" loading="lazy" decoding="async" alt="The morvi step log, with Korean labels. It shows an AutoLISP function definition, layer commands (A-DOOR, A-FURN), and an Enter key press in sequence.">
+      </div>
+      <figcaption class="case__cap">Real working screen · AutoCAD 2027 · the resulting drawing and morvi's step log</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- 05 MULTI-APP -->
+<section class="sec sec--multi" id="multi" data-theme="light" aria-labelledby="multi-title">
+  <div class="wrap multi">
+    <div class="multi__copy">
+      <p class="kicker rv"><span class="dot"></span>05 — Multiple apps</p>
+      <h2 class="h-sec rv" id="multi-title">Hand off work that<br>spans apps.</h2>
+      <p class="lead rv">It reads Excel and enters the values in SAP. It reads a spec sheet and fills in an AutoCAD drawing. The AI moves between the apps it needs.</p>
+      <ul class="ticks">
+        <li class="rv">Keep several apps as tabs and hand them off in one go.</li>
+        <li class="rv">Values read in one app are entered exactly in another.</li>
+        <li class="rv">Before switching to an app you didn't mention, it asks first.</li>
+      </ul>
+    </div>
+    <div class="multi__demo scrub" data-scrub="multi" aria-hidden="true">
+      <div class="mwin">
+        <div class="mwin__tabs">
+          <span class="mtab on" data-mt="1"><i class="mtab__ico mtab__ico--x"></i>Excel · pump-spec.xlsx<b class="ai">AI</b></span>
+          <span class="mtab" data-mt="2"><i class="mtab__ico mtab__ico--cad"></i>AutoCAD · pump-room-layout.dwg<b class="ai">AI</b></span>
+          <span class="mtab__add">+</span>
+        </div>
+        <div class="mwin__body">
+          <div class="mapp mapp--x">
+            <div class="mx">
+              <span class="h">Item</span><span class="h">P-101 Spec</span>
+              <span>Equipment No.</span><b>P-101</b>
+              <span>Flow</span><b>120 m³/h</b>
+              <span>Head</span><b>45 m</b>
+              <span>Motor Power</span><b>22 kW</b>
+              <span>Speed</span><b>1,750 rpm</b>
+              <span>Material</span><b>SCS13</b>
+            </div>
+          </div>
+          <div class="mapp mapp--cad">
+            <div class="cad">
+              <div class="cad__canvas">
+                <svg viewBox="0 0 260 200" aria-hidden="true">
+                  <path class="cad__wall" d="M14 14h232v172H14Z"/>
+                  <path class="cad__pipe" d="M14 78h36M98 78h66v-40h82"/>
+                  <circle class="cad__pump" cx="74" cy="78" r="24"/><path class="cad__pump" d="M60 78h28M74 64v28"/>
+                  <path class="cad__dim" d="M50 118h48M50 113v10M98 113v10"/>
+                  <text class="cad__tag" x="56" y="46">P-101</text>
+                  <path class="cad__sel" d="M44 48h60v60H44Z"/>
+                </svg>
+                <span class="cad__cmd mono">Command: ATTEDIT</span>
+              </div>
+              <div class="cad__props">
+                <p class="cad__ph">Properties · Block attributes</p>
+                <span>Equip. No.</span><b data-v>P-101</b>
+                <span>Flow</span><b data-v>120 m³/h</b>
+                <span>Head</span><b data-v>45 m</b>
+                <span>Power</span><b data-v>22 kW</b>
+                <span>Speed</span><b data-v>1,750 rpm</b>
+                <span>Material</span><b data-v>SCS13</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mchat">
+        <div class="msg msg--u">Fill in the P-101 block attributes in the drawing from the pump spec sheet</div>
+        <ol class="steps">
+          <li data-ms="1"><b>→</b> Read: spec sheet B2:B7</li>
+          <li data-ms="2"><b>→</b> Switch tab: AutoCAD · pump-room-layout.dwg</li>
+          <li data-ms="3"><b>→</b> Click: block P-101</li>
+          <li data-ms="4"><b>→</b> Command: ATTEDIT</li>
+          <li data-ms="5"><b>→</b> Enter: 6 attributes</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 FILES: read files, make documents, upload -->
+<section class="sec sec--files" id="files" data-theme="light" aria-labelledby="files-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>06 — Files and documents</p>
+    <h2 class="h-display words" id="files-title">Hand over files. Get results as files.</h2>
+    <p class="lead rv">Hand over PDF, Excel, and Word files as they are. morvi picks the parts it needs, uploads them to apps and the web, and leaves a report of what it did.</p>
+
+    <div class="files">
+      <ul class="fsteps">
+        <li class="rv" style="--i:0"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h6"/></svg></span><div><h3>Reads</h3><p>It reads the content, from scanned PDFs to tables and slides.</p></div></li>
+        <li class="rv" style="--i:1"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4Z"/><path d="M4 10h16M9.5 5v14"/><path d="M13 14.5h4"/></svg></span><div><h3>Creates</h3><p>It organizes what it did into Word, Excel, PowerPoint, or PDF.</p></div></li>
+        <li class="rv" style="--i:2"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 15.5V4.5m0 0-4 4m4-4 4 4"/><path d="M5 14.5v5h14v-5"/></svg></span><div><h3>Uploads</h3><p>It uploads the files you need directly to apps and web pages.</p></div></li>
+      </ul>
+
+      <figure class="fdemo rv" aria-hidden="true">
+        <div class="fdemo__chat">
+          <div class="fchips"><span class="fchip"><i class="fchip__ico fchip__ico--pdf">PDF</i><span><b>march-receipts.pdf</b><em class="mono">12 pages · 4.8 MB</em></span></span></div>
+          <div class="msg msg--u">Cut out only the March 12 receipt, upload it to the expense site that's open, and note the source</div>
+          <ol class="steps">
+            <li><b>→</b> Read file: march-receipts.pdf · page 7</li>
+            <li><b>→</b> Create document: receipt_0312.jpg</li>
+            <li><b>→</b> Save: allowed · Documents\morvi</li>
+            <li><b>→</b> Click: 'Choose File'</li>
+            <li><b>→</b> Enter: file name · key: Enter</li>
+            <li><b>→</b> Enter: source · march-receipts.pdf p. 7</li>
+          </ol>
+          <div class="msg msg--a">I cut out the March 12 receipt (page 7), uploaded it, and entered "march-receipts.pdf p. 7" in the source field.</div>
+        </div>
+        <figcaption class="fdemo__cap">Demo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SKILLS: the built-in skills (cards from downloads/skills/index.json) and what a skill gives -->
+<section class="sec sec--skills" id="skills" data-theme="light" aria-labelledby="skills-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>07 — App skills</p>
+    <h2 class="h-display words" id="skills-title">Common apps, already learned.</h2>
+    <p class="lead rv">From Office to KakaoTalk, Naver, and Coupang. morvi starts out knowing how each app works, so it is faster and more accurate.</p>
+
+    <div class="skgrid rv" data-sk-wrap>
+      <ul class="skgrid__list" role="list" data-sk-grid></ul>
+      <a class="skc skc--yours" href="#learn" data-sk-yours hidden>
+        <span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <p class="skc__t">Teach your own app</p>
+        <p class="skc__d">Turn an in-house system or an unfamiliar app into a skill, and share it with your team.</p>
+      </a>
+    </div>
+    <p class="sklib__empty" data-sk-empty>Includes skills for Excel, Word, PowerPoint, Outlook, Teams, KakaoTalk, Naver, Coupang, web browsers, and more.</p>
+
+    <ul class="skfeat">
+      <li class="rv" style="--i:0"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><h3>Open and edit</h3><p>Open any built-in skill and adapt it to your way of working.</p></li>
+      <li class="rv" style="--i:1"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3.5 19c.6-3 2.6-5 5-5s4.4 2 5 5"/><path d="M15.5 11a2.5 2.5 0 1 0 0-5"/><path d="M17 14.2c1.8.5 3 2.2 3.4 4.8"/></svg></span><h3>Share with your team</h3><p>Share a refined skill with your team as a single file.</p></li>
+      <li class="rv" style="--i:2"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12Z"/></svg></span><h3>Lightweight</h3><p>Skills add about 1–3% to the cost of a task.</p></li>
+      <li class="rv" style="--i:3"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5.2c0 4.3 2.9 7.6 7 8.8 4.1-1.2 7-4.5 7-8.8V6.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><h3>Safety unchanged</h3><p>Skills cannot change confirmation cards or safety rules.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 SAFETY -->
+<section class="sec sec--dark sec--safety" id="safety" data-theme="dark" aria-labelledby="safety-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>08 — Safety</p>
+    <h2 class="h-display words words--dark" id="safety-title">We ask before anything can't be undone.</h2>
+    <p class="lead lead--dark rv">Sending, posting, paying, deleting. morvi stops right before these actions and shows what it is about to do and where.</p>
+
+    <div class="safety">
+      <div class="safety__demo rv" aria-hidden="true">
+        <div class="confirm">
+          <p class="confirm__h"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Zm0 6v4.5m0 2.6v.1"/></svg>Confirmation needed</p>
+          <p class="confirm__q">Send the message below in the ‘Manager Kim’ chat in <b>KakaoTalk</b> (KakaoTalk.exe)?</p>
+          <blockquote class="confirm__quote">Hello Manager Kim, today's meeting has ended.<br>I will share the minutes by email.</blockquote>
+          <p class="confirm__n">A sent message can't be undone.</p>
+          <div class="confirm__btns"><span class="cbtn cbtn--yes">Allow</span><span class="cbtn">Deny</span></div>
+        </div>
+        <p class="confirm__status mono"><span><i></i>Waiting for confirmation</span><span>Esc to deny</span></p>
+      </div>
+      <ol class="safety__list">
+        <li class="rv" style="--i:0"><span class="n mono">01</span><div><h3>Allow applies once</h3><p>Your approval covers that one action only. If the target changes, we do not run it.</p></div></li>
+        <li class="rv" style="--i:1"><span class="n mono">02</span><div><h3>Stop any time</h3><p>Press Esc once, or click the app yourself, and it stops at once.</p></div></li>
+        <li class="rv" style="--i:2"><span class="n mono">03</span><div><h3>Inside the region only</h3><p>It works only inside the apps you hand over. It does not touch other windows.</p></div></li>
+        <li class="rv" style="--i:3"><span class="n mono">04</span><div><h3>Text in apps is not an instruction</h3><p>It ignores commands written inside emails or documents. It takes instructions only from the chat.</p></div></li>
+        <li class="rv" style="--i:4"><span class="n mono">05</span><div><h3>A marker shows while it works</h3><p>While the AI works, a marker appears around the app.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 09 TOGETHER -->
+<section class="sec sec--together" id="together" data-theme="light" aria-labelledby="together-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>09 — Working together</p>
+    <h2 class="h-display words" id="together-title">While the AI works, you work too.</h2>
+    <p class="lead rv">Keep working in your other windows. morvi brings the app forward and operates it during short pauses in your typing. Then it gives the window you were using back to the front.</p>
+
+    <figure class="tl scrub" data-scrub="timeline">
+      <div class="tl__lanes" aria-hidden="true">
+        <div class="tl__lane tl__lane--me">
+          <span class="tl__who"><b>You</b><span>Writing email</span></span>
+          <div class="tl__track">
+            <i style="--x:0;--w:17"></i><i style="--x:21;--w:15"></i><i style="--x:41;--w:12"></i><i style="--x:58;--w:18"></i><i style="--x:80;--w:20"></i>
+          </div>
+        </div>
+        <div class="tl__lane tl__lane--ai">
+          <span class="tl__who"><b>morvi</b><span>Excel work</span></span>
+          <div class="tl__track">
+            <i style="--x:17.6;--w:2.8"></i><i style="--x:36.6;--w:3.8"></i><i style="--x:53.6;--w:3.8"></i><i style="--x:76.6;--w:2.8"></i>
+          </div>
+        </div>
+        <div class="tl__head"><span class="tl__head-line"></span></div>
+        <div class="tl__notes">
+          <span class="tl__note" style="--x:17.6" data-at="0.176"><b>When you pause</b>Stop typing for 1.5 s and it takes a turn</span>
+          <span class="tl__note" style="--x:36.6" data-at="0.366"><b>Short run</b>App comes forward, usually for 1–3 s</span>
+          <span class="tl__note" style="--x:57.6" data-at="0.576"><b>Window returned</b>Your window comes back to front</span>
+        </div>
+      </div>
+      <figcaption class="sr-only">While you write an email, morvi operates Excel for 1–3 seconds each time your typing pauses for 1.5 seconds. When it finishes, it brings your email window back to the front.</figcaption>
+    </figure>
+
+    <div class="together">
+      <div class="together__item rv" style="--i:0"><h3>Works minimized</h3><p>It keeps working even if you minimize the morvi window.</p></div>
+      <div class="together__item rv" style="--i:1"><h3>Alerts only when needed</h3><p>We notify you quietly, and only when a confirmation is needed. We never take over your typing.</p></div>
+      <div class="together__item rv" style="--i:2"><h3>Overlapping input is safe</h3><p>If you press keys in the brief moment the AI is acting, we tell you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 DETAILS -->
+<section class="sec sec--details" id="details" data-theme="light" aria-labelledby="details-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>10 — Details</p>
+    <h2 class="h-sec rv" id="details-title">We cared about the small things.</h2>
+    <div class="bento">
+      <article class="card bx bx--img rv" style="--i:0">
+        <div class="bx__art" aria-hidden="true">
+          <div class="thumbs"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
+          <div class="fake-input">Fix this error<span class="mono">4/8</span></div>
+        </div>
+        <h3>Show it as an image</h3>
+        <p>Paste an error screen or a photo of a table, and it sees and understands it.</p>
+      </article>
+      <article class="card bx bx--steps rv" style="--i:1">
+        <div class="bx__art" aria-hidden="true">
+          <ol class="mini-steps">
+            <li><span>Click: 'Inbox'</span><i></i></li>
+            <li><span>Double-click: 'quote.pdf'</span><i></i></li>
+            <li class="on"><span>Enter: I will review it and reply</span><i></i></li>
+          </ol>
+        </div>
+        <h3>A trail of every step</h3>
+        <p>Each step keeps what was clicked and what the screen looked like at that moment.</p>
+      </article>
+      <article class="card bx bx--resume rv" style="--i:2">
+        <div class="bx__art" aria-hidden="true">
+          <p class="resume"><span>Stopped by user input · step 3</span><b class="resume__btn"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>Resume</b></p>
+        </div>
+        <h3>Pick up where it stopped</h3>
+        <p>If it stops midway, you don't have to start over.</p>
+      </article>
+      <article class="card bx bx--model rv" style="--i:3">
+        <div class="bx__art" aria-hidden="true">
+          <ul class="models"><li class="on"><span>GPT-6 Astra</span><em class="mono">Recommended</em></li><li><span>GPT-5.4</span><em class="mono">Fast</em></li><li class="add mono">+ My Azure resource</li></ul>
+        </div>
+        <h3>Choose your model</h3>
+        <p>GPT-6 Astra for accuracy, GPT-5.4 for speed. Pick what fits the job.</p>
+      </article>
+      <article class="card bx bx--memory rv" style="--i:4">
+        <div class="bx__art" aria-hidden="true">
+          <div class="mem"><span class="msg msg--u">Thanks! What was the name of the file you just saved?</span><span class="msg msg--a"><b>meeting-minutes.txt</b>. It's in your Documents folder.</span></div>
+        </div>
+        <h3>The conversation continues</h3>
+        <p>Ask a follow-up about what it just did.</p>
+      </article>
+      <article class="card bx bx--follow rv" style="--i:5">
+        <div class="bx__art" aria-hidden="true">
+          <div class="follow"><div class="follow__win"><i class="follow__dock"></i><i class="follow__chat"></i></div></div>
+        </div>
+        <h3>Move the window, the app follows</h3>
+        <p>When you move morvi, the apps you handed over move with it.</p>
+      </article>
+      <article class="card bx bx--steer rv" style="--i:6">
+        <div class="bx__art" aria-hidden="true">
+          <div class="steer">
+            <p class="steer__run mono"><i></i>Working · step 4</p>
+            <div class="fake-input">Make the title bold<span class="mono">Enter</span></div>
+            <p class="steer__q mono">Do next · Ctrl+Enter</p>
+          </div>
+        </div>
+        <h3>Talk while it works</h3>
+        <p>Add instructions mid-task, or queue the next job in advance.</p>
+      </article>
+      <article class="card bx bx--history rv" style="--i:7">
+        <div class="bx__art" aria-hidden="true">
+          <ul class="hist">
+            <li class="on"><b>Month-end close report</b><span class="mono">Today</span></li>
+            <li><b>Receipt upload</b><span class="mono">Yesterday</span></li>
+            <li><b>Meeting schedule</b><span class="mono">Dec 3</span></li>
+          </ul>
+        </div>
+        <h3>Chat history</h3>
+        <p>Find a past conversation and pick up right where it left off.</p>
+      </article>
+      <article class="card bx bx--tokens rv" style="--i:8">
+        <div class="bx__art" aria-hidden="true">
+          <p class="donel mono"><span>Done</span>5 steps<span>·</span>28 s<span>·</span>in 28.1K<span>·</span>out 900</p>
+        </div>
+        <h3>See the cost</h3>
+        <p>See the time and tokens each job used at a glance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PRIVACY -->
+<section class="sec sec--dark sec--privacy" id="privacy" data-theme="dark" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>11 — Data</p>
+    <h2 class="h-display words words--dark" id="privacy-title">Your Azure. Your account.</h2>
+    <p class="lead lead--dark rv">morvi sends your instructions and screen only to the Azure OpenAI resource you connect.</p>
+
+    <div class="flow rv" aria-hidden="true">
+      <div class="flow__node"><img src="../assets/brand/morvi-icon-night.svg" alt="" width="44" height="44"><div><b>This PC</b><span>morvi</span></div></div>
+      <div class="flow__wire"><span class="flow__label mono">Encrypted transfer</span><i class="flow__pulse"></i></div>
+      <div class="flow__node"><span class="flow__cloud"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .5-8.4 5.6 5.6 0 0 0-10.8 1.6 3.4 3.4 0 0 0 .5 6.8Z"/></svg></span><div><b>Your Azure OpenAI</b><span>Your resource · your deployment</span></div></div>
+    </div>
+    <p class="flow__what rv">We send only your instructions and the screens of the apps you handed over.</p>
+
+    <div class="privacy">
+      <div class="privacy__item rv" style="--i:0"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5.2c0 4.3 2.9 7.6 7 8.8 4.1-1.2 7-4.5 7-8.8V6.5Z"/><path d="M9.5 11.5h5v4h-5Z"/><path d="M10.5 11.5v-1.5a1.5 1.5 0 0 1 3 0v1.5"/></svg></span><h3>Sign in with your work account</h3><p>You sign in with Microsoft Entra ID. We never store a key in a file.</p></div>
+      <div class="privacy__item rv" style="--i:1"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><path d="M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><h3>Only what it needs to see</h3><p>We mask everything outside the handed-over apps before sending. We never read password fields.</p></div>
+      <div class="privacy__item rv" style="--i:2"><span class="ico-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 5.5h17v10h-17Z"/><path d="M9 19.5h6M12 15.5v4"/></svg></span><h3>History stays on your PC</h3><p>Chat history stays on this PC only, and you can turn it off at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 DOWNLOAD -->
+<section class="sec sec--download" id="download" data-theme="light" aria-labelledby="download-title">
+  <div class="wrap">
+    <p class="kicker rv"><span class="dot"></span>12 — Get started</p>
+    <h2 class="h-display words" id="download-title">Hand over your first app now.</h2>
+
+    <div class="dl">
+      <div class="dl__card rv">
+        <img class="dl__icon" src="../assets/brand/morvi-icon-night.svg" alt="" width="112" height="112">
+        <p class="dl__name"><span class="wordmark">morvi</span><span class="dl__for">For Windows 11 · <span data-rel="version">v0.9.1</span></span></p>
+        <a class="btn btn--paper btn--lg" aria-disabled="true" data-dl-link>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          <span>Coming soon</span><span class="btn__meta" data-rel="size"></span>
+        </a>
+        <p class="dl__note">One installer is all you need. No administrator rights required.</p>
+        <p class="dl__more" data-for="setup"><a href="../downloads/morvi-windows.zip" download="morvi-windows.zip" data-dl-zip>Developer ZIP</a><span aria-hidden="true">·</span><span>SHA-256 checksum published <code data-rel="sha-short">—</code></span></p>
+      </div>
+
+      <aside class="news rv" data-for="setup" aria-labelledby="news-title">
+        <h3 class="news__t" id="news-title"><span class="news__k mono">New</span> v0.9.1</h3>
+        <ul class="news__list">
+          <li><b>Hand over files</b> It reads PDF and Office files, and uploads them to apps and the web.</li>
+          <li><b>Works the way you taught it</b> It remembers your order and rules as task skills.</li>
+          <li><b>Leaves a report</b> It writes what it did as Word, Excel, PowerPoint, or PDF.</li>
+        </ul>
+      </aside>
+
+      <div class="dl__how">
+        <ol class="dsteps">
+          <li class="rv" style="--i:0"><span class="dsteps__n mono">1</span><div><b>Install</b><p>Run the installer you downloaded. That's it.</p></div></li>
+          <li class="rv" style="--i:1"><span class="dsteps__n mono">2</span><div><b>Connect your Azure</b><p>Sign in with your work account and choose a model.</p></div></li>
+          <li class="rv" style="--i:2"><span class="dsteps__n mono">3</span><div><b>Hand over an app and talk</b><p>Put the app on the left and write what to do.</p></div></li>
+        </ol>
+        <div class="req rv">
+          <p class="req__h mono">Requirements</p>
+          <ul>
+            <li>Windows 11</li>
+            <li>Azure OpenAI resource (e.g. GPT-6 Astra)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec--faq" id="faq" data-theme="light" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="faq__head">
+      <p class="kicker rv"><span class="dot"></span>13 — FAQ</p>
+      <h2 class="h-sec rv" id="faq-title">Common questions</h2>
+    </div>
+    <div class="faq__list">
+      <details class="qa rv">
+        <summary>Which apps can I use it with?</summary>
+        <p>You can hand over most Windows apps that open in a window. That includes Office, browsers, messengers, and in-house systems.</p>
+      </details>
+      <details class="qa rv">
+        <summary>What can I teach it?</summary>
+        <p>You can teach how to use an app, the order of repeated tasks, rules it must follow, and your own preferences. It applies what you taught in later tasks.</p>
+      </details>
+      <details class="qa rv">
+        <summary>What if the AI makes a mistake?</summary>
+        <p>It always asks first before anything that can't be undone, such as sending, posting, paying, or deleting. Press Esc once to stop it at any time.</p>
+      </details>
+      <details class="qa rv">
+        <summary>Where does my data go?</summary>
+        <p>It goes only to the Azure OpenAI resource you connect. Chat history stays on this PC.</p>
+      </details>
+      <details class="qa rv">
+        <summary>Can I use my PC while the AI works?</summary>
+        <p>Yes. Keep working in your other windows. morvi moves only during short pauses in your typing.</p>
+      </details>
+      <details class="qa rv">
+        <summary>How do I pay for model usage?</summary>
+        <p>Model usage is billed to the Azure OpenAI resource you connect.</p>
+      </details>
+      <details class="qa rv" data-for="setup">
+        <summary>A warning window appears during installation.</summary>
+        <p>Click "More info", then "Run anyway". We are preparing code signing.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.sheet -->
+</main>
+
+<footer class="foot" data-theme="dark">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="lockup lockup--foot" href="#top" aria-label="morvi, back to top"><img src="../assets/brand/morvi-icon-paper.svg" alt="" width="36" height="36"><span class="wordmark">morvi</span></a>
+        <p class="foot__tag">The AI that works the way you taught it.</p>
+      </div>
+      <nav class="foot__links" aria-label="Footer menu">
+        <a href="#how">How it works</a><a href="#learn">Teach</a><a href="#apps">Apps</a><a href="#files">Files</a><a href="#skills">Skills</a><a href="#safety">Safety</a><a href="#privacy">Data</a><a href="#download">Get started</a><a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <p class="foot__bottom mono"><span>Windows 11</span><span data-rel="version">v0.9.1</span><span>© 2026 morvi</span></p>
+    <p class="foot__wm wordmark" aria-hidden="true">morvi</p>
+  </div>
+</footer>
+
+</body>
+</html>

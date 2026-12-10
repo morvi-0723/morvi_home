@@ -8,6 +8,10 @@
   const mqStatic = window.matchMedia('(max-height: 520px)');
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   let RM = mqReduce.matches;
+  // One script serves both pages: / (Korean) and /en/ (English). Site files resolve from the script's own folder.
+  const EN = /^en/i.test(doc.lang);
+  const ROOT = ((s) => (s ? s.replace(/assets\/js\/main\.js(?:\?.*)?$/, '') : ''))(document.currentScript && document.currentScript.getAttribute('src'));
+  const L = (ko, en) => (EN ? en : ko);
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -65,7 +69,7 @@
         a.removeAttribute('download');
         a.setAttribute('aria-disabled', 'true');
         const label = a.querySelector('span:not(.btn__meta)');
-        if (label) setText(label, '곧 공개됩니다');
+        if (label) setText(label, L('곧 공개됩니다', 'Coming soon'));
       });
       return;
     }
@@ -77,14 +81,14 @@
     set('version', 'v' + R.version);
     set('size', formatBytes(main.bytes));
     $$('[data-dl-link]').forEach((a) => {
-      a.href = main.file + '?v=' + encodeURIComponent(R.commit);
+      a.href = ROOT + main.file + '?v=' + encodeURIComponent(R.commit);
       a.download = String(main.file).split('/').pop();
       a.removeAttribute('aria-disabled');
       const label = a.querySelector('span:not(.btn__meta)');
-      if (label) setText(label, 'Windows용 다운로드');
+      if (label) setText(label, L('Windows용 다운로드', 'Download for Windows'));
     });
     $$('[data-dl-zip]').forEach((a) => {
-      a.href = R.file + '?v=' + encodeURIComponent(R.commit);
+      a.href = ROOT + R.file + '?v=' + encodeURIComponent(R.commit);
       a.download = String(R.file).split('/').pop();
     });
     $$('[data-rel="sha-short"]').forEach((el) => {
@@ -134,6 +138,27 @@
     docx: ['Word 보고서 만들기', '작업 화면과 단계를 문서로.', 'doc', '#2F5FA7'],
     pptx: ['발표 자료 만들기', '내용을 PowerPoint 슬라이드로.', 'slides', '#C2553A'],
   };
+  // English page: [title, one line] per skill.
+  const SKILL_EN = {
+    excel: ['Excel', 'Formulas, sorting, pivots and charts.'],
+    word: ['Word', 'Styles, contents, tables and tracked changes.'],
+    powerpoint: ['PowerPoint', 'Slides, tables, charts and animations.'],
+    office: ['Office basics', 'Ribbon commands through shortcuts.'],
+    outlook: ['Outlook', 'Sort and search mail, calendar, reply drafts.'],
+    'outlook-web': ['Outlook on the web', 'Read and write mail in the browser.'],
+    gmail: ['Gmail', 'Find, reply to and forward mail.'],
+    teams: ['Teams', 'Find and write chat and channel messages.'],
+    kakaotalk: ['KakaoTalk', 'Find the right chat and prepare the message.'],
+    naver: ['Naver', 'Search, map directions, shopping prices.'],
+    coupang: ['Coupang', 'Rocket Delivery filter, prices and reviews.'],
+    powerbi: ['Power BI', 'Report formatting and themes.'],
+    web: ['Web browser', 'Tabs, address bar and pop-ups on any site.'],
+    pdf: ['PDF', 'Read, split, merge and create.'],
+    xlsx: ['Make Excel files', 'Turn chat data into tables and charts.'],
+    docx: ['Make Word reports', 'Turn screens and steps into a document.'],
+    pptx: ['Make slide decks', 'Turn content into PowerPoint slides.'],
+  };
+  if (EN) Object.keys(SKILL_UI).forEach((k) => { if (SKILL_EN[k]) [SKILL_UI[k][0], SKILL_UI[k][1]] = SKILL_EN[k]; });
   // The app's own logo (assets/apps/<file>.svg) for the tile; sources and licenses: assets/apps/SOURCES.md.
   const LOGO = {
     excel: 'excel', xlsx: 'excel', word: 'word', docx: 'word', powerpoint: 'powerpoint', pptx: 'powerpoint',
@@ -170,7 +195,7 @@
     const tile = node('span', 'ico-tile skc__ico' + (logo ? ' ico-tile--logo ico-tile--' + logo : ui[4] ? ' ico-tile--light' : ''));
     if (logo) {
       const img = node('img');
-      img.src = 'assets/apps/' + logo + '.svg';
+      img.src = ROOT + 'assets/apps/' + logo + '.svg';
       img.alt = '';
       img.width = img.height = 30;
       img.decoding = 'async';
@@ -193,7 +218,7 @@
       if (wrap) wrap.hidden = true;
       $$('[data-sk-empty]').forEach((el) => el.classList.add('on'));
     };
-    fetch('downloads/skills/index.json' + (R && R.commit ? '?v=' + encodeURIComponent(R.commit) : ''), { cache: 'no-cache' })
+    fetch(ROOT + 'downloads/skills/index.json' + (R && R.commit ? '?v=' + encodeURIComponent(R.commit) : ''), { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -230,20 +255,21 @@
   /* ---------- the demo: an order list in Excel goes into an SAP purchase order ---------- */
   // material, description, spec, quantity, unit price (KRW), delivery, status, material group
   const ORDER = [
-    { m: 'RM-10021', d: '알루미늄 프레임', sp: 'AL6063 L1200', q: 120, p: 38500, due: '12/18', st: '확정', g: 'ALU' },
-    { m: 'RM-10047', d: '고정 브래킷', sp: 'SUS304 t2.0', q: 400, p: 4200, due: '12/18', st: '확정', g: 'MET' },
-    { m: 'EL-20310', d: '전원 모듈', sp: '24V 5A SMPS', q: 60, p: 92000, due: '12/20', st: '확정', g: 'ELE' },
-    { m: 'PK-30005', d: '포장 박스(대)', sp: '600×400×400', q: 300, p: 1150, due: '12/16', st: '긴급', g: 'PKG' },
+    { m: 'RM-10021', d: L('알루미늄 프레임', 'Aluminum frame'), sp: 'AL6063 L1200', q: 120, p: 38500, due: '12/18', st: L('확정', 'Firm'), g: 'ALU' },
+    { m: 'RM-10047', d: L('고정 브래킷', 'Mounting bracket'), sp: 'SUS304 t2.0', q: 400, p: 4200, due: '12/18', st: L('확정', 'Firm'), g: 'MET' },
+    { m: 'EL-20310', d: L('전원 모듈', 'Power module'), sp: '24V 5A SMPS', q: 60, p: 92000, due: '12/20', st: L('확정', 'Firm'), g: 'ELE' },
+    { m: 'PK-30005', d: L('포장 박스(대)', 'Shipping box (L)'), sp: '600×400×400', q: 300, p: 1150, due: '12/16', st: L('긴급', 'Urgent'), g: 'PKG', hot: true },
   ];
   const TOTAL = ORDER.reduce((a, o) => a + o.q * o.p, 0); // 12,165,000 — the answer in the chat
-  const MSG = '발주목록 엑셀 보고 SAP 구매 오더에 넣어줘';
-  const VENDOR = '100245 (주)한빛부품';
+  const MSG = L('발주목록 엑셀 보고 SAP 구매 오더에 넣어줘', 'Put the order list in Excel into an SAP purchase order');
+  const VENDOR = L('100245 (주)한빛부품', '100245 Hanbit Parts Co.');
   const GRID_ROWS = 16;
   const SAP_ROWS = 8;
   const FIRST = 5; // the order list sits in B5:I8
   // Excel's status bar for the selection B5:I8: numbers are quantity, unit price and amount.
   const NUMS = ORDER.flatMap((o) => [o.q, o.p, o.q * o.p]);
-  const AGG = `평균: ${fmt(Math.floor(NUMS.reduce((a, n) => a + n, 0) / NUMS.length))}    개수: ${ORDER.length * 8}    합계: ${fmt(NUMS.reduce((a, n) => a + n, 0))}`;
+  const AGG = `${L('평균', 'Average')}: ${fmt(Math.floor(NUMS.reduce((a, n) => a + n, 0) / NUMS.length))}    ${L('개수', 'Count')}: ${ORDER.length * 8}    ${L('합계', 'Sum')}: ${fmt(NUMS.reduce((a, n) => a + n, 0))}`;
+  const TOTAL_TXT = fmt(TOTAL);
 
   function buildGrid() {
     const grid = $('[data-grid]');
@@ -260,23 +286,23 @@
       COLS.forEach((c) => {
         let cls = `c${c} r${r}`;
         let v = '';
-        if (r === 1 && c === 'B') { cls += ' ov ttl'; v = '2026년 12월 원자재 발주 목록'; }
-        if (r === 2 && c === 'B') { cls += ' ov sub'; v = '공급업체: (주)한빛부품 (100245) · 작성: 구매팀 김민지 · 2026-12-11'; }
+        if (r === 1 && c === 'B') { cls += ' ov ttl'; v = L('2026년 12월 원자재 발주 목록', 'Raw material orders — December 2026'); }
+        if (r === 2 && c === 'B') { cls += ' ov sub'; v = L('공급업체: (주)한빛부품 (100245) · 작성: 구매팀 김민지 · 2026-12-11', 'Vendor: Hanbit Parts Co. (100245) · Prepared by: Purchasing, M. Kim · 2026-12-11'); }
         if (r === FIRST - 1 && c !== 'A') {
           cls += ' th';
-          v = { B: '자재번호', C: '품명', D: '규격', E: '수량', F: '단위', G: '단가', H: '금액', I: '납기', J: '상태', K: '비고' }[c];
+          v = (EN ? { B: 'Material', C: 'Description', D: 'Spec', E: 'Qty', F: 'Unit', G: 'Price', H: 'Amount', I: 'Due', J: 'Status', K: 'Note' } : { B: '자재번호', C: '품명', D: '규격', E: '수량', F: '단위', G: '단가', H: '금액', I: '납기', J: '상태', K: '비고' })[c];
         }
         if (o && c !== 'A') {
           cls += band;
           const amt = o.q * o.p;
           v = {
             B: o.m, C: o.d, D: o.sp, E: fmt(o.q), F: 'EA', G: fmt(o.p), H: fmt(amt),
-            I: '2026-' + o.due.replace('/', '-'), J: `<b>${o.st}</b>`, K: o.st === '긴급' ? '오전 입고' : '',
+            I: '2026-' + o.due.replace('/', '-'), J: `<b>${o.st}</b>`, K: o.hot ? L('오전 입고', 'AM delivery') : '',
           }[c];
           if ('EGH'.includes(c)) cls += ' num';
           if (c === 'B') cls += ' code';
           if (c === 'H') cls += ' bar';
-          if (c === 'J') cls += ' st' + (o.st === '긴급' ? ' st--hot' : '');
+          if (c === 'J') cls += ' st' + (o.hot ? ' st--hot' : '');
           if ('BCDEFGHI'.includes(c)) {
             cls += ' rng';
             if (r === FIRST) cls += ' rng-t';
@@ -290,11 +316,11 @@
         }
         if (r === last + 1 && c !== 'A') {
           cls += ' tot';
-          if (c === 'C') v = '합계';
+          if (c === 'C') v = L('합계', 'Total');
           if (c === 'E') { cls += ' num'; v = fmt(ORDER.reduce((a, x) => a + x.q, 0)); }
           if (c === 'H') { cls += ' num'; v = fmt(TOTAL); }
         }
-        if (r === last + 3 && c === 'B') { cls += ' ov note'; v = '※ 포장 박스(대)는 긴급 — 12/16 오전 입고 요청. 단가는 2026 하반기 계약 단가 기준.'; }
+        if (r === last + 3 && c === 'B') { cls += ' ov note'; v = L('※ 포장 박스(대)는 긴급 — 12/16 오전 입고 요청. 단가는 2026 하반기 계약 단가 기준.', '※ Shipping boxes are urgent — delivery on 12/16 morning. Prices follow the H2 2026 contract.'); }
         h += `<span class="${cls}">${v}</span>`;
       });
     }
@@ -304,7 +330,9 @@
 
     const items = $('[data-items]');
     if (!items) return;
-    const head = ['', 'S', '품목', 'A', 'I', '자재', '내역', 'PO 수량', 'OUn', 'C', '납품일', '순가격', '통화', '가격단위', '자재그룹', '플랜트'];
+    const head = EN
+      ? ['', 'S', 'Item', 'A', 'I', 'Material', 'Short Text', 'PO Quantity', 'OUn', 'C', 'Deliv. Date', 'Net Price', 'Curr.', 'Per', 'Matl Group', 'Plant']
+      : ['', 'S', '품목', 'A', 'I', '자재', '내역', 'PO 수량', 'OUn', 'C', '납품일', '순가격', '통화', '가격단위', '자재그룹', '플랜트'];
     let s = '<div class="sap__row th">' + head.map((x, j) => `<span class="${j === 7 || j === 11 || j === 13 ? 'num' : ''}">${x}</span>`).join('') + '</div>';
     for (let i = 0; i < SAP_ROWS; i++) {
       const o = ORDER[i];
@@ -617,7 +645,7 @@
     tog(S.tabXl, 'on', B.docked);
     tog(S.sapw, 'is-docked', A.settled);
     tog(S.xlw, 'is-docked', B.settled);
-    setText(S.regionApp, B.docked ? ' · 앱 2개' : docked ? ' · 앱 1개' : '');
+    setText(S.regionApp, B.docked ? L(' · 앱 2개', ' · 2 apps') : docked ? L(' · 앱 1개', ' · 1 app') : '');
     if (S.dock.dataset.app !== active) S.dock.dataset.app = active;
     const place = (el, w, on) => {
       setStyle(el, 'visibility', on ? 'visible' : 'hidden');
@@ -640,14 +668,14 @@
     const busy = c3 >= 0.02 && c3 < 0.74;
     tog(S.stage, 'is-busy', busy);
     let status = '';
-    if (sent && c3 < 0.02) status = '생각 중…';
-    else if (busy) status = '실행 중…';
+    if (sent && c3 < 0.02) status = L('생각 중…', 'Thinking…');
+    else if (busy) status = L('실행 중…', 'Working…');
     if (status) setText(S.status, status);
     tog(S.k.status, 'on', !!status);
 
     // Read the order list in Excel, switch to the SAP tab, fill in the vendor and the items. No save: the AI asks first.
     const onSap = active === 'sap';
-    setText(S.target, !active ? '없음' : onSap ? '구매 오더 생성 - SAP' : '발주목록.xlsx - Excel');
+    setText(S.target, !active ? L('없음', 'None') : onSap ? L('구매 오더 생성 - SAP', 'Create Purchase Order - SAP') : L('발주목록.xlsx - Excel', 'purchase-orders.xlsx - Excel'));
     setText(S.targetP, !active ? '' : onSap ? 'SAPLOGON.EXE' : 'EXCEL.EXE');
     const read = c3 >= 0.1;
     tog(S.xlw, 'show-rng', read);
@@ -674,7 +702,7 @@
     setText(S.itemSel, cur0 ? `${filled} [ ${filled * 10} ] ${cur0.m} , ${cur0.d}` : '');
     tog(S.k.s4, 'on', c3 >= 0.69);
     const checked = c3 >= 0.72;
-    setText(S.sapStatus, checked ? `품목 ${ORDER.length}건 입력 · 합계 ${fmt(TOTAL)} KRW · 저장 전` : '');
+    setText(S.sapStatus, checked ? L(`품목 ${ORDER.length}건 입력 · 합계 ${TOTAL_TXT} KRW · 저장 전`, `${ORDER.length} items entered · total ${TOTAL_TXT} KRW · not saved`) : '');
     tog(S.sapStatus, 'ok', checked);
     tog(S.k.answer, 'on', c3 >= 0.78);
     tog(S.k.result, 'on', c3 >= 0.86);

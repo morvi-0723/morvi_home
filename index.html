@@ -81,15 +81,15 @@
       <p class="chap__kicker mono"><span class="dot"></span><span data-chap-num>01</span> / 03 — 작동 방식 · 예시 화면</p>
       <p class="chap__line"><span class="w" data-w="1">놓고,</span> <span class="w" data-w="2">말하면,</span> <span class="w" data-w="3">움직인다.</span></p>
       <div class="chap__descs">
-        <p class="chap__desc" data-d="1">제어할 앱 창을 왼쪽 영역에 끌어다 놓으세요. morvi가 그 창을 영역에 꼭 맞게 고정합니다.</p>
+        <p class="chap__desc" data-d="1">제어할 앱 창을 왼쪽 영역에 끌어다 놓으세요. SAP와 Excel처럼 여러 앱을 탭으로 함께 둡니다.</p>
         <p class="chap__desc" data-d="2">오른쪽 대화창에 하고 싶은 일을 한국어로 쓰세요. 평소에 말하듯 쓰면 됩니다.</p>
-        <p class="chap__desc" data-d="3">AI가 화면을 보고 실제 마우스와 키보드로 앱을 조작합니다. 무엇을 눌렀는지 단계마다 보여 줍니다.</p>
+        <p class="chap__desc" data-d="3">AI가 앱을 오가며 화면을 읽고, 실제 마우스와 키보드로 입력합니다. 무엇을 했는지 단계마다 보여 줍니다.</p>
       </div>
     </div>
     <ol class="sr-only">
-      <li>놓고: 제어할 앱 창을 왼쪽 영역에 끌어다 놓으면, morvi가 그 창을 영역에 꼭 맞게 고정합니다. 예: 매출.xlsx를 연 Excel 창</li>
-      <li>말하면: 오른쪽 대화창에 할 일을 한국어로 씁니다. 예: "3월 시트 열고 매출 합계 내줘"</li>
-      <li>움직인다: AI가 3월 시트를 클릭하고, D14 셀에 =SUM(D2:D13)을 입력하고, Enter 키를 누릅니다. 그다음 "3월 매출 합계는 ₩184,320,000입니다."라고 답합니다.</li>
+      <li>놓고: 제어할 앱 창을 왼쪽 영역에 끌어다 놓습니다. 여러 앱을 탭으로 함께 둡니다. 예: SAP 구매 오더 생성 화면과 발주목록.xlsx를 연 Excel</li>
+      <li>말하면: 오른쪽 대화창에 할 일을 한국어로 씁니다. 예: "발주목록 엑셀 보고 SAP 구매 오더에 넣어줘"</li>
+      <li>움직인다: AI가 Excel에서 발주 품목 4건을 읽고, SAP 탭으로 바꿔 공급업체와 품목 4건을 입력합니다. 저장하기 전에 사용자에게 묻습니다.</li>
     </ol>
 
     <div class="stage" aria-hidden="true">
@@ -102,28 +102,57 @@
         <div class="win__body">
           <div class="dock">
             <div class="region">
-              <span class="region__label mono">영역 1<span class="region__app"> · 매출.xlsx</span></span>
+              <span class="region__label mono">영역 1<span class="region__app"> · SAP · Excel</span></span>
               <div class="region__empty">
                 <svg class="region__empty-i" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="4"/><path d="M7 18h34M24 23v9m0 0-4-4m4 4 4-4"/></svg>
                 <p class="region__empty-t">앱 창을 여기로 끌어다 놓으세요</p>
-                <p class="region__empty-s">또는 + 를 눌러 실행 중인 앱에서 고르세요</p>
+                <p class="region__empty-s">여러 앱을 탭으로 함께 둘 수 있습니다</p>
               </div>
               <div class="region__hover"></div>
             </div>
-            <div class="xl" data-sheet="1">
-              <div class="xl__bar">
-                <span class="xl__logo"></span>
-                <span class="xl__title">매출.xlsx — Excel</span>
-                <span class="caps caps--sm"><i class="cap cap--min"></i><i class="cap cap--max"></i><i class="cap cap--close"></i></span>
+            <div class="xl" data-app="xl">
+              <div class="apptabs">
+                <span class="apptab apptab--sap" data-apptab="sap"><i class="apptab__ico">SAP</i>구매 오더 생성<b class="ai">AI</b></span>
+                <span class="apptab apptab--xl" data-apptab="xl"><i class="apptab__ico">X</i>발주목록.xlsx<b class="ai">AI</b></span>
+                <span class="apptab__add">+</span>
               </div>
-              <div class="xl__ribbon"><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
-              <div class="xl__fx">
-                <span class="xl__name" data-name>A1</span>
-                <span class="xl__fxl">fx</span>
-                <span class="xl__formula"><span data-formula></span></span>
+              <div class="pane pane--xl">
+                <div class="xl__ribbon"><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                <div class="xl__fx">
+                  <span class="xl__name" data-name>A1</span>
+                  <span class="xl__fxl">fx</span>
+                  <span class="xl__formula"><span data-formula></span></span>
+                </div>
+                <div class="xl__grid" data-grid></div>
+                <div class="xl__tabs"><span class="xl__tab on">12월 발주</span><span class="xl__tab">공급업체</span><span class="xl__plus">+</span></div>
               </div>
-              <div class="xl__grid" data-grid></div>
-              <div class="xl__tabs"><span class="xl__tab" data-tab="1">1월</span><span class="xl__tab" data-tab="2">2월</span><span class="xl__tab" data-tab="3">3월</span><span class="xl__plus">+</span></div>
+              <div class="pane pane--sap">
+                <div class="sg__menu"><i class="sg__mi"></i><span>구매 오더(O)</span><span>편집(E)</span><span>이동(G)</span><span>환경(N)</span><span>시스템(Y)</span><span>도움말(H)</span></div>
+                <div class="sg__tools">
+                  <i class="sg__ok"></i><span class="sg__cmd"></span><i class="sg__dbl">«</i><i class="sg__disk sap__save"></i>
+                  <i class="sg__c sg__c--g">«</i><i class="sg__c sg__c--y">⌃</i><i class="sg__c sg__c--r">×</i>
+                  <i class="sg__sep"></i><i class="sg__ic"></i><i class="sg__ic"></i><i class="sg__sep"></i><i class="sg__pg"></i><i class="sg__pg"></i><i class="sg__pg"></i><i class="sg__pg"></i>
+                  <i class="sg__c sg__c--q">?</i>
+                </div>
+                <div class="sg__title">구매 오더 생성</div>
+                <div class="sg__apptb"><span>문서 개요 설정</span><i class="sg__doc"></i><span>보류</span><span>메시지</span><i class="sg__info">i</i><span>개인 설정</span></div>
+                <div class="sg__body">
+                  <div class="sg__hdr">
+                    <i class="sg__cart"></i>
+                    <span class="sg__f sg__f--dd">NB 표준 PO</span><span class="sg__f sg__f--po"></span>
+                    <span class="sg__l">공급업체</span><span class="sg__f sg__f--vendor sap__f--in" data-vendor></span>
+                    <span class="sg__l sg__l--date">증빙일</span><span class="sg__f sg__f--date">2026.12.11</span>
+                  </div>
+                  <div class="sg__tabs"><span>납품/송장</span><span>조건</span><span>텍스트</span><span>주소</span><span>통신</span><span>파트너</span><span>추가 데이터</span><span class="on">조직 데이터</span><span>상태</span></div>
+                  <div class="sg__org">
+                    <span class="sg__l">구매 조직</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">한빛제조</span>
+                    <span class="sg__l">구매 그룹</span><span class="sg__f sg__f--s">010</span><span class="sg__t">자재구매팀</span>
+                    <span class="sg__l">회사 코드</span><span class="sg__f sg__f--s">1000</span><span class="sg__t">한빛제조(주)</span>
+                  </div>
+                  <div class="sap__items" data-items></div>
+                </div>
+                <div class="sg__status"><span class="sap__status" data-sap-status></span><b class="sg__logo">SAP</b><span class="sg__ins mono">INS</span></div>
+              </div>
             </div>
             <div class="drop-hint"><p>놓으면 도킹됩니다</p></div>
             <div class="busy"><span class="busy__chip"><i></i>AI 제어 중 · Esc로 중지</span></div>
@@ -142,15 +171,15 @@
                 <span class="chip">이 창에서 할 수 있는 일을 알려줘</span>
               </div>
               <div class="chat__scroll">
-                <div class="msg msg--u" data-k="user">3월 시트 열고 매출 합계 내줘</div>
+                <div class="msg msg--u" data-k="user">발주목록 엑셀 보고 SAP 구매 오더에 넣어줘</div>
                 <ol class="steps">
-                  <li data-k="s1"><b>→</b> 클릭: '3월' 시트</li>
-                  <li data-k="s2"><b>→</b> 클릭: D14 셀</li>
-                  <li data-k="s3"><b>→</b> 입력: =SUM(D2:D13)</li>
-                  <li data-k="s4"><b>→</b> 키: Enter</li>
+                  <li data-k="s1"><b>→</b> 읽기: 발주목록.xlsx A2:E5</li>
+                  <li data-k="s2"><b>→</b> 탭 전환: SAP · 구매 오더 생성</li>
+                  <li data-k="s3"><b>→</b> 입력: 공급업체 100245</li>
+                  <li data-k="s4"><b>→</b> 입력: 품목 4건 · 수량 · 단가</li>
                 </ol>
-                <div class="msg msg--a" data-k="answer">3월 매출 합계는 <b>₩184,320,000</b>입니다. D14 셀에 합계 수식을 넣었어요.</div>
-                <p class="result mono" data-k="result"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>완료 · 4단계 · 22초</p>
+                <div class="msg msg--a" data-k="answer">품목 4건을 넣었어요. 합계 <b>₩12,165,000</b>. 저장은 아직 누르지 않았습니다. 확인하고 저장할까요?</div>
+                <p class="result mono" data-k="result"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>완료 · 4단계 · 앱 2개 · 46초</p>
               </div>
             </div>
             <div class="chat__status" data-k="status"><i class="spin"></i><span data-status>생각 중…</span></div>
@@ -257,6 +286,14 @@
 
     <div class="apps">
       <article class="card app rv" style="--i:0">
+        <div class="app__art art-any" aria-hidden="true">
+          <div class="aw"><div class="aw__keys"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i></div><span class="aw__tip mono">'저장' 버튼</span></div>
+        </div>
+        <h3 class="app__t">업무 프로그램</h3>
+        <p class="app__who">SAP GUI · AutoCAD · 사내 ERP · 그룹웨어 …</p>
+        <p class="app__d">전용 연동 없이 화면을 보고 다룹니다. 창으로 열리는 앱이면 무엇이든.</p>
+      </article>
+      <article class="card app rv" style="--i:1">
         <div class="app__art art-browser" aria-hidden="true">
           <div class="aw"><div class="aw__tabs"><i class="on"></i><i></i></div><div class="aw__url mono">example.com</div><div class="aw__page"><i></i><i></i><i class="s"></i><b class="aw__btn">결제하기</b></div></div>
         </div>
@@ -264,29 +301,21 @@
         <p class="app__who">Edge · Chrome · 웨일 · Firefox · Brave · Opera</p>
         <p class="app__d">검색하고, 비교하고, 양식을 채웁니다. 결제와 보내기 전에는 꼭 묻습니다.</p>
       </article>
-      <article class="card app rv" style="--i:1">
+      <article class="card app rv" style="--i:2">
         <div class="app__art art-office" aria-hidden="true">
           <div class="aw"><div class="aw__ribbon"><i></i><i></i><i></i><i class="kt">H</i></div><div class="aw__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i><i></i></div></div>
         </div>
         <h3 class="app__t">Office</h3>
-        <p class="app__who">Excel · PowerPoint · Word</p>
-        <p class="app__d">수식, 피벗 테이블, 차트, 슬라이드를 능숙하게 다룹니다.</p>
+        <p class="app__who">Excel · PowerPoint · Word · Outlook</p>
+        <p class="app__d">다른 앱에 넣을 값을 읽고, 결과를 문서로 정리합니다.</p>
       </article>
-      <article class="card app rv" style="--i:2">
+      <article class="card app rv" style="--i:3">
         <div class="app__art art-talk" aria-hidden="true">
           <div class="aw"><div class="aw__room mono">김철수 팀장님</div><div class="aw__bubbles"><i class="in"></i><i class="in s"></i><i class="me"></i></div><div class="aw__box"></div></div>
         </div>
-        <h3 class="app__t">카카오톡</h3>
-        <p class="app__who">KakaoTalk</p>
+        <h3 class="app__t">메신저</h3>
+        <p class="app__who">카카오톡 · Teams</p>
         <p class="app__d">채팅방을 찾아 메시지를 준비합니다. 보내기 전에는 받는 사람과 내용을 보여 줍니다.</p>
-      </article>
-      <article class="card app rv" style="--i:3">
-        <div class="app__art art-any" aria-hidden="true">
-          <div class="aw"><div class="aw__keys"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i></div><span class="aw__tip mono">'전송' 버튼</span></div>
-        </div>
-        <h3 class="app__t">그 밖의 Windows 앱</h3>
-        <p class="app__who">메모장 · 계산기 · 메일 앱 …</p>
-        <p class="app__d">창으로 열리는 앱이면 무엇이든. 버튼 이름까지 읽어 정확히 누릅니다.</p>
       </article>
     </div>
   </div>
@@ -298,38 +327,66 @@
     <div class="multi__copy">
       <p class="kicker rv"><span class="dot"></span>04 — 여러 앱</p>
       <h2 class="h-sec rv" id="multi-title">앱을 오가는 일도<br>한 번에 맡기세요.</h2>
-      <p class="lead rv">Excel에서 Word로, 메일에서 메신저로. AI가 필요한 앱을 오가며 일합니다.</p>
+      <p class="lead rv">Excel을 보며 SAP에 입력하고, 사양서를 보며 AutoCAD 도면을 채웁니다. AI가 필요한 앱을 오가며 일합니다.</p>
       <ul class="ticks">
         <li class="rv">여러 앱을 탭으로 두고 한 번에 맡깁니다.</li>
+        <li class="rv">한 앱에서 읽은 값을 다른 앱에 정확히 입력합니다.</li>
         <li class="rv">지시에 없는 앱으로 바꿀 때는 먼저 묻습니다.</li>
-        <li class="rv">복사한 내용만 정확히 옮겨 붙입니다.</li>
       </ul>
     </div>
     <div class="multi__demo scrub" data-scrub="multi" aria-hidden="true">
       <div class="mwin">
         <div class="mwin__tabs">
-          <span class="mtab on" data-mt="1"><i class="mtab__ico mtab__ico--x"></i>Excel · 매출.xlsx<b class="ai">AI</b></span>
-          <span class="mtab" data-mt="2"><i class="mtab__ico mtab__ico--w"></i>Word · 보고서.docx<b class="ai">AI</b></span>
-          <span class="mtab" data-mt="3"><i class="mtab__ico mtab__ico--k"></i>카카오톡</span>
+          <span class="mtab on" data-mt="1"><i class="mtab__ico mtab__ico--x"></i>Excel · 펌프 사양서.xlsx<b class="ai">AI</b></span>
+          <span class="mtab" data-mt="2"><i class="mtab__ico mtab__ico--cad"></i>AutoCAD · 펌프실 배치도.dwg<b class="ai">AI</b></span>
           <span class="mtab__add">+</span>
         </div>
         <div class="mwin__body">
           <div class="mapp mapp--x">
-            <div class="mx"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mx">
+              <span class="h">항목</span><span class="h">P-101 사양</span>
+              <span>장비 번호</span><b>P-101</b>
+              <span>유량</span><b>120 m³/h</b>
+              <span>양정</span><b>45 m</b>
+              <span>전동기 출력</span><b>22 kW</b>
+              <span>회전수</span><b>1,750 rpm</b>
+              <span>재질</span><b>SCS13</b>
+            </div>
           </div>
-          <div class="mapp mapp--w">
-            <div class="mw"><i class="t"></i><i></i><i></i><i class="s"></i><div class="mw__table"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="mapp mapp--cad">
+            <div class="cad">
+              <div class="cad__canvas">
+                <svg viewBox="0 0 260 200" aria-hidden="true">
+                  <path class="cad__wall" d="M14 14h232v172H14Z"/>
+                  <path class="cad__pipe" d="M14 78h36M98 78h66v-40h82"/>
+                  <circle class="cad__pump" cx="74" cy="78" r="24"/><path class="cad__pump" d="M60 78h28M74 64v28"/>
+                  <path class="cad__dim" d="M50 118h48M50 113v10M98 113v10"/>
+                  <text class="cad__tag" x="56" y="46">P-101</text>
+                  <path class="cad__sel" d="M44 48h60v60H44Z"/>
+                </svg>
+                <span class="cad__cmd mono">명령: ATTEDIT</span>
+              </div>
+              <div class="cad__props">
+                <p class="cad__ph">특성 · 블록 속성</p>
+                <span>장비번호</span><b data-v>P-101</b>
+                <span>유량</span><b data-v>120 m³/h</b>
+                <span>양정</span><b data-v>45 m</b>
+                <span>출력</span><b data-v>22 kW</b>
+                <span>회전수</span><b data-v>1,750 rpm</b>
+                <span>재질</span><b data-v>SCS13</b>
+              </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="mchat">
-        <div class="msg msg--u">‘매출.xlsx’의 표를 복사해서 ‘보고서.docx’에 붙여넣어줘</div>
+        <div class="msg msg--u">펌프 사양서 보고 도면의 P-101 블록 속성 채워줘</div>
         <ol class="steps">
-          <li data-ms="1"><b>→</b> 클릭: '3월' 시트</li>
-          <li data-ms="2"><b>→</b> 키: Ctrl+A</li>
-          <li data-ms="3"><b>→</b> 키: Ctrl+C</li>
-          <li data-ms="4"><b>→</b> 앱 전환: Word · 보고서.docx</li>
-          <li data-ms="5"><b>→</b> 키: Ctrl+V</li>
+          <li data-ms="1"><b>→</b> 읽기: 사양서 B2:B7</li>
+          <li data-ms="2"><b>→</b> 탭 전환: AutoCAD · 펌프실 배치도.dwg</li>
+          <li data-ms="3"><b>→</b> 클릭: 블록 P-101</li>
+          <li data-ms="4"><b>→</b> 명령: ATTEDIT</li>
+          <li data-ms="5"><b>→</b> 입력: 속성 6개</li>
         </ol>
       </div>
     </div>

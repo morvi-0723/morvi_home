@@ -227,41 +227,56 @@
       .catch(fail);
   }
 
-  /* ---------- the spreadsheet in the demo ---------- */
-  const BRANCH = ['서울 본점', '강남점', '판교점', '부산점', '대구점', '인천점', '광주점', '대전점', '수원점', '울산점', '창원점', '제주점'];
-  const OWNER = ['김민준', '이서연', '박지호', '최유진', '정하준', '강서윤', '조도윤', '윤지아', '장시우', '임하은', '한주원', '오채원'];
-  const JAN = [22640000, 19870000, 17210000, 16950000, 14020000, 14310000, 12880000, 12470000, 15060000, 11540000, 9980000, 7920000];
-  const MAR = [24180000, 21560000, 18940000, 17320000, 14870000, 15240000, 12630000, 13050000, 16480000, 11270000, 10140000, 8640000];
-  const JAN_D = ['−3.1%', '+1.2%', '+2.4%', '−0.8%', '+3.3%', '+0.6%', '−1.9%', '+2.2%', '+1.1%', '−2.7%', '+0.4%', '+3.8%'];
-  const MAR_D = ['+6.8%', '+8.5%', '+10.1%', '+2.2%', '+6.1%', '+6.5%', '−1.9%', '+4.7%', '+9.4%', '−2.3%', '+1.6%', '+9.1%'];
-  const SUM = MAR.reduce((a, b) => a + b, 0); // 184,320,000 — the answer in the chat
-  const MSG = '3월 시트 열고 매출 합계 내줘';
-  const FORMULA = '=SUM(D2:D13)';
+  /* ---------- the demo: an order list in Excel goes into an SAP purchase order ---------- */
+  // [material, description, quantity, unit price (KRW), delivery]
+  const ORDER = [
+    ['RM-10021', '알루미늄 프레임', 120, 38500, '12/18'],
+    ['RM-10047', '고정 브래킷', 400, 4200, '12/18'],
+    ['EL-20310', '전원 모듈', 60, 92000, '12/20'],
+    ['PK-30005', '포장 박스(대)', 300, 1150, '12/16'],
+  ];
+  const TOTAL = ORDER.reduce((a, o) => a + o[2] * o[3], 0); // 12,165,000 — the answer in the chat
+  const MSG = '발주목록 엑셀 보고 SAP 구매 오더에 넣어줘';
+  const VENDOR = '100245 (주)한빛부품';
+  const GRID_ROWS = 12;
+  const SAP_ROWS = 6;
 
   function buildGrid() {
     const grid = $('[data-grid]');
     if (!grid) return;
-    const cell = (cls, html, attr = '') => `<span class="${cls}"${attr}>${html}</span>`;
-    const tone = (d) => (d.startsWith('+') ? 'up' : 'dn');
+    const cell = (cls, html) => `<span class="${cls}">${html}</span>`;
     let h = cell('hd', '');
     ['A', 'B', 'C', 'D', 'E'].forEach((c) => { h += cell(`hd c${c}`, c); });
-    h += cell('hd', '1') + cell('th cA', '지점') + cell('th cB', '담당') + cell('th cC num', '전월 대비') + cell('th cD num', '매출(원)') + cell('cE', '');
-    for (let i = 0; i < 12; i++) {
-      const r = i + 2;
-      const mid = r >= 5 && r <= 11 ? ' rmid' : '';
-      const rng = ' rng' + (r === 2 ? ' rng-t' : '') + (r === 13 ? ' rng-b' : '');
-      h += cell('hd' + mid, String(r)) + cell('cA' + mid, BRANCH[i]) + cell('cB' + mid, OWNER[i])
-        + cell('cC num' + mid, `<span class="v1 ${tone(JAN_D[i])}">${JAN_D[i]}</span><span class="v3 ${tone(MAR_D[i])}">${MAR_D[i]}</span>`)
-        + cell('cD num' + rng + mid, `<span class="v1">${fmt(JAN[i])}</span><span class="v3">${fmt(MAR[i])}</span>`)
-        + cell('cE' + mid, '');
-      if (r === 4) {
-        h += cell('hd rowell', '⋮') + cell('cA rowell', '⋮') + cell('cB rowell', '') + cell('cC rowell', '') + cell('cD num rowell', '⋮') + cell('cE rowell', '');
-      }
+    h += cell('hd', '1') + cell('th cA', '자재번호') + cell('th cB', '품명') + cell('th cC num', '수량') + cell('th cD num', '단가(원)') + cell('th cE', '납기');
+    for (let r = 2; r <= GRID_ROWS; r++) {
+      const o = ORDER[r - 2];
+      const in4 = !!o;
+      const rng = (c) => (in4 ? ' rng' + (r === 2 ? ' rng-t' : '') + (r === ORDER.length + 1 ? ' rng-b' : '') + (c === 'A' ? ' rng-l' : '') + (c === 'E' ? ' rng-r' : '') : '');
+      const tail = r > 7 ? ' rmid' : '';
+      h += cell('hd' + tail, String(r))
+        + cell('cA code' + rng('A') + (r === 2 ? ' a2' : '') + tail, o ? o[0] : '')
+        + cell('cB' + rng('B') + tail, o ? o[1] : '')
+        + cell('cC num' + rng('C') + tail, o ? fmt(o[2]) : '')
+        + cell('cD num' + rng('D') + tail, o ? fmt(o[3]) : '')
+        + cell('cE' + rng('E') + (r === ORDER.length + 1 ? ' e5' : '') + tail, o ? o[4] : '');
     }
-    h += cell('hd', '14') + cell('th cA', '합계') + cell('cB', '') + cell('cC', '') + cell('cD num d14', '', ' data-d14') + cell('cE', '');
     grid.innerHTML = h;
-  }
 
+    const items = $('[data-items]');
+    if (!items) return;
+    let s = '<div class="sap__row th"><span class="sel"></span><span class="ck">S</span><span>품목</span><span>A</span><span>I</span><span>자재</span><span>내역</span><span class="num">PO 수량</span><span>단위</span><span>납품일</span><span class="num">순가격</span><span>통화</span></div>';
+    for (let i = 0; i < SAP_ROWS; i++) {
+      const o = ORDER[i];
+      const v = (x) => (o ? `<span class="v">${x}</span>` : '');
+      s += `<div class="sap__row" data-row="${i}"><span class="sel"></span><span class="ck"></span><span>${v((i + 1) * 10)}</span><span></span><span></span>`
+        + `<span>${v(o ? o[0] : '')}</span><span>${v(o ? o[1] : '')}</span>`
+        + `<span class="num">${v(o ? fmt(o[2]) : '')}</span><span>${v(o ? 'EA' : '')}</span><span>${v(o ? '2026.' + o[4].replace('/', '.') : '')}</span>`
+        + `<span class="num">${v(o ? fmt(o[3]) : '')}</span><span class="cur">KRW</span></div>`;
+    }
+    items.innerHTML = s;
+    // Column classes (k0…k11) let narrow screens drop SAP columns.
+    $$('.sap__row', items).forEach((r) => [...r.children].forEach((c, j) => c.classList.add('k' + j)));
+  }
   /* ---------- story: hero → app window → 놓고, 말하면, 움직인다. ---------- */
   const S = {};
   let M = null;
@@ -290,10 +305,15 @@
     S.chat = $('.chat');
     S.region = $('.region');
     S.xl = $('.xl');
-    S.tab3 = $('.xl__tab[data-tab="3"]');
-    S.d14 = $('[data-d14]');
+    S.tabSap = $('.apptab--sap');
+    S.a2 = $('.xl__grid .a2');
+    S.e5 = $('.xl__grid .e5');
     S.name = $('[data-name]');
     S.formula = $('[data-formula]');
+    S.vendor = $('[data-vendor]');
+    S.rows = $$('[data-row]');
+    S.sapStatus = $('[data-sap-status]');
+    S.save = $('.sap__save');
     S.cursor = $('.cursor');
     S.target = $('[data-target]');
     S.targetP = $('[data-target-p]');
@@ -396,14 +416,24 @@
       rL: 14 * s,
       rR: 16 * s,
       xl: { x: xo.x, y: xo.y, w: S.xl.offsetWidth, h: S.xl.offsetHeight },
-      tab3: center(S.tab3),
-      d14: center(S.d14),
       regionC: center(S.region),
       storyTop,
       coverStart: sheetTop - vh,
       coverEnd: sheetTop,
     };
     M.span = Math.max(1, M.coverStart - M.storyTop);
+    // The points the AI's pointer visits; the SAP pane is measured while it is shown.
+    const app = S.xl.dataset.app;
+    S.xl.dataset.app = 'xl';
+    const a2 = center(S.a2);
+    const e5 = center(S.e5);
+    M.rng = { x: (a2.x + e5.x) / 2, y: (a2.y + e5.y) / 2 };
+    M.tabSap = center(S.tabSap);
+    S.xl.dataset.app = 'sap';
+    M.vendor = center(S.vendor);
+    M.row0 = center(S.rows[0]);
+    M.rowH = S.rows[0].offsetHeight;
+    S.xl.dataset.app = app;
     // Chat log auto-scroll: where each message ends inside the scroller (layout px, before scaling).
     M.logH = S.log.clientHeight;
     M.logItems = ['user', 's1', 's2', 's3', 's4', 'answer', 'result'].map((k) => {
@@ -532,9 +562,6 @@
     setStyle(S.xl, 'opacity', appear.toFixed(3));
     const settled = docked && seg(c1, 0.66, 0.8) >= 1;
     setStyle(S.xl, 'transform', settled ? 'none' : `translate(${(px - X.x).toFixed(2)}px, ${(py - X.y).toFixed(2)}px) scale(${pk.toFixed(4)})`);
-    setText(S.target, docked ? '매출.xlsx - Excel' : '없음');
-    setText(S.targetP, docked ? 'EXCEL.EXE' : '');
-
     // Chapter 2 — 말하면: the request is typed and sent.
     const c2 = seg(p, 0.44, 0.58);
     const sent = c2 >= 0.74;
@@ -555,26 +582,38 @@
     if (status) setText(S.status, status);
     tog(S.k.status, 'on', !!status);
 
-    const sheet3 = c3 >= 0.17;
-    if (S.xl.dataset.sheet !== (sheet3 ? '3' : '1')) S.xl.dataset.sheet = sheet3 ? '3' : '1';
-    tog(S.k.s1, 'on', sheet3);
-    const sel = c3 >= 0.35;
-    tog(S.xl, 'sel-d14', sel);
-    setText(S.name, sel ? 'D14' : 'A1');
-    tog(S.k.s2, 'on', sel);
-    const fChars = Math.round(seg(c3, 0.38, 0.56) * FORMULA.length);
-    const entered = c3 >= 0.62;
-    const typing = !entered && fChars > 0;
-    setText(S.d14, entered ? fmt(SUM) : typing ? FORMULA.slice(0, fChars) : '');
-    setText(S.formula, entered ? FORMULA : typing ? FORMULA.slice(0, fChars) : '');
-    tog(S.d14, 'edit', typing);
-    tog(S.d14, 'sum', entered);
-    tog(S.xl, 'show-rng', typing && fChars >= 5);
-    tog(S.k.s3, 'on', c3 >= 0.58);
-    tog(S.k.s4, 'on', entered);
+    // Read the order list in Excel, switch to the SAP tab, fill in the vendor and the items. No save: the AI asks first.
+    const onSap = c3 >= 0.28;
+    const app = onSap ? 'sap' : 'xl';
+    if (S.xl.dataset.app !== app) S.xl.dataset.app = app;
+    setText(S.target, !docked ? '없음' : onSap ? '구매 오더 생성 - SAP' : '발주목록.xlsx - Excel');
+    setText(S.targetP, !docked ? '' : onSap ? 'SAPLOGON.EXE' : 'EXCEL.EXE');
+    const read = c3 >= 0.1;
+    tog(S.xl, 'show-rng', read && !onSap);
+    setText(S.name, read ? 'A2:E5' : 'A1');
+    setText(S.formula, read ? ORDER[0][0] : '');
+    tog(S.k.s1, 'on', c3 >= 0.16);
+    tog(S.k.s2, 'on', onSap);
+    const vChars = Math.round(seg(c3, 0.37, 0.45) * 6);
+    const vDone = c3 >= 0.46;
+    setText(S.vendor, vDone ? VENDOR : VENDOR.slice(0, vChars));
+    tog(S.vendor, 'focus', c3 >= 0.36 && !vDone);
+    tog(S.vendor, 'filled', vDone);
+    tog(S.k.s3, 'on', vDone);
+    let filled = 0;
+    S.rows.forEach((row, i) => {
+      const on = i < ORDER.length && c3 >= 0.55 + 0.04 * i;
+      if (on) filled = i + 1;
+      tog(row, 'on', on);
+      tog(row, 'new', on);
+    });
+    S.rows.forEach((row, i) => tog(row, 'focus', c3 >= 0.53 && c3 < 0.72 && i === Math.min(filled, ORDER.length - 1)));
+    tog(S.k.s4, 'on', c3 >= 0.69);
+    const checked = c3 >= 0.72;
+    setText(S.sapStatus, checked ? `품목 ${ORDER.length}건 입력 · 합계 ${fmt(TOTAL)} KRW · 저장 전` : '');
+    tog(S.sapStatus, 'ok', checked);
     tog(S.k.answer, 'on', c3 >= 0.78);
     tog(S.k.result, 'on', c3 >= 0.86);
-
     // Keep the newest message in view, like a chat that scrolls itself.
     let lastBottom = 0;
     M.logItems.forEach((it) => { if (it.el.classList.contains('on')) lastBottom = Math.max(lastBottom, it.bottom); });
@@ -596,21 +635,19 @@
       const start = { x: M.regionC.x, y: M.regionC.y + 40 };
       let cx;
       let cy;
-      if (c3 < 0.17) {
-        const t = ease(seg(c3, 0.03, 0.16));
-        cx = lerp(start.x, M.tab3.x, t);
-        cy = lerp(start.y, M.tab3.y, t);
-      } else if (c3 < 0.36) {
-        const t = ease(seg(c3, 0.2, 0.34));
-        cx = lerp(M.tab3.x, M.d14.x, t);
-        cy = lerp(M.tab3.y, M.d14.y, t);
-      } else {
-        // After the click the pointer drifts out of the cell so the typing and the result stay visible.
-        const t = easeOut(seg(c3, 0.37, 0.47));
-        cx = M.d14.x + t * 46;
-        cy = M.d14.y + t * 40;
-      }
-      cur = { x: cx, y: cy, o: Math.min(seg(c3, 0, 0.04), 1 - seg(c3, 0.66, 0.78)) };
+      const path = [start, M.rng, M.tabSap, M.vendor, M.row0];
+      const legs = [[0.03, 0.12], [0.18, 0.27], [0.3, 0.35], [0.48, 0.52]];
+      let k = 0;
+      while (k < legs.length - 1 && c3 >= legs[k + 1][0]) k++;
+      const t = ease(seg(c3, legs[k][0], legs[k][1]));
+      cx = lerp(path[k].x, path[k + 1].x, t);
+      cy = lerp(path[k].y, path[k + 1].y, t);
+      if (c3 >= 0.53) {
+        // The pointer steps down the rows as they fill, then leaves the table in view.
+        const d = Math.min(filled, ORDER.length) * (M.rowH || 0);
+        cx += 40 * easeOut(seg(c3, 0.53, 0.6));
+        cy += d;
+      }      cur = { x: cx, y: cy, o: Math.min(seg(c3, 0, 0.04), 1 - seg(c3, 0.66, 0.78)) };
     }
     if (cur) {
       setStyle(S.cursor, 'opacity', cur.o.toFixed(3));
@@ -618,8 +655,7 @@
     } else {
       setStyle(S.cursor, 'opacity', '0');
     }
-    if (prevC3 < 0.17 && c3 >= 0.17) pulseCursor();
-    if (prevC3 < 0.35 && c3 >= 0.35) pulseCursor();
+    [0.28, 0.36, 0.53].forEach((at) => { if (prevC3 < at && c3 >= at) pulseCursor(); });
     prevC3 = c3;
   }
 
@@ -643,15 +679,17 @@
   function renderMulti(el, q) {
     const tabs = el._tabs || (el._tabs = $$('.mtab', el));
     const steps = el._steps || (el._steps = $$('[data-ms]', el));
-    const switched = q >= 0.56;
+    const switched = q >= 0.3;
     tog(tabs[0], 'on', !switched);
     tog(tabs[1], 'on', switched);
     tog(tabs[0], 'ai-on', q >= 0.06 && !switched);
     tog(tabs[1], 'ai-on', switched && q < 0.92);
     tog(el, 'app-2', switched);
-    tog(el, 'sel-all', q >= 0.26 && !switched);
+    tog(el, 'sel-all', q >= 0.12 && !switched);
+    tog(el, 'picked', q >= 0.44);
+    tog(el, 'attedit', q >= 0.56);
     tog(el, 'pasted', q >= 0.72);
-    [0.12, 0.26, 0.4, 0.56, 0.72].forEach((t, i) => tog(steps[i], 'on', q >= t));
+    [0.12, 0.3, 0.44, 0.56, 0.72].forEach((t, i) => tog(steps[i], 'on', q >= t));
   }
 
   function renderTimeline(el, q) {

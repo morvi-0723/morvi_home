@@ -36,9 +36,12 @@ TEXT = {
         "close": "Keep your apps. Say the task in one sentence.",
         "meta": "Windows 11 · <b>morvi-0723.github.io/morvi_home</b>",
         "tags": {"dock": "Dock an app", "task": "One-sentence request", "cad": "Case study · AutoCAD 2027",
-                 "log": "Activity log", "skills": "Skills & learning"},
+                 "bom": "Case study · Excel BOM → AutoCAD", "log": "Activity log", "skills": "Skills & learning"},
         "ask_label": "Request",
-        "ask": "Design a 59 m² house with 2 bedrooms, a living room, a bathroom and a kitchen. Include all dimensions.",
+        "ask": ("Read the furniture BOM in the Excel tab and lay out the office in AutoCAD. Use the exact sizes and "
+                "quantities, place each item in its zone, put furniture on the layer listed, label each item with its "
+                "tag, add dimensions showing the real size of every item and the overall room dimensions, and add a "
+                "BOM table to the drawing."),
         "ff": "{}× speed",
         "safe_title": "It asks<br><em>before it sends.</em>",
         "safe_text": "Email, messages, deleting: anything you cannot undo waits for your OK.",
@@ -95,7 +98,7 @@ def main():
                 shot("safety", {"type": "safe", "title": t["safe_title"], "text": t["safe_text"],
                                 "img": "data:image/png;base64," + base64.b64encode((out / "confirm.png").read_bytes()).decode()}, opaque=True)
                 for scene in data["scenes"]:
-                    for i, line in enumerate(scene[lang]):
+                    for i, line in enumerate(scene.get(lang, [])):
                         shot(f"sub_{scene['id']}_{i}", {"type": "sub", "text": line["sub"]})
                 page.close()
                 print(lang, "overlays:", len(list(out.glob("*.png"))))

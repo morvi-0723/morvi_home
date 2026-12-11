@@ -42,6 +42,8 @@ body { font-family: var(--f-kr); color: var(--paper); -webkit-font-smoothing: an
   background: var(--lime); color: var(--ink); box-shadow: 0 30px 90px rgba(0,0,0,.45); }
 .ask small { display: block; font-size: 26px; font-weight: 600; opacity: .62; margin-bottom: 14px; }
 .ask p { font-size: 52px; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; }
+.ask.long { width: 1440px; }
+.ask.long p { font-size: 38px; line-height: 1.42; }
 
 /* fast-forward badge */
 .ff { position: absolute; right: 56px; top: 48px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
@@ -72,7 +74,7 @@ window.render = (spec) => {
       break;
     case 'sub': s.innerHTML = `<div class="sub">${esc(spec.text)}</div>`; break;
     case 'tag': s.innerHTML = `<div class="tag"><i></i>${esc(spec.text)}</div>`; break;
-    case 'ask': s.innerHTML = `<div class="ask"><small>${esc(spec.label)}</small><p>${esc(spec.text)}</p></div>`; break;
+    case 'ask': s.innerHTML = `<div class="ask${spec.text.length > 160 ? ' long' : ''}"><small>${esc(spec.label)}</small><p>${esc(spec.text)}</p></div>`; break;
     case 'dim': s.innerHTML = '<div style="position:absolute;inset:0;background:rgba(8,14,12,.55)"></div>'; break;
     case 'ff': s.innerHTML = `<div class="ff">${FF}${esc(spec.text)}</div>`; break;
     case 'safe': s.innerHTML = `<div class="safe"><div><h2>${spec.title}</h2><p>${esc(spec.text)}</p></div><img src="${spec.img}" alt=""></div>`; break;

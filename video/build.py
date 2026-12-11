@@ -41,7 +41,7 @@ def trim_voice(lang, data):
            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
     out = {}
     for scene in data["scenes"]:
-        for i, _ in enumerate(scene[lang]):
+        for i, _ in enumerate(scene.get(lang, [])):
             name = f"{scene['id']}_{i}"
             run(["-i", src / f"{name}.wav", "-af", cut, "-ar", 48000, "-ac", 1, dst / f"{name}.wav"])
             out[name] = seconds(dst / f"{name}.wav")
@@ -60,7 +60,7 @@ def source(path, lang):
 def privacy(i, shot, lang, cfg):
     """Blur the personal bits (e.g. the account photo in Excel's title bar) of morvi captures, before any zoom."""
     path = shot.get("image") or shot.get("video")
-    rects = cfg.get("blur", {}).get(lang, []) if path.startswith("captures/") else []
+    rects = shot.get("blur") or (cfg.get("blur", {}).get(lang, []) if path.startswith("captures/") else [])
     head, last = "", "{IDX}:v"
     for j, (x, y, w, h) in enumerate(rects):
         head += (f"[{last}]split[p{i}{j}a][p{i}{j}b];[p{i}{j}b]crop={w}:{h}:{x}:{y},boxblur=6:2[p{i}{j}k];"
@@ -104,8 +104,9 @@ def shot_filter(i, shot, dur, fps, lang, inputs, cfg):
 
 def build_scene(lang, scene, cfg, lines, dur, out):
     fps, xf = cfg["fps"], 0.4
-    # A shot value can differ by language: {"ko": ..., "en": ...}.
-    shots = [{k: (v[lang] if isinstance(v, dict) else v) for k, v in s.items()} for s in scene["shots"]]
+    # A shot value can differ by language: {"ko": ..., "en": ...}; so can the whole shot list.
+    shots = scene["shots"][lang] if isinstance(scene["shots"], dict) else scene["shots"]
+    shots = [{k: (v[lang] if isinstance(v, dict) else v) for k, v in s.items()} for s in shots]
     # Shots inside a scene share its length by weight and cross-fade into each other.
     weights = [s.get("weight", 1) for s in shots]
     room = dur + xf * (len(shots) - 1)
@@ -157,14 +158,16 @@ def srt_time(t):
 def build(lang):
     data = json.loads((HERE / "narration.json").read_text(encoding="utf-8"))
     cfg = json.loads((HERE / "timeline.json").read_text(encoding="utf-8"))
-    text = {s["id"]: s[lang] for s in data["scenes"]}
+    text = {s["id"]: s.get(lang, []) for s in data["scenes"]}
     voice = trim_voice(lang, data)
     folder = WORK / "build" / lang
     out_dir = WORK / "out"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     plan, t0 = [], 0.0
-    for k, scene in enumerate(cfg["scenes"]):
+    # A scene can be limited to some languages: "langs": ["en"].
+    scenes = [s for s in cfg["scenes"] if lang in s.get("langs", [lang])]
+    for k, scene in enumerate(scenes):
         lead = scene.get("lead", cfg["lead"])
         tail = scene.get("tail", cfg["tail"])
         lines, t = [], lead
@@ -172,7 +175,8 @@ def build(lang):
             name = f"{scene['id']}_{i}"
             lines.append((name, t, voice[name]))
             t += voice[name] + cfg["gap"]
-        dur = max(scene["min"], t - cfg["gap"] + tail)
+        low = scene["min"][lang] if isinstance(scene["min"], dict) else scene["min"]
+        dur = max(low, t - cfg["gap"] + tail)
         plan.append((scene, lines, dur, t0))
         t0 += dur - cfg["xfade"]
     total = t0 + cfg["xfade"]

@@ -1,11 +1,12 @@
 """Synthesize the narration with Azure Speech in the Foundry resource aif-koce-001 (Entra ID sign-in, no key).
 
 One WAV per sentence: work/tts/<lang>/<scene>_<n>.wav, and work/tts/<lang>/durations.json (seconds).
-Run: python video/tts.py   (needs `az login`; the work folder is MORVI_VIDEO_WORK or C:/Users/<you>/Videos/morvi_video)
+Run: python video/tts.py [ko] [en]   (needs `az login`; the work folder is MORVI_VIDEO_WORK or C:/Users/<you>/Videos/morvi_video)
 """
 import json
 import os
 import subprocess
+import sys
 import urllib.request
 import wave
 from pathlib import Path
@@ -45,12 +46,12 @@ def synth(header, voice, lang, text, out):
 def main():
     data = json.loads((HERE / "narration.json").read_text(encoding="utf-8"))
     header = auth()
-    for lang in ("ko", "en"):
+    for lang in sys.argv[1:] or ("ko", "en"):
         folder = WORK / "tts" / lang
         folder.mkdir(parents=True, exist_ok=True)
         durations = {}
         for scene in data["scenes"]:
-            for i, line in enumerate(scene[lang]):
+            for i, line in enumerate(scene.get(lang, [])):
                 name = f"{scene['id']}_{i}"
                 durations[name] = round(synth(header, data["voices"][lang], lang, line.get("say", line["sub"]),
                                               folder / f"{name}.wav"), 3)

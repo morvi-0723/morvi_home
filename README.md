@@ -192,6 +192,8 @@ $py = "D:\dev\pc_app_control\.venv\Scripts\python.exe"
 - `timeline.json`의 값은 언어별로 다를 수 있습니다: `{"ko": …, "en": …}`(예: 녹화마다 다른 시작 시각, 배속). 장면의 `shots`와 `min`도 언어별로 줄 수 있습니다. `"langs": ["en"]`인 장면은 그 언어에만 들어갑니다. 문장이 없는 언어의 장면은 내레이션 없이 쓰입니다.
 - `timeline.json`의 `blur`는 morvi 캡처에서 가릴 곳(Excel 제목 표시줄의 계정 사진)입니다. 언어별 좌표이고, 1920x1080 캡처 기준입니다. 샷에 `blur`를 주면 그 값을 씁니다.
 - 요청 말풍선의 글이 160자를 넘으면 작은 글꼴로 그립니다.
+- AutoCAD 사례 뒤의 `more` 장면은 다른 반복 업무 예(Excel→ERP, Excel→PowerPoint, Outlook→CRM, PDF→Excel)를 한 줄씩 보여 줍니다. 문구와 아이콘은 `render_overlays.py`의 `apps`에 있습니다. 아이콘은 `assets\apps\`의 파일 이름이고, 아이콘이 없는 앱(ERP, CRM)은 글자 타일로 그립니다.
+- 사례 녹화는 영문 화면 하나를 두 언어가 같이 씁니다. AutoCAD 작업은 50배속으로 약 10초입니다.
 - 문구는 담백하게 씁니다. 과장, 감탄, 질문형 문장을 쓰지 않습니다.
 
 ## 브랜드

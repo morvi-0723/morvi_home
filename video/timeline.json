@@ -183,7 +183,7 @@
     "ko",
     "en"
    ],
-   "min": 11,
+   "min": 7.5,
    "tag": "bom",
    "shots": [
     {
@@ -211,7 +211,7 @@
     "ko",
     "en"
    ],
-   "min": 12,
+   "min": 6.5,
    "tag": "bom",
    "shots": [
     {
@@ -227,9 +227,9 @@
     "ko",
     "en"
    ],
-   "min": 21.5,
+   "min": 10.5,
    "tag": "bom",
-   "ff": 25,
+   "ff": 50,
    "shots": [
     {
      "video": "cad/en/bom_run.mp4",
@@ -244,20 +244,48 @@
     "ko",
     "en"
    ],
-   "min": 12,
+   "min": 6,
    "tag": "bom",
    "shots": [
     {
-     "video": "cad/en/bom_table.mp4",
-     "in": 1,
-     "speed": 1,
-     "weight": 0.45
+     "video": "cad/en/bom_final.mp4",
+     "in": 2,
+     "speed": 1
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "min": 15,
+   "shots": [
+    {
+     "image": "overlays/{lang}/apps_0.png",
+     "zoom": [
+      1.0,
+      1.02
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "png": "apps_1",
+     "from": 2.6,
+     "to": 99
     },
     {
-     "video": "cad/en/bom_final.mp4",
-     "in": 0,
-     "speed": 1,
-     "weight": 0.55
+     "png": "apps_2",
+     "from": 4.2,
+     "to": 99
+    },
+    {
+     "png": "apps_3",
+     "from": 5.800000000000001,
+     "to": 99
+    },
+    {
+     "png": "apps_4",
+     "from": 7.4,
+     "to": 99
     }
    ]
   },

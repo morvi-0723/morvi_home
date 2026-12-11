@@ -121,19 +121,12 @@
       "id": "bom_ask",
       "ko": [
         {
-          "sub": "할 일은 평소 쓰는 말로 요청합니다."
-        },
-        {
-          "sub": "Excel의 가구 목록을 보고 사무실을 배치해 달라고 했습니다.",
-          "say": "엑셀의 가구 목록을 보고 사무실을 배치해 달라고 했습니다."
+          "sub": "Excel의 가구 목록을 보고 AutoCAD에 사무실을 배치해 달라고 했습니다."
         }
       ],
       "en": [
         {
-          "sub": "Then say what you need, in plain words."
-        },
-        {
-          "sub": "We asked it to lay out an office from the furniture BOM in Excel."
+          "sub": "We asked it to lay out an office in AutoCAD from a furniture list in Excel."
         }
       ]
     },
@@ -141,19 +134,12 @@
       "id": "bom_read",
       "ko": [
         {
-          "sub": "Excel 탭에서 크기, 수량, 배치 구역과 도면층을 읽습니다.",
-          "say": "엑셀 탭에서 크기, 수량, 배치 구역과 도면층을 읽습니다."
-        },
-        {
-          "sub": "별도 연동이나 플러그인 없이, 사람이 보듯 화면을 읽습니다."
+          "sub": "먼저 Excel 탭에서 크기, 수량, 구역을 읽습니다."
         }
       ],
       "en": [
         {
-          "sub": "morvi opens the Excel tab and reads the list: sizes, quantities, zones and layers."
-        },
-        {
-          "sub": "No integrations. No plug-ins. It reads the screen like a person."
+          "sub": "First it reads sizes, quantities and zones in the Excel tab."
         }
       ]
     },
@@ -161,27 +147,19 @@
       "id": "bom_run",
       "ko": [
         {
-          "sub": "AutoCAD로 돌아가 목록에 맞춰 작업합니다.",
-          "say": "오토캐드로 돌아가 목록에 맞춰 작업합니다."
+          "sub": "AutoCAD로 넘어가 실제 크기로 배치하고, 치수와 목록표를 넣습니다."
         },
         {
-          "sub": "치수와 목록표를 넣고, 결과가 Excel과 맞는지 확인합니다.",
-          "say": "치수와 목록표를 넣고, 결과가 엑셀과 맞는지 확인합니다."
-        },
-        {
-          "sub": "8분 37초 걸린 실제 작업을 빠르게 돌렸습니다.",
-          "say": "팔 분 삼십칠 초 걸린 실제 작업을 빠르게 돌렸습니다."
+          "sub": "8분 반 걸린 작업입니다.",
+          "say": "팔 분 반 걸린 작업입니다."
         }
       ],
       "en": [
         {
-          "sub": "Then it switches to AutoCAD and draws each item at its real size, in its zone."
+          "sub": "Then it draws everything in AutoCAD at real size, with dimensions and a BOM table."
         },
         {
-          "sub": "It adds the dimensions and a BOM table, then checks the drawing against Excel."
-        },
-        {
-          "sub": "Eight and a half minutes of work, sped up."
+          "sub": "Eight and a half minutes, sped up."
         }
       ]
     },
@@ -189,20 +167,46 @@
       "id": "bom_end",
       "ko": [
         {
-          "sub": "가구 37개의 크기와 수량이 목록과 일치합니다.",
-          "say": "가구 서른일곱 개의 크기와 수량이 목록과 일치합니다."
-        },
-        {
-          "sub": "도면을 저장하고, 작업 내용을 요약합니다."
+          "sub": "끝나면 결과가 Excel과 맞는지 확인합니다."
         }
       ],
       "en": [
         {
-          "sub": "37 pieces. Every size matches the BOM.",
-          "say": "Thirty-seven pieces. Every size matches the BOM."
+          "sub": "It checks the result against Excel before it finishes."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "ko": [
+        {
+          "sub": "AutoCAD는 한 예입니다.",
+          "say": "오토캐드는 한 예입니다."
         },
         {
-          "sub": "The drawing is saved, with a summary of what was done."
+          "sub": "Excel을 보며 ERP에 주문을 넣고, 실적표로 PowerPoint 보고서를 만들고, 메일 내용을 CRM에 기록합니다.",
+          "say": "엑셀을 보며 이알피에 주문을 넣고, 실적표로 파워포인트 보고서를 만들고, 메일 내용을 씨알엠에 기록합니다."
+        },
+        {
+          "sub": "연동이나 플러그인 없이, 사람처럼 화면을 보고 일합니다."
+        },
+        {
+          "sub": "여러 앱을 오가는 반복 업무를 morvi에게 맡기세요.",
+          "say": "여러 앱을 오가는 반복 업무를 모르비에게 맡기세요."
+        }
+      ],
+      "en": [
+        {
+          "sub": "AutoCAD is one example."
+        },
+        {
+          "sub": "Enter orders from Excel into your ERP. Turn monthly figures into PowerPoint slides. Log customer emails in your CRM."
+        },
+        {
+          "sub": "No integrations. No plug-ins. It works from the screen, like a person."
+        },
+        {
+          "sub": "Repetitive work that moves between apps, you can hand to morvi."
         }
       ]
     },

@@ -57,6 +57,22 @@ body { font-family: var(--f-kr); color: var(--paper); -webkit-font-smoothing: an
 .safe h2 em { font-style: normal; color: var(--lime); }
 .safe p { margin-top: 30px; font-size: 34px; line-height: 1.5; color: rgba(243,241,234,.72); }
 .safe img { width: 100%; filter: drop-shadow(0 30px 70px rgba(0,0,0,.5)); }
+
+/* other workflows */
+.apps { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, var(--night-top), var(--night-bottom) 70%);
+  display: grid; place-content: center; padding: 0 160px 150px; }
+.apps h2 { font-size: 80px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+.apps h2 em { font-style: normal; color: var(--lime); }
+.apps > p { margin-top: 18px; font-size: 34px; color: rgba(243,241,234,.66); }
+.apps ul { list-style: none; padding: 0; margin-top: 44px; display: grid; gap: 20px; }
+.apps li { display: grid; grid-template-columns: 96px 54px 96px 1fr; align-items: center; gap: 22px; padding: 14px 34px 14px 16px;
+  border-radius: 26px; background: rgba(243,241,234,.06); border: 1px solid rgba(243,241,234,.10); width: 1380px; }
+.apps li.off { visibility: hidden; }
+.apps .ic { width: 96px; height: 96px; border-radius: 22px; background: var(--paper); display: grid; place-items: center; font-style: normal; }
+.apps .ic img { width: 60px; height: 60px; }
+.apps .ic b { font-family: var(--f-mono); font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+.apps .ar { font-size: 44px; color: var(--lime); text-align: center; font-style: normal; }
+.apps li span { font-size: 40px; font-weight: 600; letter-spacing: -.02em; padding-left: 12px; }
 </style>
 </head>
 <body>
@@ -77,6 +93,13 @@ window.render = (spec) => {
     case 'ask': s.innerHTML = `<div class="ask${spec.text.length > 160 ? ' long' : ''}"><small>${esc(spec.label)}</small><p>${esc(spec.text)}</p></div>`; break;
     case 'dim': s.innerHTML = '<div style="position:absolute;inset:0;background:rgba(8,14,12,.55)"></div>'; break;
     case 'ff': s.innerHTML = `<div class="ff">${FF}${esc(spec.text)}</div>`; break;
+    case 'apps': {
+      // An app is an icon from assets/apps/ ("excel") or a text tile ("ERP"). Rows past spec.n stay hidden to keep the layout.
+      const ic = (a) => `<i class="ic">${/^[a-z0-9]+$/.test(a) ? `<img src="../assets/apps/${a}.svg" alt="">` : `<b>${esc(a)}</b>`}</i>`;
+      const rows = spec.rows.map((r, i) => `<li class="${i < spec.n ? '' : 'off'}">${ic(r[0])}<i class="ar">→</i>${ic(r[1])}<span>${esc(r[2])}</span></li>`).join('');
+      s.innerHTML = `<div class="apps"><h2>${spec.title}</h2><p>${esc(spec.text)}</p><ul>${rows}</ul></div>`;
+      break;
+    }
     case 'safe': s.innerHTML = `<div class="safe"><div><h2>${spec.title}</h2><p>${esc(spec.text)}</p></div><img src="${spec.img}" alt=""></div>`; break;
   }
   return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));

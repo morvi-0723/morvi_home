@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("MORVI_VIDEO_WORK", Path.home() / "Videos" / "morvi_video"))
 W, H = 1920, 1080
 BG = "0x0D1814"
-SPEEDS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30]  # badges made by render_overlays.py
+SPEEDS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50]  # badges made by render_overlays.py
 
 
 def run(cmd):

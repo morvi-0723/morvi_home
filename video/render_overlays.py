@@ -31,6 +31,12 @@ TEXT = {
                 "각 가구에 태그를 붙이고, 가구의 실제 가로·세로와 전체·실별 치수도 넣어 줘. "
                 "도면 안에 가구 목록표도 만들어 줘."),
         "ff": "{}배속",
+        "apps_title": "AutoCAD는 <em>한 예</em>입니다.",
+        "apps_text": "여러 앱을 오가는 반복 업무",
+        "apps": [("excel", "ERP", "Excel 주문서를 보고 ERP에 주문 입력"),
+                 ("excel", "powerpoint", "월간 실적표로 보고 슬라이드 작성"),
+                 ("outlook", "CRM", "고객 메일 내용을 CRM에 기록"),
+                 ("pdf", "excel", "PDF 청구서 금액을 Excel에 정리")],
         "safe_title": "보내기 전에는<br><em>먼저 묻습니다.</em>",
         "safe_text": "메일, 메시지, 삭제처럼 되돌릴 수 없는 일은 사용자가 허용해야 진행합니다.",
         "page": "",
@@ -47,6 +53,12 @@ TEXT = {
                 "tag, add dimensions showing the real size of every item and the overall room dimensions, and add a "
                 "BOM table to the drawing."),
         "ff": "{}× speed",
+        "apps_title": "AutoCAD is <em>one example.</em>",
+        "apps_text": "Repetitive work that moves between apps",
+        "apps": [("excel", "ERP", "Enter orders from an Excel sheet into the ERP"),
+                 ("excel", "powerpoint", "Turn monthly figures into report slides"),
+                 ("outlook", "CRM", "Log customer emails in the CRM"),
+                 ("pdf", "excel", "Copy invoice totals from PDFs into Excel")],
         "safe_title": "It asks<br><em>before it sends.</em>",
         "safe_text": "Email, messages, deleting: anything you cannot undo waits for your OK.",
         "page": "en/",
@@ -96,9 +108,13 @@ def main():
                 for key, text in t["tags"].items():
                     shot(f"tag_{key}", {"type": "tag", "text": text})
                 shot("ask", {"type": "ask", "label": t["ask_label"], "text": t["ask"]})
-                for n in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30]:  # build.SPEEDS
+                for n in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50]:  # build.SPEEDS
                     shot(f"ff_{n}", {"type": "ff", "text": t["ff"].format(n)})
                 shot("dim", {"type": "dim"})
+                # The other-workflows card, once per number of rows shown, so the rows can appear one by one.
+                for n in range(len(t["apps"]) + 1):
+                    shot(f"apps_{n}", {"type": "apps", "title": t["apps_title"], "text": t["apps_text"],
+                                       "rows": t["apps"], "n": n}, opaque=True)
                 shot("safety", {"type": "safe", "title": t["safe_title"], "text": t["safe_text"],
                                 "img": "data:image/png;base64," + base64.b64encode((out / "confirm.png").read_bytes()).decode()}, opaque=True)
                 for scene in data["scenes"]:

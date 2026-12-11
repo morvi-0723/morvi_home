@@ -32,7 +32,7 @@ CUTS = {
         "clips": {
             "bom_ask": (15, 29, 1),                # the request typed, Enter
             "bom_read": (29, 46, 1),               # Excel tab: the BOM is read
-            "bom_run": (46, 530, 25),              # back to AutoCAD → furniture, dimensions, BOM table
+            "bom_run": (46, 530, 50),              # back to AutoCAD → furniture, dimensions, BOM table
             "bom_table": (452, 462, 1),            # the BOM table in the drawing
             "bom_final": (548, 560, 1),            # finished plan + morvi's summary
             "bom_log": (657, 666, 1, "crop=768:432:1792:690"),   # step log: typed commands, keys

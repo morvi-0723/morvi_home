@@ -21,7 +21,9 @@ morvi_home/
 ├─ scripts/
 │  ├─ build-release.ps1       다운로드 파일을 모두 만드는 스크립트(명령 하나)
 │  ├─ build_skills.py         build-release.ps1이 부르는 스크립트. 기본 스킬 ZIP과 스킬 안내 사본을 만듭니다.
-│  └─ publish-release.ps1     사이트 데이터를 GitHub Release에 올립니다. -Public: 프로그램도 올립니다.
+│  ├─ publish-release.ps1     사이트 데이터를 GitHub Release에 올립니다. -Public: 프로그램도 올립니다.
+│  └─ make_case_en.py         영문 페이지의 사례 이미지(*-en.webp)를 만듭니다.
+├─ video/                     2분 소개 영상(한국어, 영어)의 대본과 빌드 스크립트. 배포하지 않습니다. "소개 영상"을 보세요.
 ├─ downloads/                 build-release.ps1의 출력. git이 무시합니다.
 │  ├─ morvi-setup-<버전>.exe  설치 프로그램. 다운로드 카드의 첫 단추입니다.
 │  ├─ morvi-windows.zip       개발자용 ZIP
@@ -158,6 +160,32 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-release.ps
 다운로드를 다시 닫으려면, 변수를 지우거나 `true`가 아닌 값으로 바꾸고, `publish-release.ps1`을 `-Public` 없이 실행합니다.
 
 `index.html`의 `og:url`과 `og:image`는 사이트의 절대 주소입니다. 링크 미리보기(카카오톡, Slack, X 등)가 이 주소를 씁니다. 사이트 주소가 바뀌면, 두 값도 고치세요.
+
+## 소개 영상
+
+`video\`는 2분 소개 영상(한국어판, 영어판)을 만듭니다. 결과는 `%USERPROFILE%\Videos\morvi_video\out\morvi-intro-<ko|en>.mp4`와 자막 `.srt`입니다. 작업 폴더는 환경 변수 `MORVI_VIDEO_WORK`로 바꿀 수 있습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `narration.json` | 장면별 문장. `sub`는 자막, `say`는 읽는 글입니다(예: "morvi" → "모르비"). 음성 이름도 여기 있습니다. |
+| `timeline.json` | 장면 순서, 장면마다 쓰는 화면(영상·스틸), 최소 길이, 확대, 배속, 장면 태그. |
+| `tts.py` | Foundry 리소스 `aif-koce-001`의 Azure Speech(HD 음성)로 문장마다 WAV를 만듭니다. Entra ID로 로그인합니다(`az login`). 키를 쓰지 않습니다. |
+| `overlay.html`, `render_overlays.py` | 타이틀·마무리 카드, 자막, 장면 태그, 요청 말풍선, 배속 표시, 안전 카드를 홈페이지 폰트와 색으로 그려 PNG로 만듭니다. 안전 카드의 확인 창은 홈페이지의 것을 그대로 찍습니다. |
+| `build.py` | 장면마다 영상을 만들고, 장면을 교차 페이드로 잇고, 문장 음성을 제자리에 넣습니다. 장면 길이는 내레이션에 맞춰 정해집니다. |
+
+만드는 순서:
+
+```powershell
+$py = "D:\dev\pc_app_control\.venv\Scripts\python.exe"
+& $py video\tts.py
+& $py video\render_overlays.py
+& $py video\build.py        # ko en 둘 다. 하나만: build.py ko
+```
+
+- 화면 소스는 작업 폴더에 있습니다. `cad\`: `morvi_cad.mp4`(AutoCAD 18평 평면도 작업, 14분)에서 자른 구간. `captures\`: morvi를 실행해 찍은 화면(`manifest.md`에 파일과 시각이 있습니다). 둘 다 git에 넣지 않습니다.
+- 빨리 감은 화면에는 항상 실제 배속을 표시합니다. `fit` 장면의 배속은 표시할 수 있는 값(`build.py`의 `SPEEDS`) 중 가장 가까운 값으로 맞춥니다.
+- morvi에는 영어 UI가 없습니다. 영어판도 한국어 화면을 쓰고, 영어 자막과 음성을 넣습니다. `captures\en\`에 같은 이름의 파일이 있으면 영어판은 그 파일을 씁니다.
+- 문구는 담백하게 씁니다. 과장, 감탄, 질문형 문장을 쓰지 않습니다.
 
 ## 브랜드
 

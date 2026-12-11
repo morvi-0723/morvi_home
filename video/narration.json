@@ -1,0 +1,235 @@
+{
+  "voices": {
+    "ko": "ko-KR-Hyunsu:DragonHDLatestNeural",
+    "en": "en-US-Andrew:DragonHDLatestNeural"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "ko": [
+        {
+          "sub": "morvi는 Windows 앱을 대신 조작하는 AI입니다.",
+          "say": "모르비는 윈도우 앱을 대신 조작하는 AI입니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "morvi is an AI that operates your Windows apps for you."
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "ko": [
+        {
+          "sub": "화면은 둘로 나뉩니다.",
+          "say": "화면은 둘로 나뉩니다."
+        },
+        {
+          "sub": "왼쪽에는 앱을 두고, 오른쪽에서 대화합니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "The window has two parts."
+        },
+        {
+          "sub": "Your apps go on the left. The conversation is on the right."
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "ko": [
+        {
+          "sub": "쓰던 앱 창을 morvi에 끌어다 놓습니다.",
+          "say": "쓰던 앱 창을 모르비에 끌어다 놓습니다."
+        },
+        {
+          "sub": "놓은 앱은 탭이 됩니다."
+        },
+        {
+          "sub": "여러 앱을 함께 놓고, 한 앱의 내용을 다른 앱으로 옮기게 할 수도 있습니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Drag an app window into morvi."
+        },
+        {
+          "sub": "It becomes a tab."
+        },
+        {
+          "sub": "Dock several apps, and it can carry data from one to another."
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "ko": [
+        {
+          "sub": "할 일은 한 문장으로 말합니다."
+        },
+        {
+          "sub": "morvi는 화면을 보고, 사람처럼 클릭하고 입력합니다.",
+          "say": "모르비는 화면을 보고, 사람처럼 클릭하고 입력합니다."
+        },
+        {
+          "sub": "연동이나 플러그인은 필요 없습니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Then say what you need in one sentence."
+        },
+        {
+          "sub": "morvi reads the screen, and clicks and types like a person."
+        },
+        {
+          "sub": "No integrations. No plug-ins."
+        }
+      ]
+    },
+    {
+      "id": "cad_ask",
+      "ko": [
+        {
+          "sub": "실제 작업 하나를 보겠습니다."
+        },
+        {
+          "sub": "18평 집을 치수까지 넣어 설계해 달라고 했습니다.",
+          "say": "십팔 평 집을 치수까지 넣어 설계해 달라고 했습니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Here is a real task."
+        },
+        {
+          "sub": "We asked for a small house plan, about 59 m², with every dimension.",
+          "say": "We asked for a small house plan, about fifty-nine square meters, with every dimension."
+        }
+      ]
+    },
+    {
+      "id": "cad_run",
+      "ko": [
+        {
+          "sub": "morvi는 AutoCAD 명령줄에 직접 입력해 벽과 문, 창을 그립니다.",
+          "say": "모르비는 오토캐드 명령줄에 직접 입력해 벽과 문, 창을 그립니다."
+        },
+        {
+          "sub": "가구와 실 이름, 치수를 넣고, 결과를 확인하며 고칩니다."
+        },
+        {
+          "sub": "14분 걸린 작업을 빠르게 돌려 보았습니다.",
+          "say": "십사 분 걸린 작업을 빠르게 돌려 보았습니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "morvi types straight into the AutoCAD command line, drawing walls, doors and windows."
+        },
+        {
+          "sub": "It adds furniture, room names and dimensions, then checks and fixes its work."
+        },
+        {
+          "sub": "Fourteen minutes of work, sped up."
+        }
+      ]
+    },
+    {
+      "id": "cad_end",
+      "ko": [
+        {
+          "sub": "마지막으로 도면 설명을 쓰고 파일로 저장합니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Finally, it writes the drawing notes and saves the file."
+        }
+      ]
+    },
+    {
+      "id": "log",
+      "ko": [
+        {
+          "sub": "모든 단계는 작업 기록에 남습니다."
+        },
+        {
+          "sub": "무엇을 입력하고 어떤 키를 눌렀는지 볼 수 있습니다."
+        },
+        {
+          "sub": "Esc를 누르면 언제든 멈춥니다.",
+          "say": "이에스씨 키를 누르면 언제든 멈춥니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Every step stays in the activity log."
+        },
+        {
+          "sub": "You can see what it typed and which keys it pressed."
+        },
+        {
+          "sub": "Press Esc to stop it at any time.",
+          "say": "Press escape to stop it at any time."
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "ko": [
+        {
+          "sub": "메일이나 메시지를 보내기 전에는 먼저 확인을 받습니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Before it sends an email or a message, it asks you first."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "ko": [
+        {
+          "sub": "앱마다 사용 요령은 스킬로 남깁니다."
+        },
+        {
+          "sub": "처음 보는 앱은 morvi가 둘러보고 배웁니다.",
+          "say": "처음 보는 앱은 모르비가 둘러보고 배웁니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "morvi keeps tips for each app as skills."
+        },
+        {
+          "sub": "When it meets a new app, it can look around and learn it."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "ko": [
+        {
+          "sub": "쓰던 앱은 그대로 두고, 할 일만 말하세요."
+        },
+        {
+          "sub": "morvi입니다.",
+          "say": "모르비입니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Keep the apps you use. Just say what needs doing."
+        },
+        {
+          "sub": "This is morvi."
+        }
+      ]
+    }
+  ]
+}

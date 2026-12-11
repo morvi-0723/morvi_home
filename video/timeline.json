@@ -1,0 +1,211 @@
+{
+ "fps": 30,
+ "xfade": 0.5,
+ "lead": 0.9,
+ "gap": 0.45,
+ "tail": 0.9,
+ "scenes": [
+  {
+   "id": "title",
+   "min": 5.5,
+   "lead": 1.4,
+   "shots": [
+    {
+     "image": "overlays/{lang}/title.png",
+     "zoom": [
+      1.0,
+      1.035
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui",
+   "min": 7,
+   "shots": [
+    {
+     "image": "captures/{cap}idle.png",
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dock",
+   "min": 13,
+   "tag": "dock",
+   "shots": [
+    {
+     "video": "captures/{cap}dock.mp4",
+     "in": 0,
+     "speed": 1
+    }
+   ]
+  },
+  {
+   "id": "task",
+   "min": 17,
+   "tag": "task",
+   "shots": [
+    {
+     "video": "captures/{cap}task.mp4",
+     "in": 6,
+     "speed": 2.5,
+     "weight": 0.45
+    },
+    {
+     "video": "captures/{cap}task.mp4",
+     "in": 38,
+     "out": 106,
+     "fit": true,
+     "weight": 0.55
+    }
+   ]
+  },
+  {
+   "id": "cad_ask",
+   "min": 8.5,
+   "tag": "cad",
+   "shots": [
+    {
+     "video": "cad/cad_ask.mp4",
+     "in": 0,
+     "speed": 1
+    }
+   ],
+   "overlays": [
+    {
+     "png": "dim",
+     "from": 0.3,
+     "to": -0.25
+    },
+    {
+     "png": "ask",
+     "from": 0.6,
+     "to": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cad_run",
+   "min": 25.5,
+   "tag": "cad",
+   "ff": 30,
+   "shots": [
+    {
+     "video": "cad/cad_run.mp4",
+     "in": 0,
+     "speed": 1
+    }
+   ]
+  },
+  {
+   "id": "cad_end",
+   "min": 7.5,
+   "tag": "cad",
+   "ff": 5,
+   "shots": [
+    {
+     "video": "cad/cad_end.mp4",
+     "in": 0,
+     "speed": 1
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "min": 13,
+   "tag": "log",
+   "shots": [
+    {
+     "video": "cad/cad_log.mp4",
+     "in": 0,
+     "speed": 1,
+     "weight": 0.6
+    },
+    {
+     "image": "captures/{cap}log.png",
+     "zoom": [
+      1.7,
+      2.1
+     ],
+     "focus": [
+      0.87,
+      0.42
+     ],
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "min": 6.5,
+   "shots": [
+    {
+     "image": "overlays/{lang}/safety.png",
+     "zoom": [
+      1.0,
+      1.03
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "min": 12,
+   "tag": "skills",
+   "shots": [
+    {
+     "image": "captures/{cap}skills.png",
+     "zoom": [
+      1.55,
+      1.85
+     ],
+     "focus": [
+      0.5,
+      0.45
+     ]
+    },
+    {
+     "image": "captures/{cap}skill_badge.png",
+     "zoom": [
+      2.0,
+      2.3
+     ],
+     "focus": [
+      0.09,
+      0.12
+     ]
+    },
+    {
+     "image": "captures/{cap}learn.png",
+     "zoom": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      0.9,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "min": 7,
+   "lead": 0.9,
+   "tail": 2.6,
+   "shots": [
+    {
+     "image": "overlays/{lang}/close.png",
+     "zoom": [
+      1.0,
+      1.025
+     ]
+    }
+   ]
+  }
+ ]
+}

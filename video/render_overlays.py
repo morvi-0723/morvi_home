@@ -1,0 +1,108 @@
+"""Render the video overlays (cards, subtitles, tags, request bubble, speed badge, safety card) to 1920x1080 PNGs.
+
+Serves the homepage folder on a local port so the fonts load. Output: work/overlays/<lang>/*.png
+Run: python video/render_overlays.py
+"""
+import base64
+import functools
+import http.server
+import json
+import os
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+WORK = Path(os.environ.get("MORVI_VIDEO_WORK", Path.home() / "Videos" / "morvi_video"))
+
+TEXT = {
+    "ko": {
+        "title": "내 방식으로 일하는 Windows AI",
+        "close": "쓰던 앱은 그대로, 할 일은 한 문장으로",
+        "meta": "Windows 11 · <b>morvi-0723.github.io/morvi_home</b>",
+        "tags": {"dock": "앱 놓기", "task": "한 문장 지시", "cad": "실제 사례 · AutoCAD 2027", "log": "작업 기록",
+                 "skills": "스킬과 학습"},
+        "ask_label": "요청",
+        "ask": "방2개 거실1 화장실1 주방있는 집 설계해줘 18평 치수까지 다 넣어.",
+        "ff": "{}배속",
+        "safe_title": "보내기 전에는<br><em>먼저 묻습니다.</em>",
+        "safe_text": "메일, 메시지, 삭제처럼 되돌릴 수 없는 일은 사용자가 허용해야 진행합니다.",
+        "page": "",
+    },
+    "en": {
+        "title": "The Windows AI that works your way",
+        "close": "Keep your apps. Say the task in one sentence.",
+        "meta": "Windows 11 · <b>morvi-0723.github.io/morvi_home</b>",
+        "tags": {"dock": "Dock an app", "task": "One-sentence request", "cad": "Case study · AutoCAD 2027",
+                 "log": "Activity log", "skills": "Skills & learning"},
+        "ask_label": "Request",
+        "ask": "Design a house with 2 bedrooms, 1 living room, 1 bathroom and a kitchen. 59 m² (18 pyeong). Include all dimensions.",
+        "ff": "{}× speed",
+        "safe_title": "It asks<br><em>before it sends.</em>",
+        "safe_text": "Email, messages, deleting: anything you cannot undo waits for your OK.",
+        "page": "en/",
+    },
+}
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    handler = functools.partial(Quiet, directory=str(ROOT))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+
+
+def main():
+    data = json.loads((HERE / "narration.json").read_text(encoding="utf-8"))
+    srv, base = serve()
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel="msedge")
+            for lang, t in TEXT.items():
+                out = WORK / "overlays" / lang
+                out.mkdir(parents=True, exist_ok=True)
+                # The confirm card exactly as the homepage draws it.
+                site = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=2,
+                                        locale="ko-KR" if lang == "ko" else "en-US")
+                site.goto(base + t["page"] + "#safety")
+                site.wait_for_timeout(800)
+                site.evaluate("document.querySelectorAll('#safety .rv').forEach(e => e.classList.add('in','is-in'))")
+                site.wait_for_timeout(900)
+                site.locator("#safety .confirm").screenshot(path=str(out / "confirm.png"), omit_background=True)
+                site.close()
+
+                page = browser.new_page(viewport={"width": 1920, "height": 1080})
+                page.goto(base + "video/overlay.html")
+
+                def shot(name, spec, opaque=False):
+                    page.evaluate("s => window.render(s)", {**spec, "lang": lang})
+                    page.screenshot(path=str(out / f"{name}.png"), omit_background=not opaque)
+
+                shot("title", {"type": "card", "text": t["title"]}, opaque=True)
+                shot("close", {"type": "card", "text": t["close"], "meta": t["meta"]}, opaque=True)
+                for key, text in t["tags"].items():
+                    shot(f"tag_{key}", {"type": "tag", "text": text})
+                shot("ask", {"type": "ask", "label": t["ask_label"], "text": t["ask"]})
+                for n in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 30]:  # build.SPEEDS
+                    shot(f"ff_{n}", {"type": "ff", "text": t["ff"].format(n)})
+                shot("dim", {"type": "dim"})
+                shot("safety", {"type": "safe", "title": t["safe_title"], "text": t["safe_text"],
+                                "img": "data:image/png;base64," + base64.b64encode((out / "confirm.png").read_bytes()).decode()}, opaque=True)
+                for scene in data["scenes"]:
+                    for i, line in enumerate(scene[lang]):
+                        shot(f"sub_{scene['id']}_{i}", {"type": "sub", "text": line["sub"]})
+                page.close()
+                print(lang, "overlays:", len(list(out.glob("*.png"))))
+            browser.close()
+    finally:
+        srv.shutdown()
+
+
+if __name__ == "__main__":
+    main()

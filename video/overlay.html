@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/pretendard/pretendard-subset.css">
+<style>
+@font-face { font-family: 'Instrument Sans'; src: url(../assets/fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 400 700; }
+@font-face { font-family: 'JetBrains Mono'; src: url(../assets/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; }
+:root { --ink: #0E1311; --paper: #F3F1EA; --lime: #D4F25E; --night: #13211C; --night-top: #1F332C; --night-bottom: #0D1814;
+  --f-latin: 'Instrument Sans', 'Pretendard Variable', sans-serif; --f-kr: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  --f-mono: 'JetBrains Mono', 'Pretendard Variable', monospace; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; background: transparent; overflow: hidden; }
+body { font-family: var(--f-kr); color: var(--paper); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+#stage { position: absolute; inset: 0; }
+.wordmark { font-family: var(--f-latin); font-weight: 600; letter-spacing: -.055em; }
+
+/* full cards */
+.card { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, var(--night-top), var(--night-bottom) 70%); display: grid; place-items: center; }
+.card__in { display: grid; justify-items: center; text-align: center; gap: 30px; }
+.card__logo { display: flex; align-items: center; gap: 34px; }
+.card__logo img { width: 150px; height: 150px; }
+.card__logo .wordmark { font-size: 168px; line-height: 1; }
+.card__tag { font-size: 44px; font-weight: 500; letter-spacing: -.02em; color: rgba(243,241,234,.82); }
+.card__meta { margin-top: 34px; font-family: var(--f-mono); font-size: 26px; letter-spacing: .04em; color: rgba(243,241,234,.55); }
+.card__meta b { color: var(--lime); font-weight: 500; }
+
+/* subtitle */
+.sub { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); max-width: 1560px; width: max-content;
+  padding: 16px 32px 18px; border-radius: 16px; background: rgba(13,24,20,.80); box-shadow: 0 10px 40px rgba(0,0,0,.25);
+  font-size: 40px; line-height: 1.38; font-weight: 600; letter-spacing: -.015em; text-align: center; color: var(--paper); }
+:lang(en) .sub { letter-spacing: -.005em; }
+
+/* chapter tag */
+.tag { position: absolute; left: 56px; top: 48px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 22px 12px 18px;
+  border-radius: 999px; background: rgba(13,24,20,.82); font-family: var(--f-mono); font-size: 24px; font-weight: 500; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--paper); }
+.tag i { width: 14px; height: 14px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(212,242,94,.22); }
+
+/* request bubble */
+.ask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1180px; padding: 40px 52px 46px; border-radius: 34px;
+  background: var(--lime); color: var(--ink); box-shadow: 0 30px 90px rgba(0,0,0,.45); }
+.ask small { display: block; font-size: 26px; font-weight: 600; opacity: .62; margin-bottom: 14px; }
+.ask p { font-size: 52px; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; }
+
+/* fast-forward badge */
+.ff { position: absolute; right: 56px; top: 48px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+  background: var(--lime); color: var(--ink); font-family: var(--f-mono); font-size: 26px; font-weight: 600; letter-spacing: .02em; }
+.ff svg { width: 30px; height: 30px; }
+
+/* safety */
+.safe { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, var(--night-top), var(--night-bottom) 70%);
+  display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 90px; padding: 0 140px; }
+.safe h2 { font-size: 84px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+.safe h2 em { font-style: normal; color: var(--lime); }
+.safe p { margin-top: 30px; font-size: 34px; line-height: 1.5; color: rgba(243,241,234,.72); }
+.safe img { width: 100%; filter: drop-shadow(0 30px 70px rgba(0,0,0,.5)); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const FF = '<svg viewBox="0 0 24 24"><path d="M3 5.5v13l8.5-6.5zM12.5 5.5v13L21 12z" fill="currentColor"/></svg>';
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+window.render = (spec) => {
+  document.documentElement.lang = spec.lang || 'ko';
+  const s = document.getElementById('stage');
+  const logo = '<div class="card__logo"><img src="../assets/brand/morvi-icon-night.svg" alt=""><span class="wordmark">morvi</span></div>';
+  switch (spec.type) {
+    case 'card':
+      s.innerHTML = `<div class="card"><div class="card__in">${logo}<p class="card__tag">${esc(spec.text)}</p>${spec.meta ? `<p class="card__meta">${spec.meta}</p>` : ''}</div></div>`;
+      break;
+    case 'sub': s.innerHTML = `<div class="sub">${esc(spec.text)}</div>`; break;
+    case 'tag': s.innerHTML = `<div class="tag"><i></i>${esc(spec.text)}</div>`; break;
+    case 'ask': s.innerHTML = `<div class="ask"><small>${esc(spec.label)}</small><p>${esc(spec.text)}</p></div>`; break;
+    case 'dim': s.innerHTML = '<div style="position:absolute;inset:0;background:rgba(8,14,12,.55)"></div>'; break;
+    case 'ff': s.innerHTML = `<div class="ff">${FF}${esc(spec.text)}</div>`; break;
+    case 'safe': s.innerHTML = `<div class="safe"><div><h2>${spec.title}</h2><p>${esc(spec.text)}</p></div><img src="${spec.img}" alt=""></div>`; break;
+  }
+  return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));
+};
+</script>
+</body>
+</html>

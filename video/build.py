@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("MORVI_VIDEO_WORK", Path.home() / "Videos" / "morvi_video"))
 W, H = 1920, 1080
 BG = "0x0D1814"
-SPEEDS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 30]  # badges made by render_overlays.py
+SPEEDS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30]  # badges made by render_overlays.py
 
 
 def run(cmd):
@@ -57,8 +57,22 @@ def source(path, lang):
     return WORK / p
 
 
-def shot_filter(i, shot, dur, fps, lang, inputs):
+def privacy(i, shot, lang, cfg):
+    """Blur the personal bits (e.g. the account photo in Excel's title bar) of morvi captures, before any zoom."""
+    path = shot.get("image") or shot.get("video")
+    rects = cfg.get("blur", {}).get(lang, []) if path.startswith("captures/") else []
+    head, last = "", "{IDX}:v"
+    for j, (x, y, w, h) in enumerate(rects):
+        head += (f"[{last}]split[p{i}{j}a][p{i}{j}b];[p{i}{j}b]crop={w}:{h}:{x}:{y},boxblur=6:2[p{i}{j}k];"
+                 f"[p{i}{j}a][p{i}{j}k]overlay={x}:{y}[p{i}{j}]")
+        head += ";"
+        last = f"p{i}{j}"
+    return head, f"[{last}]"
+
+
+def shot_filter(i, shot, dur, fps, lang, inputs, cfg):
     """Add the input for one shot and return its filter chain producing [s<i>]."""
+    head, pad = privacy(i, shot, lang, cfg)
     if "image" in shot:
         inputs += ["-loop", 1, "-framerate", fps, "-t", f"{dur:.3f}", "-i", source(shot["image"], lang)]
         z0, z1 = shot.get("zoom", [1.0, 1.0])
@@ -68,7 +82,7 @@ def shot_filter(i, shot, dur, fps, lang, inputs):
         # Zoom toward the focus point; keep the view inside the picture.
         x = f"max(0,min(iw-iw/zoom,{fx}*iw-iw/zoom/2))"
         y = f"max(0,min(ih-ih/zoom,{fy}*ih-ih/zoom/2))"
-        return (f"[{{IDX}}:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=decrease,"
+        return head + (f"{pad}scale={W * 2}:{H * 2}:force_original_aspect_ratio=decrease,"
                 f"pad={W * 2}:{H * 2}:(ow-iw)/2:(oh-ih)/2:color={BG},setsar=1,"
                 f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={fps},"
                 f"trim=duration={dur:.3f},setpts=PTS-STARTPTS[s{i}]")
@@ -81,15 +95,17 @@ def shot_filter(i, shot, dur, fps, lang, inputs):
         shot["_speed"] = speed
     else:
         speed = shot.get("speed", 1)
+        shot["_speed"] = speed
     inputs += ["-ss", start, "-i", src]
-    return (f"[{{IDX}}:v]setpts=(PTS-STARTPTS)/{speed},fps={fps},"
+    return head + (f"{pad}setpts=(PTS-STARTPTS)/{speed},fps={fps},"
             f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color={BG},setsar=1,"
             f"tpad=stop_mode=clone:stop_duration={dur:.3f},trim=duration={dur:.3f},setpts=PTS-STARTPTS[s{i}]")
 
 
 def build_scene(lang, scene, cfg, lines, dur, out):
     fps, xf = cfg["fps"], 0.4
-    shots = [dict(s) for s in scene["shots"]]
+    # A shot value can differ by language: {"ko": ..., "en": ...}.
+    shots = [{k: (v[lang] if isinstance(v, dict) else v) for k, v in s.items()} for s in scene["shots"]]
     # Shots inside a scene share its length by weight and cross-fade into each other.
     weights = [s.get("weight", 1) for s in shots]
     room = dur + xf * (len(shots) - 1)
@@ -98,7 +114,7 @@ def build_scene(lang, scene, cfg, lines, dur, out):
     inputs, chains = [], []
     for i, shot in enumerate(shots):
         before = len(inputs)
-        chain = shot_filter(i, shot, lengths[i], fps, lang, inputs)
+        chain = shot_filter(i, shot, lengths[i], fps, lang, inputs, cfg)
         idx = sum(1 for a in inputs[:before] if a == "-i")
         chains.append(chain.replace("{IDX}", str(idx)))
     last = "s0"
@@ -111,10 +127,12 @@ def build_scene(lang, scene, cfg, lines, dur, out):
         layers.append((ov / f"{o['png']}.png", o["from"], dur + o["to"] if o["to"] < 0 else o["to"]))
     if scene.get("tag"):
         layers.append((ov / f"tag_{scene['tag']}.png", 0.25, dur - 0.2))
-    if scene.get("ff"):
-        layers.append((ov / f"ff_{scene['ff']}.png", 0.35, dur - 0.2))
+    ff = scene.get("ff")
+    ff = ff.get(lang) if isinstance(ff, dict) else ff
+    if ff:
+        layers.append((ov / f"ff_{ff}.png", 0.35, dur - 0.2))
     for i, shot in enumerate(shots):
-        if shot.get("_speed", 1) > 1.5:
+        if shot.get("_speed", 1) in SPEEDS:
             layers.append((ov / f"ff_{shot['_speed']}.png", starts[i] + 0.3, min(dur - 0.2, starts[i] + lengths[i] - 0.2)))
     for i, (name, start, length) in enumerate(lines):
         nxt = lines[i + 1][1] if i + 1 < len(lines) else dur

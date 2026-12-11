@@ -38,7 +38,7 @@ TEXT = {
         "tags": {"dock": "Dock an app", "task": "One-sentence request", "cad": "Case study · AutoCAD 2027",
                  "log": "Activity log", "skills": "Skills & learning"},
         "ask_label": "Request",
-        "ask": "Design a house with 2 bedrooms, 1 living room, 1 bathroom and a kitchen. 59 m² (18 pyeong). Include all dimensions.",
+        "ask": "Design a 59 m² house with 2 bedrooms, a living room, a bathroom and a kitchen. Include all dimensions.",
         "ff": "{}× speed",
         "safe_title": "It asks<br><em>before it sends.</em>",
         "safe_text": "Email, messages, deleting: anything you cannot undo waits for your OK.",
@@ -89,7 +89,7 @@ def main():
                 for key, text in t["tags"].items():
                     shot(f"tag_{key}", {"type": "tag", "text": text})
                 shot("ask", {"type": "ask", "label": t["ask_label"], "text": t["ask"]})
-                for n in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 30]:  # build.SPEEDS
+                for n in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30]:  # build.SPEEDS
                     shot(f"ff_{n}", {"type": "ff", "text": t["ff"].format(n)})
                 shot("dim", {"type": "dim"})
                 shot("safety", {"type": "safe", "title": t["safe_title"], "text": t["safe_text"],

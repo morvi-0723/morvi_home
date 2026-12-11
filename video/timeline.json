@@ -4,6 +4,24 @@
  "lead": 0.9,
  "gap": 0.45,
  "tail": 0.9,
+ "blur": {
+  "ko": [
+   [
+    1216,
+    82,
+    38,
+    36
+   ]
+  ],
+  "en": [
+   [
+    1156,
+    82,
+    38,
+    36
+   ]
+  ]
+ },
  "scenes": [
   {
    "id": "title",
@@ -39,7 +57,10 @@
    "shots": [
     {
      "video": "captures/{cap}dock.mp4",
-     "in": 0,
+     "in": {
+      "ko": 0,
+      "en": 3
+     },
      "speed": 1
     }
    ]
@@ -51,14 +72,26 @@
    "shots": [
     {
      "video": "captures/{cap}task.mp4",
-     "in": 6,
-     "speed": 2.5,
+     "in": {
+      "ko": 6,
+      "en": 10
+     },
+     "speed": {
+      "ko": 3,
+      "en": 4
+     },
      "weight": 0.45
     },
     {
      "video": "captures/{cap}task.mp4",
-     "in": 38,
-     "out": 106,
+     "in": {
+      "ko": 38,
+      "en": 44
+     },
+     "out": {
+      "ko": 106,
+      "en": 128
+     },
      "fit": true,
      "weight": 0.55
     }
@@ -70,7 +103,7 @@
    "tag": "cad",
    "shots": [
     {
-     "video": "cad/cad_ask.mp4",
+     "video": "cad/{lang}/cad_ask.mp4",
      "in": 0,
      "speed": 1
     }
@@ -92,10 +125,13 @@
    "id": "cad_run",
    "min": 25.5,
    "tag": "cad",
-   "ff": 30,
+   "ff": {
+    "ko": 30,
+    "en": 25
+   },
    "shots": [
     {
-     "video": "cad/cad_run.mp4",
+     "video": "cad/{lang}/cad_run.mp4",
      "in": 0,
      "speed": 1
     }
@@ -105,10 +141,13 @@
    "id": "cad_end",
    "min": 7.5,
    "tag": "cad",
-   "ff": 5,
+   "ff": {
+    "ko": 5,
+    "en": 10
+   },
    "shots": [
     {
-     "video": "cad/cad_end.mp4",
+     "video": "cad/{lang}/cad_end.mp4",
      "in": 0,
      "speed": 1
     }
@@ -120,7 +159,7 @@
    "tag": "log",
    "shots": [
     {
-     "video": "cad/cad_log.mp4",
+     "video": "cad/{lang}/cad_log.mp4",
      "in": 0,
      "speed": 1,
      "weight": 0.6

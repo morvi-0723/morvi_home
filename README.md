@@ -170,9 +170,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-release.ps
 | `narration.json` | 장면별 문장. `sub`는 자막, `say`는 읽는 글입니다(예: "morvi" → "모르비"). 음성 이름도 여기 있습니다. |
 | `timeline.json` | 장면 순서, 장면마다 쓰는 화면(영상·스틸), 최소 길이, 확대, 배속, 장면 태그. |
 | `tts.py` | Foundry 리소스 `aif-koce-001`의 Azure Speech(HD 음성)로 문장마다 WAV를 만듭니다. Entra ID로 로그인합니다(`az login`). 키를 쓰지 않습니다. |
-| `overlay.html`, `render_overlays.py` | 타이틀·마무리 카드, 자막, 장면 태그, 요청 말풍선, 배속 표시, 안전 카드를 홈페이지 폰트와 색으로 그려 PNG로 만듭니다. 안전 카드의 확인 창은 홈페이지의 것을 그대로 찍습니다. |
+| `overlay.html`, `render_overlays.py` | 타이틀·마무리 카드, 자막, 장면 태그, 요청 말풍선, 배속 표시, 가르치기 카드, 다른 업무 카드, 안전 카드를 홈페이지 폰트와 색으로 그려 PNG로 만듭니다. 안전 카드의 확인 창은 홈페이지의 것을 그대로 찍습니다. |
 | `build.py` | 장면마다 영상을 만들고, 장면을 교차 페이드로 잇고, 문장 음성을 제자리에 넣습니다. 장면 길이는 내레이션에 맞춰 정해집니다. |
-| `cut_cad.py` | 사례 원본에서 요청, Excel 읽기, 빨리 감기, 결과, 작업 기록 확대 구간을 언어별로 자릅니다(`cad\<ko|en>\`). 구간과 배속은 파일 안의 `CUTS`에 있습니다. 제목 표시줄의 계정 이름과 사진은 흐리게 처리합니다. 흐림 상자에 시간 구간을 줄 수 있습니다(`(x, y, w, h, 시작, 끝)`). |
+| `cut_cad.py` | 사례 원본에서 요청, Excel 읽기, 빨리 감기, 결과 구간과 가르치기 시연 구간을 언어별로 자릅니다(`cad\<ko|en>\`). 구간과 배속은 파일 안의 `CUTS`에 있습니다. 제목 표시줄의 계정 이름과 사진은 흐리게 처리합니다. 흐림 상자에 시간 구간을 줄 수 있습니다(`(x, y, w, h, 시작, 끝)`). |
 | `make_bom_demo.py` | 영어판 사례의 입력 파일을 만듭니다: 빈 사무실 평면(`office_shell.dxf`)과 가구 BOM(`office_bom.xlsx`). ezdxf, openpyxl이 필요합니다. 제조사 이름은 가상입니다. |
 
 만드는 순서:
@@ -185,14 +185,17 @@ $py = "D:\dev\pc_app_control\.venv\Scripts\python.exe"
 & $py video\build.py        # ko en 둘 다. 하나만: build.py ko
 ```
 
-- 화면 소스는 작업 폴더에 있습니다. `cad\`: 사례 원본에서 자른 구간. `captures\`: morvi를 실행해 찍은 화면(`manifest.md`에 파일과 시각이 있습니다). `scenario\run2\`: 영어판 사례 녹화. 모두 git에 넣지 않습니다.
+- 화면 소스는 작업 폴더에 있습니다. `cad\`: 사례 원본에서 자른 구간. `captures\`: morvi를 실행해 찍은 화면(`manifest.md`에 파일과 시각이 있습니다). `scenario\run2\`: 영어판 사례 녹화. `scenario\teach\`: 가르치기 시연 녹화. 모두 git에 넣지 않습니다.
 - 빨리 감은 화면에는 항상 실제 배속을 표시합니다. `fit` 장면의 배속은 표시할 수 있는 값(`build.py`의 `SPEEDS`) 중 가장 가까운 값으로 맞춥니다.
-- 한국어판도 승인된 영어판의 AutoCAD + Excel BOM 녹화(`cad\en\`)를 재사용합니다. 앱을 하나씩 놓는 장면, 가구 배치, 치수, 목록표, 작업 기록은 같은 화면이고 내레이션·자막·요청 번역·안내 카드는 한국어입니다. 빈 화면과 스킬 소개는 기존 한국어 캡처를 씁니다. 한국어판만 만들 때는 기존 영어 컷을 유지하고 `tts.py ko`, `render_overlays.py`, `build.py ko`를 실행합니다.
+- 한국어판도 승인된 영어판의 AutoCAD + Excel BOM 녹화(`cad\en\`)를 재사용합니다. 앱을 하나씩 놓는 장면, 가구 배치, 치수, 목록표, 가르치기 시연은 같은 화면이고 내레이션·자막·요청 번역·안내 카드는 한국어입니다. 빈 화면과 앱 학습 화면은 기존 한국어 캡처를 씁니다. 한국어판만 만들 때는 기존 영어 컷을 유지하고 `tts.py ko`, `render_overlays.py`, `build.py ko`를 실행합니다.
 - 영어판 사례: AutoCAD와 Excel을 탭 두 개로 놓고, Excel의 가구 BOM을 읽어 AutoCAD에 사무실을 배치합니다(실제 크기, 구역, 레이어, 태그, 치수, 도면 안 BOM 표). 녹화는 `scenario\run2\bom_raw.mp4`(11분 15초, morvi 8분 37초), 앱 놓기는 `dock_bom.mp4`입니다. morvi, AutoCAD(영어 언어 팩), Excel 모두 영어입니다. 결과 검증은 `scenario\run2\manifest.md`에 있습니다.
 - `timeline.json`의 값은 언어별로 다를 수 있습니다: `{"ko": …, "en": …}`(예: 녹화마다 다른 시작 시각, 배속). 장면의 `shots`와 `min`도 언어별로 줄 수 있습니다. `"langs": ["en"]`인 장면은 그 언어에만 들어갑니다. 문장이 없는 언어의 장면은 내레이션 없이 쓰입니다.
 - `timeline.json`의 `blur`는 morvi 캡처에서 가릴 곳(Excel 제목 표시줄의 계정 사진)입니다. 언어별 좌표이고, 1920x1080 캡처 기준입니다. 샷에 `blur`를 주면 그 값을 씁니다.
 - 요청 말풍선의 글이 160자를 넘으면 작은 글꼴로 그립니다.
 - AutoCAD 사례 뒤의 `more` 장면은 다른 반복 업무 예(Excel→ERP, Excel→PowerPoint, Outlook→CRM, PDF→Excel)를 한 줄씩 보여 줍니다. 문구와 아이콘은 `render_overlays.py`의 `apps`에 있습니다. 아이콘은 `assets\apps\`의 파일 이름이고, 아이콘이 없는 앱(ERP, CRM)은 글자 타일로 그립니다.
+- `more` 다음은 가장 중요한 기능인 가르치기입니다. 순서: `teach`(카드: 한 번 보여 줍니다 → morvi가 배웁니다 → 한 문장으로 맡깁니다), `teach_show`(`/learn-rec start`, 사용자가 Excel 주간 실적을 PowerPoint 보고서로 옮기는 시연), `teach_draft`(`/learn-rec stop`, 작업 스킬 초안 카드, 저장), `teach_repeat`(다음 주 파일로 `/skill Weekly sales report` 실행, 새 실적이 채워진 슬라이드), `learn`(처음 보는 앱을 혼자 둘러보고 배우는 앱 학습). 녹화는 `scenario\teach\teach_raw.mp4`(12분 41초, 기다린 구간은 자릅니다)이고, 시각과 초안 문구는 `scenario\teach\manifest.md`에 있습니다.
+- 초안 카드 컷(`teach_card`)은 단계 부분만 확대합니다. 그 위의 입력 줄에는 영어 화면에서도 "(필수)"가 한국어로 나오는 morvi 문제가 있어 화면에서 뺍니다.
+- 작업 기록 장면과 Esc 안내는 넣지 않습니다. 영상은 큰 특징(여러 앱을 오가는 일, 가르치기, 보내기 전 확인)만 다룹니다.
 - 사례 녹화는 영문 화면 하나를 두 언어가 같이 씁니다. AutoCAD 작업은 50배속으로 약 10초입니다.
 - 문구는 담백하게 씁니다. 과장, 감탄, 질문형 문장을 쓰지 않습니다.
 

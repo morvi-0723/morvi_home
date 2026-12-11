@@ -23,8 +23,8 @@ TEXT = {
         "close": "쓰던 앱은 그대로, 할 일은 한 문장으로",
         "meta": "Windows 11 · <b>morvi-0723.github.io/morvi_home</b>",
         "tags": {"dock": "앱 놓기", "task": "한 문장 지시", "cad": "실제 사례 · AutoCAD 2027",
-                 "bom": "실제 사례 · Excel 가구 목록 → AutoCAD", "log": "작업 기록",
-                 "skills": "스킬과 학습"},
+                 "bom": "실제 사례 · Excel 가구 목록 → AutoCAD",
+                 "teach": "가르치기 · 시연 녹화", "repeat": "가르친 일 다시 시키기", "learn": "앱 학습"},
         "ask_label": "요청",
         "ask": ("Excel 탭의 가구 목록을 보고 AutoCAD에 사무실을 배치해 줘. "
                 "크기와 수량을 정확히 맞추고, 지정된 구역과 도면층에 배치해 줘. "
@@ -37,6 +37,11 @@ TEXT = {
                  ("excel", "powerpoint", "월간 실적표로 보고 슬라이드 작성"),
                  ("outlook", "CRM", "고객 메일 내용을 CRM에 기록"),
                  ("pdf", "excel", "PDF 청구서 금액을 Excel에 정리")],
+        "teach_label": "가장 중요한 기능",
+        "teach_title": "하던 일을 <em>가르치세요.</em>",
+        "teach": [("한 번 보여 줍니다", "녹화를 켜고 평소처럼 작업합니다."),
+                  ("morvi가 배웁니다", "단계를 정리해 작업 스킬로 만듭니다."),
+                  ("한 문장으로 맡깁니다", "다음부터는 스킬 이름만 부릅니다.")],
         "safe_title": "보내기 전에는<br><em>먼저 묻습니다.</em>",
         "safe_text": "메일, 메시지, 삭제처럼 되돌릴 수 없는 일은 사용자가 허용해야 진행합니다.",
         "page": "",
@@ -46,7 +51,8 @@ TEXT = {
         "close": "Keep your apps. Say the task in one sentence.",
         "meta": "Windows 11 · <b>morvi-0723.github.io/morvi_home</b>",
         "tags": {"dock": "Dock an app", "task": "One-sentence request", "cad": "Case study · AutoCAD 2027",
-                 "bom": "Case study · Excel BOM → AutoCAD", "log": "Activity log", "skills": "Skills & learning"},
+                 "bom": "Case study · Excel BOM → AutoCAD",
+                 "teach": "Teach · demo recording", "repeat": "Run what you taught", "learn": "App learning"},
         "ask_label": "Request",
         "ask": ("Read the furniture BOM in the Excel tab and lay out the office in AutoCAD. Use the exact sizes and "
                 "quantities, place each item in its zone, put furniture on the layer listed, label each item with its "
@@ -59,6 +65,11 @@ TEXT = {
                  ("excel", "powerpoint", "Turn monthly figures into report slides"),
                  ("outlook", "CRM", "Log customer emails in the CRM"),
                  ("pdf", "excel", "Copy invoice totals from PDFs into Excel")],
+        "teach_label": "The most important part",
+        "teach_title": "Teach it <em>the work you do.</em>",
+        "teach": [("Show it once", "Turn on recording and work as usual."),
+                  ("morvi learns it", "The steps become a reusable skill."),
+                  ("Hand it over", "Next time, just call the skill.")],
         "safe_title": "It asks<br><em>before it sends.</em>",
         "safe_text": "Email, messages, deleting: anything you cannot undo waits for your OK.",
         "page": "en/",
@@ -115,6 +126,9 @@ def main():
                 for n in range(len(t["apps"]) + 1):
                     shot(f"apps_{n}", {"type": "apps", "title": t["apps_title"], "text": t["apps_text"],
                                        "rows": t["apps"], "n": n}, opaque=True)
+                for n in range(len(t["teach"]) + 1):
+                    shot(f"teach_{n}", {"type": "teach", "label": t["teach_label"], "title": t["teach_title"],
+                                        "steps": t["teach"], "n": n}, opaque=True)
                 shot("safety", {"type": "safe", "title": t["safe_title"], "text": t["safe_text"],
                                 "img": "data:image/png;base64," + base64.b64encode((out / "confirm.png").read_bytes()).decode()}, opaque=True)
                 for scene in data["scenes"]:

@@ -64,8 +64,8 @@
   {
    "id": "dock",
    "min": {
-    "ko": 18,
-    "en": 18
+    "ko": 13,
+    "en": 13
    },
    "tag": "dock",
    "shots": {
@@ -211,7 +211,7 @@
     "ko",
     "en"
    ],
-   "min": 6.5,
+   "min": 5.5,
    "tag": "bom",
    "shots": [
     {
@@ -290,35 +290,115 @@
    ]
   },
   {
-   "id": "log",
-   "min": 13,
-   "tag": "log",
-   "shots": {
-    "ko": [
-     {
-      "video": "cad/en/bom_log.mp4",
-      "in": 0,
-      "speed": 1
-     },
-     {
-      "video": "cad/en/bom_log2.mp4",
-      "in": 0,
-      "speed": 1
-     }
-    ],
-    "en": [
-     {
-      "video": "cad/{lang}/bom_log.mp4",
-      "in": 0,
-      "speed": 1
-     },
-     {
-      "video": "cad/{lang}/bom_log2.mp4",
-      "in": 0,
-      "speed": 1
-     }
-    ]
-   }
+   "id": "teach",
+   "min": 9,
+   "shots": [
+    {
+     "image": "overlays/{lang}/teach_0.png",
+     "zoom": [
+      1.0,
+      1.02
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "png": "teach_1",
+     "from": 1.6,
+     "to": 99
+    },
+    {
+     "png": "teach_2",
+     "from": 3.0,
+     "to": 99
+    },
+    {
+     "png": "teach_3",
+     "from": 4.4,
+     "to": 99
+    }
+   ]
+  },
+  {
+   "id": "teach_show",
+   "min": 10.5,
+   "tag": "teach",
+   "shots": [
+    {
+     "video": "cad/en/teach_start.mp4",
+     "in": 0,
+     "speed": 1,
+     "weight": 1
+    },
+    {
+     "video": "cad/en/teach_demo.mp4",
+     "in": 0,
+     "fit": true,
+     "weight": 1.4
+    }
+   ]
+  },
+  {
+   "id": "teach_draft",
+   "min": 9.5,
+   "tag": "teach",
+   "shots": [
+    {
+     "video": "cad/en/teach_wait.mp4",
+     "in": 0,
+     "fit": true,
+     "weight": 0.7
+    },
+    {
+     "video": "cad/en/teach_card.mp4",
+     "in": 0,
+     "speed": 1,
+     "weight": 1.3
+    }
+   ]
+  },
+  {
+   "id": "teach_repeat",
+   "min": 11.5,
+   "tag": "repeat",
+   "shots": [
+    {
+     "video": "cad/en/teach_call.mp4",
+     "in": 0,
+     "speed": 1,
+     "weight": 0.8
+    },
+    {
+     "video": "cad/en/teach_run.mp4",
+     "in": 0,
+     "fit": true,
+     "weight": 1
+    },
+    {
+     "video": "cad/en/teach_result.mp4",
+     "in": 0,
+     "speed": 1,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "min": 6.5,
+   "tag": "learn",
+   "shots": [
+    {
+     "image": "captures/{cap}learn.png",
+     "zoom": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      0.9,
+      0.5
+     ]
+    }
+   ]
   },
   {
    "id": "safety",
@@ -329,46 +409,6 @@
      "zoom": [
       1.0,
       1.03
-     ]
-    }
-   ]
-  },
-  {
-   "id": "skills",
-   "min": 12,
-   "tag": "skills",
-   "shots": [
-    {
-     "image": "captures/{cap}skills.png",
-     "zoom": [
-      1.55,
-      1.85
-     ],
-     "focus": [
-      0.5,
-      0.45
-     ]
-    },
-    {
-     "image": "captures/{cap}skill_badge.png",
-     "zoom": [
-      2.0,
-      2.3
-     ],
-     "focus": [
-      0.09,
-      0.12
-     ]
-    },
-    {
-     "image": "captures/{cap}learn.png",
-     "zoom": [
-      1.15,
-      1.3
-     ],
-     "focus": [
-      0.9,
-      0.5
      ]
     }
    ]

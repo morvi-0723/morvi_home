@@ -73,6 +73,21 @@ body { font-family: var(--f-kr); color: var(--paper); -webkit-font-smoothing: an
 .apps .ic b { font-family: var(--f-mono); font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
 .apps .ar { font-size: 44px; color: var(--lime); text-align: center; font-style: normal; }
 .apps li span { font-size: 40px; font-weight: 600; letter-spacing: -.02em; padding-left: 12px; }
+
+/* teach once, repeat */
+.teach { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, var(--night-top), var(--night-bottom) 70%);
+  display: grid; place-content: center; padding: 0 140px 150px; }
+.teach > small { font-family: var(--f-mono); font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.teach h2 { margin-top: 18px; font-size: 84px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+.teach h2 em { font-style: normal; color: var(--lime); }
+.teach ol { list-style: none; padding: 0; margin-top: 64px; display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: stretch; width: 1640px; }
+.teach li { padding: 36px 36px 40px; border-radius: 28px; background: rgba(243,241,234,.06); border: 1px solid rgba(243,241,234,.10); }
+.teach li b { display: block; font-family: var(--f-mono); font-size: 26px; color: var(--lime); letter-spacing: .08em; }
+.teach li strong { display: block; margin-top: 16px; font-size: 44px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.teach li p { margin-top: 14px; font-size: 28px; line-height: 1.45; color: rgba(243,241,234,.66); }
+.teach .ar { align-self: center; font-size: 46px; color: var(--lime); text-align: center; font-style: normal; }
+.teach .off { visibility: hidden; }
+html[lang="ko"] .teach > small { font-family: inherit; font-weight: 600; letter-spacing: .02em; }
 </style>
 </head>
 <body>
@@ -98,6 +113,13 @@ window.render = (spec) => {
       const ic = (a) => `<i class="ic">${/^[a-z0-9]+$/.test(a) ? `<img src="../assets/apps/${a}.svg" alt="">` : `<b>${esc(a)}</b>`}</i>`;
       const rows = spec.rows.map((r, i) => `<li class="${i < spec.n ? '' : 'off'}">${ic(r[0])}<i class="ar">→</i>${ic(r[1])}<span>${esc(r[2])}</span></li>`).join('');
       s.innerHTML = `<div class="apps"><h2>${spec.title}</h2><p>${esc(spec.text)}</p><ul>${rows}</ul></div>`;
+      break;
+    }
+    case 'teach': {
+      // Steps past spec.n stay hidden to keep the layout.
+      const steps = spec.steps.map((st, i) => (i ? `<i class="ar${i < spec.n ? '' : ' off'}">→</i>` : '') +
+        `<li class="${i < spec.n ? '' : 'off'}"><b>0${i + 1}</b><strong>${esc(st[0])}</strong><p>${esc(st[1])}</p></li>`).join('');
+      s.innerHTML = `<div class="teach"><small>${esc(spec.label)}</small><h2>${spec.title}</h2><ol>${steps}</ol></div>`;
       break;
     }
     case 'safe': s.innerHTML = `<div class="safe"><div><h2>${spec.title}</h2><p>${esc(spec.text)}</p></div><img src="${spec.img}" alt=""></div>`; break;

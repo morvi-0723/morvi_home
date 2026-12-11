@@ -44,6 +44,20 @@ CUTS = {
             "dock_bom": {"src": WORK / "scenario" / "run2" / "dock_bom.mp4", "range": (3.5, None, 1),
                          "blur": [(2000, 134, 122, 44, 0, 1.3), (1345, 72, 112, 32, 4.0, 99),
                                   (2294, 878, 58, 52, 0, 5.8), (1590, 72, 56, 48, 8.4, 99)]},
+            # Teaching by demonstration (Excel + PowerPoint, 2560x1440): /learn-rec start → the user's demo →
+            # stop → draft skill card → /skill on week 50 → result. Cut at 1x; timeline.json fits them ("fit").
+            **{name: {"src": WORK / "scenario" / "teach" / "teach_raw.mp4", "range": (a, b, 1), "vf": vf,
+                      "blur": [(1596, 76, 44, 38)]}                     # Excel/PowerPoint account photo
+               for name, a, b, vf in [
+                   ("teach_start", 3, 10, None),     # /learn-rec start, "Recording demonstration" banner
+                   ("teach_demo", 12, 49, None),     # the user copies the Summary into the slide
+                   ("teach_wait", 49, 77, None),     # /learn-rec stop, analysis
+                   # The draft card's steps, enlarged. The inputs above (with a "(필수)" label bug) stay out.
+                   ("teach_card", 77, 85, "crop=768:432:1796:520"),
+                   ("teach_call", 138, 143, None),   # /skill Weekly sales report, Excel on week 50
+                   ("teach_run", 701, 748, None),    # morvi runs the skill
+                   ("teach_result", 748, 756, None),  # the slide with the week 50 figures
+               ]},
         },
     },
 }
@@ -74,7 +88,7 @@ def main(lang):
         cut(c["src"], start, end, speed, vf[0] if vf else c["frame"], c["blur"], out / f"{name}.mp4")
     for name, x in c.get("extra", {}).items():
         start, end, speed = x["range"]
-        cut(x["src"], start, end, speed, c["frame"], x["blur"], out / f"{name}.mp4")
+        cut(x["src"], start, end, speed, x.get("vf") or c["frame"], x["blur"], out / f"{name}.mp4")
     print(lang, "done:", ", ".join(p.name for p in sorted(out.glob("*.mp4"))))
 
 

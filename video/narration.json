@@ -211,29 +211,95 @@
       ]
     },
     {
-      "id": "log",
+      "id": "teach",
       "ko": [
         {
-          "sub": "모든 단계는 작업 기록에 남습니다."
+          "sub": "가장 중요한 기능은 가르치기입니다."
         },
         {
-          "sub": "무엇을 입력하고 어떤 키를 눌렀는지 볼 수 있습니다."
-        },
-        {
-          "sub": "Esc를 누르면 언제든 멈춥니다.",
-          "say": "이에스씨 키를 누르면 언제든 멈춥니다."
+          "sub": "평소 하던 일을 한 번 보여 주면, morvi가 그 방법을 배웁니다.",
+          "say": "평소 하던 일을 한 번 보여 주면, 모르비가 그 방법을 배웁니다."
         }
       ],
       "en": [
         {
-          "sub": "Every step stays in the activity log."
+          "sub": "The most important part: you can teach it."
         },
         {
-          "sub": "You can see what it typed and which keys it pressed."
+          "sub": "Show it once how you do the work, and morvi learns how."
+        }
+      ]
+    },
+    {
+      "id": "teach_show",
+      "ko": [
+        {
+          "sub": "녹화를 켜고 평소처럼 작업합니다."
         },
         {
-          "sub": "Press Esc to stop it at any time.",
-          "say": "Press escape to stop it at any time."
+          "sub": "여기서는 Excel의 주간 실적을 PowerPoint 보고서로 옮깁니다.",
+          "say": "여기서는 엑셀의 주간 실적을 파워포인트 보고서로 옮깁니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Turn on recording and work the way you always do."
+        },
+        {
+          "sub": "Here, weekly sales figures go from Excel into a PowerPoint report."
+        }
+      ]
+    },
+    {
+      "id": "teach_draft",
+      "ko": [
+        {
+          "sub": "녹화를 마치면 morvi가 단계를 읽고 작업 스킬 초안을 만듭니다.",
+          "say": "녹화를 마치면 모르비가 단계를 읽고 작업 스킬 초안을 만듭니다."
+        },
+        {
+          "sub": "확인하고 저장합니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "When you stop, morvi reads the steps and drafts a skill."
+        },
+        {
+          "sub": "You check it and save it."
+        }
+      ]
+    },
+    {
+      "id": "teach_repeat",
+      "ko": [
+        {
+          "sub": "다음 주에는 스킬 이름만 부르면 됩니다."
+        },
+        {
+          "sub": "새 실적으로 같은 보고서를 채웁니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "Next week, you just call the skill by name."
+        },
+        {
+          "sub": "It fills in the same report with the new figures."
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "ko": [
+        {
+          "sub": "처음 보는 앱은 morvi가 혼자 둘러보고 배우기도 합니다.",
+          "say": "처음 보는 앱은 모르비가 혼자 둘러보고 배우기도 합니다."
+        }
+      ],
+      "en": [
+        {
+          "sub": "morvi can also explore a new app and learn it on its own."
         }
       ]
     },
@@ -247,26 +313,6 @@
       "en": [
         {
           "sub": "Before it sends an email or a message, it asks you first."
-        }
-      ]
-    },
-    {
-      "id": "skills",
-      "ko": [
-        {
-          "sub": "앱마다 사용 요령은 스킬로 남깁니다."
-        },
-        {
-          "sub": "처음 보는 앱은 morvi가 둘러보고 배웁니다.",
-          "say": "처음 보는 앱은 모르비가 둘러보고 배웁니다."
-        }
-      ],
-      "en": [
-        {
-          "sub": "morvi keeps tips for each app as skills."
-        },
-        {
-          "sub": "When it meets a new app, it can look around and learn it."
         }
       ]
     },
